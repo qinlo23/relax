@@ -1,4 +1,3 @@
-export { default as AdminDashboardPage } from './pages/AdminDashboardPage.vue'
 export { default as DashboardOverviewPage } from './pages/DashboardOverviewPage.vue'
 export { default as ContentPage } from './pages/ContentPage.vue'
 export { default as UsersPage } from './pages/UsersPage.vue'

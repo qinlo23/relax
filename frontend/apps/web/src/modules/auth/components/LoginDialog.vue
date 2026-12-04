@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LoginForm from '@kite/ui/login-form'
+import LoginForm from '@/modules/auth/components/LoginForm.vue'
 defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 function onAuthenticated() {

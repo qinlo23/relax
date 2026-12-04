@@ -1,6 +1,7 @@
+import type { RouteRecordRaw } from 'vue-router'
 import FrontLayout from '@/layouts/FrontLayout.vue'
 
-const frontRoutes = [
+const frontRoutes: RouteRecordRaw[] = [
   {
     path: '/',
     component: FrontLayout,
@@ -8,6 +9,7 @@ const frontRoutes = [
       {
         path: '',
         name: 'front-home',
+        meta: { showFooter: true },
         component: () => import('@/modules/home/pages/HomePage.vue'),
       },
       {
@@ -31,6 +33,7 @@ const frontRoutes = [
         name: 'front-ai-ai',
         component: () => import('@/modules/ai/pages/AiChatPage.vue'),
         meta: {
+          contentMode: 'fullscreen',
           requiresAuth: true,
         },
       },

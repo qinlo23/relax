@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import LoginForm from '@kite/ui/login-form'
+import { LoginForm } from '@/modules/auth'
 import { loginDestination } from '@/core/router'
 const route = useRoute()
 const router = useRouter()

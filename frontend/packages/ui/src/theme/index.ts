@@ -1,8 +1,8 @@
 import { readonly, ref } from 'vue'
-import { UI_THEME_STORAGE_KEY } from '@kite/platform/constants'
 import { DEFAULT_UI_THEME_ID, isUiThemeId, UI_THEMES, type UiThemeId } from './registry'
 
 let listening = false
+let storageKey: string
 const activeTheme = ref<UiThemeId>(DEFAULT_UI_THEME_ID)
 
 function applyTheme(themeId: UiThemeId, persist: boolean) {
@@ -13,20 +13,21 @@ function applyTheme(themeId: UiThemeId, persist: boolean) {
   }
 
   if (persist && typeof window !== 'undefined') {
-    window.localStorage.setItem(UI_THEME_STORAGE_KEY, themeId)
+    window.localStorage.setItem(storageKey, themeId)
   }
 }
 
-export function initializeUiTheme() {
+export function initializeUiTheme(options: { storageKey: string }) {
+  storageKey = options.storageKey
   if (typeof window !== 'undefined' && !listening) {
     listening = true
     window.addEventListener('storage', event => {
-      if (event.key === UI_THEME_STORAGE_KEY) {
+      if (event.key === storageKey) {
         applyTheme(isUiThemeId(event.newValue) ? event.newValue : DEFAULT_UI_THEME_ID, false)
       }
     })
   }
-  const savedTheme = typeof window === 'undefined' ? null : window.localStorage.getItem(UI_THEME_STORAGE_KEY)
+  const savedTheme = typeof window === 'undefined' ? null : window.localStorage.getItem(storageKey)
   applyTheme(isUiThemeId(savedTheme) ? savedTheme : DEFAULT_UI_THEME_ID, false)
 }
 

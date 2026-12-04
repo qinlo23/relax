@@ -110,12 +110,6 @@ importers:
 
   packages/ui:
     dependencies:
-      '@kite/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@kite/platform':
-        specifier: workspace:*
-        version: link:../platform
       element-plus:
         specifier: ^2.13.7
         version: 2.13.7(typescript@6.0.2)(vue@3.5.28(typescript@6.0.2))

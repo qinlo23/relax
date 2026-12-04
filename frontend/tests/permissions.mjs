@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 // Run against a local Vite server; API responses are mocked so no account or business data is changed.
@@ -67,7 +68,87 @@ async function login(page) {
   await form.getByRole('button', { name: '登录', exact: true }).click()
 }
 
+async function screenshot(page, name) {
+  if (!process.env.UI_SCREENSHOT_DIR) return
+  await mkdir(process.env.UI_SCREENSHOT_DIR, { recursive: true })
+  await page.screenshot({ path: `${process.env.UI_SCREENSHOT_DIR}/${name}.png` })
+}
+
 try {
+  {
+    const s = await session(user)
+    await s.page.goto(origin + '/')
+    await s.page.locator('.hero-section').waitFor()
+    assert.equal(await s.page.locator('.site-footer').count(), 1)
+    await screenshot(s.page, 'front-desktop')
+    await s.page.setViewportSize({ width: 390, height: 844 })
+    await screenshot(s.page, 'front-mobile')
+    await s.page.goto(origin + '/price-query')
+    await s.page.waitForURL(origin + '/price-query')
+    assert.equal(await s.page.locator('.site-footer').count(), 0)
+    assert.equal(await s.page.locator('.site-shell--fullscreen').count(), 0)
+    await s.page.goto(origin + '/ai-ai')
+    await s.page.locator('.site-shell--fullscreen .chat-page').waitFor()
+    assert.equal(await s.page.locator('.site-footer').count(), 0)
+    assert.equal(await s.page.locator('.site-header').count(), 1)
+    assert.equal(await s.page.locator('.chat-page').evaluate(el => Math.abs(el.getBoundingClientRect().height - innerHeight) <= 1), true)
+    assert.equal(s.errors.length, 0, s.errors.join('\n'))
+    await s.context.close()
+    console.log('PASS front route metadata controls footer and fullscreen content')
+  }
+  {
+    const access = { ...user, permissions: ['admin:access', 'feature:read', 'settings:read'] }
+    const s = await session(access)
+    await s.page.goto(origin + '/admin')
+    await s.page.waitForURL(origin + '/admin/dashboard/features')
+    assert.equal(await s.page.locator('.admin-shell').count(), 1)
+    assert.equal(await s.page.locator('.admin-shell__sidebar').count(), 1)
+    await screenshot(s.page, 'admin-desktop')
+    await s.page.getByRole('link', { name: '系统设置', exact: true }).click()
+    await s.page.waitForURL(origin + '/admin/dashboard/settings')
+    assert.equal(await s.page.locator('.admin-shell').count(), 1)
+    await s.page.reload()
+    await s.page.getByRole('radiogroup', { name: '界面风格' }).waitFor()
+    assert.equal(await s.page.locator('.admin-shell__header').count(), 1)
+    await s.page.setViewportSize({ width: 390, height: 844 })
+    await screenshot(s.page, 'admin-mobile')
+    assert.equal(s.errors.length, 0, s.errors.join('\n'))
+    await s.context.close()
+    console.log('PASS admin redirects, navigation and reload render one layout')
+  }
+  {
+    const s = await session(user, { authenticated: false })
+    await s.page.goto(origin + '/')
+    await s.page.getByRole('button', { name: '登录', exact: true }).click()
+    const form = s.page.locator('.login-panel')
+    await form.getByPlaceholder('请输入邮箱地址').fill('test@example.com')
+    await form.getByRole('button', { name: '发送验证码' }).click()
+    await s.page.getByText('验证码已发送，请检查邮箱', { exact: true }).waitFor()
+    await form.getByRole('button', { name: '忘记密码？' }).click()
+    assert.equal(await form.getByPlaceholder('请输入邮箱地址').inputValue(), 'test@example.com')
+    await form.getByRole('button', { name: '重置密码', exact: true }).click()
+    await s.page.getByText('请填写完整信息', { exact: true }).waitFor()
+    await form.getByPlaceholder('请输入验证码').fill('123456')
+    await form.getByPlaceholder('请输入新密码（8-64 位，含字母和数字）').fill('new-password1')
+    await form.getByRole('button', { name: '发送验证码' }).click()
+    await form.getByRole('button', { name: '重置密码', exact: true }).click()
+    await form.getByRole('tab', { name: '邮箱登录' }).waitFor()
+    assert.deepEqual(s.requests.find(r => r.path === '/api/auth/password/reset')?.body,
+      { email: 'test@example.com', code: '123456', newPassword: 'new-password1' })
+    await form.getByPlaceholder('请输入验证码').fill('123456')
+    await s.page.route('**/api/auth/login-email', route => route.fulfill({ json: { code: 400, message: '验证码错误', data: null } }))
+    await form.getByRole('button', { name: '登录', exact: true }).click()
+    await s.page.getByText('验证码错误', { exact: true }).waitFor()
+    assert.equal(await form.isVisible(), true)
+    await s.page.unroute('**/api/auth/login-email')
+    await form.getByRole('button', { name: '登录', exact: true }).click()
+    await s.page.getByRole('link', { name: '我的', exact: true }).waitFor()
+    await form.waitFor({ state: 'hidden' })
+    assert(s.requests.some(r => r.path === '/api/auth/login-email' && r.body.email === 'test@example.com'))
+    assert.equal(s.errors.length, 0, s.errors.join('\n'))
+    await s.context.close()
+    console.log('PASS email login, reset password, validation and login failure feedback')
+  }
   {
     const s = await session(user, { authenticated: false })
     await s.page.goto(`${origin}/admin/dashboard/users`)

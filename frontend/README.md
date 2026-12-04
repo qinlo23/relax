@@ -64,3 +64,7 @@ pnpm test:permissions
 将 dist/web 放到 docker/nginx/dist/web，Compose 将 dist 挂载到 /usr/share/nginx/html。
 所有页面（含 /admin 深层地址）统一回退 web/index.html，缺失构建资源返回 404。
 修改 Nginx 配置后先执行 nginx -t，通过后再重载。
+
+认证界面及表单逻辑归属 `apps/web/src/modules/auth`，由前台登录弹窗和后台登录页共用；`packages/ui` 提供主题、样式及展示资源，不依赖认证业务。主题初始化由应用传入存储键。
+
+前台统一使用 FrontLayout，通过路由 meta 的 showFooter 和 contentMode 控制页脚及全屏内容模式；Hero 保留在首页。后台公共骨架统一由 AdminLayout 承载，dashboard 为无组件路由分组，业务 URL 保持不变。

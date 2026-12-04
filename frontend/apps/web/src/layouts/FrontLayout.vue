@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
@@ -7,7 +7,7 @@ import { useFrontMenu } from '@/shared/composables/useFrontMenu'
 import SiteHeader from '@/shared/components/SiteHeader.vue'
 import MenuPanel from '@/shared/components/MenuPanel.vue'
 import SiteFooter from '@/shared/components/SiteFooter.vue'
-import LoginPanel from '@/shared/components/LoginPanel.vue'
+import { LoginDialog } from '@/modules/auth'
 
 const route = useRoute()
 const menuOpen = ref(false)
@@ -16,9 +16,8 @@ const showLoginDialog = ref(false)
 // 菜单内容来自后台，配图是 MinIO 预签名 URL，不再打包进产物
 const { items: menuItems, loadMenu } = useFrontMenu()
 
-const isHome = computed(() => route.path === '/')
-const isChatRoute = computed(() => route.path === '/ai-ai')
-const showFooter = computed(() => isHome.value)
+const isFullscreen = computed(() => route.meta.contentMode === 'fullscreen')
+const showFooter = computed(() => route.meta.showFooter === true)
 
 const toggleMenu = async () => {
   if (!isAuthenticated()) {
@@ -49,7 +48,7 @@ const openLogin = () => { showLoginDialog.value = true }
 </script>
 
 <template>
-  <div class="site-shell" :class="{ 'site-shell--menu-open': menuOpen, 'site-shell--chat': isChatRoute }">
+  <div class="site-shell" :class="{ 'site-shell--menu-open': menuOpen, 'site-shell--fullscreen': isFullscreen }">
     <SiteHeader @toggle-menu="toggleMenu" @open-login="openLogin" @close-menu="closeMenu" />
 
     <main class="site-main">
@@ -60,7 +59,7 @@ const openLogin = () => { showLoginDialog.value = true }
 
     <MenuPanel :open="menuOpen" :items="menuItems" @close="closeMenu" />
 
-    <LoginPanel v-model="showLoginDialog" />
+    <LoginDialog v-model="showLoginDialog" />
   </div>
 </template>
 
@@ -69,7 +68,7 @@ const openLogin = () => { showLoginDialog.value = true }
   position: relative;
   margin: 0 auto;
 
-  &--chat {
+  &--fullscreen {
     width: 100%;
     max-width: none;
     padding-bottom: 0;

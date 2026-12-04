@@ -1,7 +1,8 @@
+import type { RouteRecordRaw } from 'vue-router'
 import { ALL_ADMIN_MENU_ITEMS } from '@/modules/admin/constants/menu'
 import AdminLayout from '@/layouts/AdminLayout.vue'
 
-const adminRoutes = [
+const adminRoutes: RouteRecordRaw[] = [
   {
     path: '/admin',
     component: AdminLayout,
@@ -16,7 +17,6 @@ const adminRoutes = [
       },
       {
         path: 'dashboard',
-        component: () => import('@/modules/admin/pages/AdminDashboardPage.vue'),
         children: [
           {
             path: '',
@@ -73,7 +73,9 @@ const adminRoutes = [
   },
 ]
 
-for (const page of adminRoutes[0]!.children[1]!.children ?? []) {
+const dashboardRoutes = adminRoutes[0]?.children?.find(route => route.path === 'dashboard')
+for (const page of dashboardRoutes?.children ?? []) {
+  if (!page.path) continue
   const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/admin/dashboard/${page.path}`)
   Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured' } })
 }
