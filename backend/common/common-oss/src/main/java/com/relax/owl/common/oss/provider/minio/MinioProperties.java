@@ -1,4 +1,4 @@
-package com.relax.owl.common.minio.properties;
+package com.relax.owl.common.oss.provider.minio;
 
 
 import jakarta.validation.constraints.NotEmpty;
@@ -16,7 +16,6 @@ import java.util.List;
  */
 
 @Data
-@Component
 @ConfigurationProperties(prefix = "storage.minio")
 public class MinioProperties {
 
@@ -36,11 +35,6 @@ public class MinioProperties {
     private String secretKey;
 
     /**
-     * 是否使用 HTTPS
-     */
-    private boolean secure = false;
-
-    /**
      * 连接超时时间（毫秒）
      */
     private Integer connectTimeout = 10000;
@@ -55,25 +49,4 @@ public class MinioProperties {
      */
     private Integer readTimeout = 60000;
 
-    /**
-     * 支持的多个 Bucket 列表（核心！）
-     */
-    @NotEmpty(message = "MinIO 配置至少需要一个 Bucket")
-    private List<BucketConfig> buckets;
-
-    /**
-     * 内部静态类，用于描述每个桶
-     */
-    @Data
-    public static class BucketConfig {
-        /**
-         * 桶名称
-         */
-        private String name;
-
-        /**
-         * 可选：桶的描述
-         */
-        private String description;
-    }
 }

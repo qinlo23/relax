@@ -14,7 +14,7 @@
 | common-mail | 通用邮件发送 | 无 |
 | common-redis | Redis、缓存、内部 Jackson 3 序列化 | 无 |
 | common-rabbitmq | 通用 AMQP JSON 转换，不声明业务队列 | 无 |
-| common-minio | MinIO 配置、文件存储 | 无 |
+| common-oss | 通用对象存储接口、MinIO 实现 | 无 |
 | common-log | 注解、操作消息模型、切面、请求 traceId | 无 |
 
 公共模块不依赖业务模块，不允许除表中以外的公共模块依赖。第三方框架依赖不受此限制。异常响应和安全响应分别配置具名 Jackson 2 writer，避免依赖其他公共模块的 Bean；Web 为旧业务提供默认 writer。
@@ -56,3 +56,12 @@ mvn -f backend/pom.xml verify
 ```
 
 静态检查覆盖 reactor、项目依赖、公共模块边界及源码引用。Maven 需要 JDK 25 和可解析的依赖仓库。完整运行还需要原有 Nacos 配置、MySQL、Redis、MinIO、邮件与 AI 配置。
+
+### 对象存储实现选择
+
+业务仅依赖 `com.relax.owl.common.oss.service.FileStorageService` 和通用常量。
+`storage.type` 默认是 `minio`，不支持的类型会导致启动失败。
+桶列表配置为 `storage.buckets`，连接、凭据和超时仍放在 `storage.minio` 下。
+部署使用 Nacos 时，需将 `storage.minio.buckets` 移至 `storage.buckets`，删除 `secure`，由 endpoint 协议决定 HTTPS。
+MinIO 实现位于 `provider.minio`；新增供应商时增加对应实现和条件配置，并扩展 StorageConfig 的类型校验。
+Skill 注册当前仍是占位实现，本次不增加远端读取能力。对象 key、桶名称和数据库数据保持不变。

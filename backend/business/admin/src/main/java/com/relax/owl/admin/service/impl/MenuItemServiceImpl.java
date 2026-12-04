@@ -24,15 +24,15 @@ import com.relax.owl.admin.service.MenuItemService;
 import com.relax.owl.common.exception.BizException;
 import com.relax.owl.common.result.ResultPage;
 import com.relax.owl.common.result.ResultStatus;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.common.log.constant.LogType;
 
 /**
  * 菜单项业务实现。
  *
- * <p>配图放 {@link MinioConstant#BUCKET_IMAGES}；数据库只存裸对象 key，出参统一预签名。</p>
+ * <p>配图放 {@link StorageConstant#BUCKET_IMAGES}；数据库只存裸对象 key，出参统一预签名。</p>
  *
  * @author slnt23
  * @since 2026/10/4
@@ -111,7 +111,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
         validateImage(dto.getImage());
 
         MenuItemDO menuItemDO = menuItemConvert.DTOConvertDO(dto);
-        menuItemDO.setImageUrl(fileStorageService.upload(dto.getImage(), MinioConstant.BUCKET_IMAGES));
+        menuItemDO.setImageUrl(fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES));
         menuItemDO.setCardSize(StringUtils.hasText(dto.getCardSize()) ? dto.getCardSize() : DEFAULT_CARD_SIZE);
         menuItemDO.setSortOrder(dto.getSortOrder() == null ? 0 : dto.getSortOrder());
         menuItemDO.setStatus(dto.getStatus() == null ? STATUS_ENABLED : dto.getStatus());
@@ -140,7 +140,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
         String replacedImageKey = null;
         if (isPresent(dto.getImage())) {
             validateImage(dto.getImage());
-            menuItemDO.setImageUrl(fileStorageService.upload(dto.getImage(), MinioConstant.BUCKET_IMAGES));
+            menuItemDO.setImageUrl(fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES));
             replacedImageKey = existing.getImageUrl();
         }
 
@@ -194,7 +194,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
     /**
      * 把 DO 中的裸对象 key 替换为预签名 URL。
      *
-     * <p>统一使用 {@link MinioConstant#EXPIRY_MAX_TIME}（7 天）：菜单面板每次打开都会重新拉取，
+     * <p>统一使用 {@link StorageConstant#EXPIRY_MAX_TIME}（7 天）：菜单面板每次打开都会重新拉取，
      * 长有效期可避免页面长时间停留后图片请求 403。</p>
      */
     private void fillPresignedUrl(MenuItemDO menuItemDO) {
@@ -202,7 +202,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
             return;
         }
         menuItemDO.setImageUrl(fileStorageService.getUrl(
-                MinioConstant.BUCKET_IMAGES, menuItemDO.getImageUrl(), MinioConstant.EXPIRY_MAX_TIME));
+                StorageConstant.BUCKET_IMAGES, menuItemDO.getImageUrl(), StorageConstant.EXPIRY_MAX_TIME));
     }
 
     /**
@@ -213,7 +213,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
             return;
         }
         try {
-            fileStorageService.delete(MinioConstant.BUCKET_IMAGES, objectName);
+            fileStorageService.delete(StorageConstant.BUCKET_IMAGES, objectName);
         } catch (Exception e) {
             log.warn("清理菜单配图对象失败，object={}", objectName, e);
         }

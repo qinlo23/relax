@@ -54,7 +54,7 @@
         </dependency>
         <dependency>
             <groupId>com.relax</groupId>
-            <artifactId>common-minio</artifactId>
+            <artifactId>common-oss</artifactId>
         </dependency>
         <dependency>
             <groupId>com.relax</groupId>

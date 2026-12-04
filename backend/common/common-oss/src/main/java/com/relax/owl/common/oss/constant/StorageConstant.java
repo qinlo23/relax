@@ -1,4 +1,4 @@
-package com.relax.owl.common.minio.constant;
+package com.relax.owl.common.oss.constant;
 
 
 /**
@@ -8,7 +8,7 @@ package com.relax.owl.common.minio.constant;
  * @since 2026/4/19
  */
 
-public class MinioConstant {
+public class StorageConstant {
 
 //    MinIo有关的桶
     public static final String BUCKET_AVATARS = "avatars";

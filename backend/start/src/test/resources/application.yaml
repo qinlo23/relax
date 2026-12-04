@@ -61,17 +61,17 @@ mybatis-plus:
 
 # minio
 storage:
+  type: minio
   minio:
     endpoint: http://192.168.0.43:59000
     access-key: minioadmin
     secret-key: 123456qin
-    secure: false
     connect-timeout: 10000
     write-timeout: 60000
     read-timeout: 60000
-    buckets:
-      - name: images
-      - name: videos
-      - name: temp
-      - name: documents
-      - name: avatars
+  buckets:
+    - name: images
+    - name: videos
+    - name: temp
+    - name: documents
+    - name: avatars

@@ -11,8 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import com.relax.owl.common.exception.BizException;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.common.log.constant.LogType;
 import com.relax.owl.common.result.ResultStatus;
@@ -219,7 +219,7 @@ public class UserServiceImpl implements UserService {
 
         validateAvatar(file);
         UserDO userDO = userMapper.selectOne(Wrappers.<UserDO>lambdaQuery().eq(UserDO::getUserCode, userCode));
-        String avatarUrl = fileStorageService.upload(file, MinioConstant.BUCKET_AVATARS);
+        String avatarUrl = fileStorageService.upload(file, StorageConstant.BUCKET_AVATARS);
 
         LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
         wrapper.eq(UserDO::getUserCode, userCode)
@@ -231,7 +231,7 @@ public class UserServiceImpl implements UserService {
             if (userDO != null
                     && userDO.getAvatarUrl() != null
                     && !UserConstant.DEFAULT_AVATAR.equals(userDO.getAvatarUrl())) {
-                fileStorageService.delete(MinioConstant.BUCKET_AVATARS, userDO.getAvatarUrl());
+                fileStorageService.delete(StorageConstant.BUCKET_AVATARS, userDO.getAvatarUrl());
             }
             return avatarUrl;
         } else {
@@ -258,7 +258,7 @@ public class UserServiceImpl implements UserService {
         // [TO_BE_DELETED] rawPhone 字段废弃，不再回填
 
         String avatarUrl = userDO.getAvatarUrl();
-        String avatarResultUrl = fileStorageService.getUrl(MinioConstant.BUCKET_AVATARS, avatarUrl, MinioConstant.EXPIRY_MAX_TIME);
+        String avatarResultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_AVATARS, avatarUrl, StorageConstant.EXPIRY_MAX_TIME);
         userInfoVO.setAvatarUrl(avatarResultUrl);
 
         return userInfoVO;

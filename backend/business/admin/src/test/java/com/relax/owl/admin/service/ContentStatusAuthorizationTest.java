@@ -5,7 +5,7 @@ import com.relax.owl.admin.convert.*;
 import com.relax.owl.admin.domain.dto.*;
 import com.relax.owl.admin.domain.entity.*;
 import com.relax.owl.admin.mapper.*;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.service.FileStorageService;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.AccessDeniedException;
 import static org.junit.jupiter.api.Assertions.*;

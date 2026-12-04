@@ -4,7 +4,7 @@ spring:
   datasource:
     url: jdbc:mysql://192.168.58.130:3306/OWL?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
-    password: '123456qin'
+    password: "123456qin"
     driver-class-name: com.mysql.cj.jdbc.Driver
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
@@ -31,7 +31,7 @@ spring:
     redis:
       database: 0
       timeout: 2000ms
-      password: '01star'
+      password: "01star"
       host: 192.168.58.130
       port: 6379
       lettuce:
@@ -55,7 +55,7 @@ spring:
     host: 192.168.58.130
     port: 5672
     username: admin
-    password: '123456qin'
+    password: "123456qin"
     virtual-host: /
     listener:
       simple:
@@ -69,7 +69,7 @@ spring:
     host: smtp.qq.com
     port: 587
     username: 3436134614@qq.com
-    password: '' # 填写 QQ 邮箱 SMTP 授权码（原配置未提供）
+    password: "" # 填写 QQ 邮箱 SMTP 授权码（原配置未提供）
     protocol: smtp
     properties:
       mail:
@@ -82,7 +82,7 @@ spring:
   # ==================== AI（按需填写 API Key） ====================
   ai:
     openai:
-      api-key: 'local-dev-unused' # 实际使用 AI 前填写 API Key（原配置未提供）
+      api-key: "local-dev-unused" # 实际使用 AI 前填写 API Key（原配置未提供）
       base-url: https://api.deepseek.com
       read-timeout: 360s
       connect-timeout: 60s
@@ -90,7 +90,7 @@ spring:
         max-attempts: 3
         backoff: 500ms
       chat:
-        model: deepseek-v4-flash-vision-exp
+        model: deepseek-flash
         temperature: 0.7
         max-tokens: 1500
         top-p: 0.9
@@ -131,20 +131,20 @@ spring:
 
 # ==================== MinIO（必需） ====================
 storage:
+  type: minio
   minio:
     endpoint: http://192.168.58.130:9000
     access-key: minioadmin
-    secret-key: '123456qin'
-    secure: false
+    secret-key: "123456qin"
     connect-timeout: 10000
     write-timeout: 60000
     read-timeout: 60000
-    buckets:
-      - name: images
-      - name: videos
-      - name: temp
-      - name: documents
-      - name: avatars
+  buckets:
+    - name: images
+    - name: videos
+    - name: temp
+    - name: documents
+    - name: avatars
 
 # ==================== MyBatis-Plus ====================
 mybatis-plus:
@@ -163,11 +163,11 @@ owl:
   rabbitmq:
     enabled: false
   mail:
-    sender-name: 'OWL 官方团队'
-    username: '3436134614@qq.com'
+    sender-name: "OWL 官方团队"
+    username: "3436134614@qq.com"
     # 验证码邮件模板
     verification-code:
-      subject: '「OWL 账号验证」'
+      subject: "「OWL 账号验证」"
       body: |
         尊敬的用户：
 
@@ -185,7 +185,7 @@ owl:
         [OWL] 团队
     # 理财提醒邮件模板
     alert:
-      subject: '【OWL 理财提醒】基金 {fundCode}（{fundName}）净值触及阈值'
+      subject: "【OWL 理财提醒】基金 {fundCode}（{fundName}）净值触及阈值"
       body: |
         <p>您关注的基金「{fundName}（{fundCode}）」已触及您设置的提醒阈值：</p>
         <ul>
@@ -197,7 +197,7 @@ owl:
         <p>请登录查看详情。</p>
     # 理财总结邮件模板
     summary:
-      subject: '【OWL 理财{periodLabel}报】您关注的基金本{periodLabel}变化总结'
+      subject: "【OWL 理财{periodLabel}报】您关注的基金本{periodLabel}变化总结"
       body-header: |
         <p>您关注的 {count} 只基金本周期（{startDate} ~ {endDate}）变化如下：</p>
         <ul>

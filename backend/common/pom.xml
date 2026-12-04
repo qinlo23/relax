@@ -18,7 +18,7 @@
         <module>common-mail</module>
         <module>common-redis</module>
         <module>common-rabbitmq</module>
-        <module>common-minio</module>
+        <module>common-oss</module>
         <module>common-log</module>
     </modules>
     <dependencies />

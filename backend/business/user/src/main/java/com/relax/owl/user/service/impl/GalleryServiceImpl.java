@@ -8,8 +8,8 @@ import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.relax.owl.common.result.ResultPage;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.common.log.constant.LogType;
 import com.relax.owl.user.domain.dto.GalleryDTO;
@@ -85,11 +85,11 @@ public class GalleryServiceImpl extends ServiceImpl<GalleryMapper, GalleryDO> im
         GalleryDO galleryDO = galleryConvert.DTOConvertDO(dto);
         galleryDO.setUserId(userId);
         if (dto.getImage() != null && !dto.getImage().isEmpty()) {
-            String imageUrl = fileStorageService.upload(dto.getImage(), MinioConstant.BUCKET_IMAGES);
+            String imageUrl = fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES);
             galleryDO.setImageUrl(imageUrl);
         }
         if (dto.getThumbnail() != null && !dto.getThumbnail().isEmpty()) {
-            String thumbnailUrl = fileStorageService.upload(dto.getThumbnail(), MinioConstant.BUCKET_IMAGES);
+            String thumbnailUrl = fileStorageService.upload(dto.getThumbnail(), StorageConstant.BUCKET_IMAGES);
             galleryDO.setThumbnailUrl(thumbnailUrl);
         }
         return galleryMapper.insert(galleryDO);
@@ -105,11 +105,11 @@ public class GalleryServiceImpl extends ServiceImpl<GalleryMapper, GalleryDO> im
         GalleryDO galleryDO = galleryConvert.DTOConvertDO(dto);
         galleryDO.setId(dto.getId());
         if (dto.getImage() != null && !dto.getImage().isEmpty()) {
-            String imageUrl = fileStorageService.upload(dto.getImage(), MinioConstant.BUCKET_IMAGES);
+            String imageUrl = fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES);
             galleryDO.setImageUrl(imageUrl);
         }
         if (dto.getThumbnail() != null && !dto.getThumbnail().isEmpty()) {
-            String thumbnailUrl = fileStorageService.upload(dto.getThumbnail(), MinioConstant.BUCKET_IMAGES);
+            String thumbnailUrl = fileStorageService.upload(dto.getThumbnail(), StorageConstant.BUCKET_IMAGES);
             galleryDO.setThumbnailUrl(thumbnailUrl);
         }
         int result = galleryMapper.updateById(galleryDO);
@@ -130,12 +130,12 @@ public class GalleryServiceImpl extends ServiceImpl<GalleryMapper, GalleryDO> im
     private void fillImageUrls(GalleryDO galleryDO) {
         String imageUrl = galleryDO.getImageUrl();
         if (imageUrl != null) {
-            String resultUrl = fileStorageService.getUrl(MinioConstant.BUCKET_IMAGES, imageUrl);
+            String resultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES, imageUrl);
             galleryDO.setImageUrl(resultUrl);
         }
         String thumbnailUrl = galleryDO.getThumbnailUrl();
         if (thumbnailUrl != null && !thumbnailUrl.isEmpty()) {
-            String resultThumbnailUrl = fileStorageService.getUrl(MinioConstant.BUCKET_IMAGES, thumbnailUrl);
+            String resultThumbnailUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES, thumbnailUrl);
             galleryDO.setThumbnailUrl(resultThumbnailUrl);
         }
     }

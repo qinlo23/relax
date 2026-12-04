@@ -1,4 +1,4 @@
-package com.relax.owl.common.minio.service.impl;
+package com.relax.owl.common.oss.provider.minio;
 
 
 import io.minio.*;
@@ -8,8 +8,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import com.relax.owl.common.minio.service.FileStorageService;
-import com.relax.owl.common.minio.properties.MinioProperties;
+import com.relax.owl.common.oss.service.FileStorageService;
+import com.relax.owl.common.oss.StorageProperties;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -25,25 +25,26 @@ import java.util.UUID;
 
 @Slf4j
 @Service
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(prefix = "storage", name = "type", havingValue = "minio", matchIfMissing = true)
 @RequiredArgsConstructor
 public class MinioFileServiceImpl implements FileStorageService {
 
     private final MinioClient minioClient;
-    private final MinioProperties minioProperties;
+    private final StorageProperties storageProperties;
 
     /**
      * 项目启动时自动创建所有在配置文件中声明的 Bucket
      */
     @PostConstruct
     public void init() {
-        List<MinioProperties.BucketConfig> bucketList = minioProperties.getBuckets();
+        List<StorageProperties.BucketConfig> bucketList = storageProperties.getBuckets();
 
         if (bucketList == null || bucketList.isEmpty()) {
-            log.warn("MinIO buckets 配置为空，请检查 storage.minio.buckets 配置");
+            log.warn("MinIO buckets 配置为空，请检查 storage.buckets 配置");
             return;
         }
 
-        for (MinioProperties.BucketConfig bucketConfig : bucketList) {
+        for (StorageProperties.BucketConfig bucketConfig : bucketList) {
             String bucketName = bucketConfig.getName();
 
             if (bucketName == null || bucketName.trim().isEmpty()) {
@@ -72,7 +73,7 @@ public class MinioFileServiceImpl implements FileStorageService {
 
     @Override
     public String upload(MultipartFile file, String bucketName) {
-        try {
+        try (var input = file.getInputStream()) {
             // 生成带日期目录的文件名（推荐结构）
             String datePath = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
             String ext = getFileExtension(file.getOriginalFilename());
@@ -82,7 +83,7 @@ public class MinioFileServiceImpl implements FileStorageService {
                     PutObjectArgs.builder()
                             .bucket(bucketName)
                             .object(objectName)
-                            .stream(file.getInputStream(), file.getSize(), (long) -1)
+                            .stream(input, file.getSize(), (long) -1)
                             .contentType(file.getContentType())
                             .build()
             );

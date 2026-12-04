@@ -1,7 +1,6 @@
 package com.relax.owl.ai.service.impl;
 
 
-import io.minio.MinioClient;
 import org.springframework.stereotype.Component;
 import com.relax.owl.ai.domain.pojo.SkillMetadata;
 import com.relax.owl.ai.service.SkillRegistryService;
@@ -18,14 +17,9 @@ import java.util.Map;
  */
 
 @Component
-public class MinioSkillRegistryService implements SkillRegistryService {
+public class OssSkillRegistryService implements SkillRegistryService {
 
-    private final MinioClient minioClient; // OSS 客户端
     private final Map<String, SkillMetadata> cache = new HashMap<>();
-
-    public MinioSkillRegistryService(MinioClient minioClient) {
-        this.minioClient = minioClient;
-    }
 
     // 从 OSS 下载 Skill 配置或模板
     @Override

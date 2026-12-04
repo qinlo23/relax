@@ -1,4 +1,4 @@
-package com.relax.owl.common.minio.service;
+package com.relax.owl.common.oss.service;
 
 
 import org.springframework.web.multipart.MultipartFile;
@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
  */
 
 public interface FileStorageService {
-    String upload(MultipartFile file, String bucketName);     // 新增 bucketName 参数
+    String upload(MultipartFile file, String bucketName);     
 
     String getUrl(String bucketName, String objectName);
     /**
@@ -25,8 +25,8 @@ public interface FileStorageService {
 
     void delete(String bucketName, String objectName);
 
-    // 可选：保留旧方法作为默认实现（单个桶场景）
+    /** 上传到临时桶。 */
     default String upload(MultipartFile file) {
-        return upload(file, "temp");   // 默认使用 temp 桶
+        return upload(file, com.relax.owl.common.oss.constant.StorageConstant.BUCKET_TEMP);
     }
 }

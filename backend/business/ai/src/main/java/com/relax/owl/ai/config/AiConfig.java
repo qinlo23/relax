@@ -1,13 +1,10 @@
 package com.relax.owl.ai.config;
 
 
-import io.minio.MinioClient;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.relax.owl.ai.constant.ChatClientProperties;
-import com.relax.owl.ai.service.SkillRegistryService;
-import com.relax.owl.ai.service.impl.MinioSkillRegistryService;
 
 /**
  * 有关AI的
@@ -26,8 +23,4 @@ public class AiConfig {
                 .build();
     }
 
-    @Bean
-    public SkillRegistryService skillRegistry(MinioClient minioClient) {
-        return new MinioSkillRegistryService(minioClient);
-    }
 }

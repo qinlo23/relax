@@ -14,8 +14,8 @@ import com.relax.owl.admin.service.SpotlightService;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 import com.relax.owl.common.result.ResultPage;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.common.log.constant.LogType;
 
@@ -44,7 +44,7 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
         for(SpotlightDO spotlightDO : list) {
             String imageUrl = spotlightDO.getImageUrl();
 
-            String resultUrl = fileStorageService.getUrl(MinioConstant.BUCKET_IMAGES,imageUrl);
+            String resultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES,imageUrl);
             spotlightDO.setImageUrl(resultUrl);
         }
 
@@ -71,7 +71,7 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
         List<SpotlightDO> records = result.getRecords();
         for (SpotlightDO spotlightDO : records) {
             String imageUrl = spotlightDO.getImageUrl();
-            String resultUrl = fileStorageService.getUrl(MinioConstant.BUCKET_IMAGES, imageUrl);
+            String resultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES, imageUrl);
             spotlightDO.setImageUrl(resultUrl);
         }
         List<SpotlightVO> voList = spotlightConvert.DOConvertVO(records);
@@ -96,7 +96,7 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
     public int create(SpotlightDTO dto) {
         SpotlightDO spotlightDO= spotlightConvert.DTOConvertDO(dto);
 //        这里要把照片上传到OSS
-        String imageUrl = fileStorageService.upload(dto.getImage(), MinioConstant.BUCKET_IMAGES);
+        String imageUrl = fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES);
         spotlightDO.setImageUrl(imageUrl);
 
         return spotlightMapper.insert(spotlightDO);

@@ -14,8 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.relax.owl.common.exception.BizException;
 import com.relax.owl.common.result.ResultPage;
 import com.relax.owl.common.result.ResultStatus;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.user.domain.dto.BlogPostCreateDTO;
 import com.relax.owl.user.domain.dto.BlogPostUpdateDTO;
@@ -108,7 +108,7 @@ public class BlogPostServiceImpl implements BlogPostService {
         post.setUpdateTime(now);
 
         if (dto.getCover() != null && !dto.getCover().isEmpty()) {
-            String coverUrl = fileStorageService.upload(dto.getCover(), MinioConstant.BUCKET_IMAGES);
+            String coverUrl = fileStorageService.upload(dto.getCover(), StorageConstant.BUCKET_IMAGES);
             post.setCoverUrl(coverUrl);
         }
 
@@ -150,7 +150,7 @@ public class BlogPostServiceImpl implements BlogPostService {
             changed = true;
         }
         if (dto.getCover() != null && !dto.getCover().isEmpty()) {
-            String coverUrl = fileStorageService.upload(dto.getCover(), MinioConstant.BUCKET_IMAGES);
+            String coverUrl = fileStorageService.upload(dto.getCover(), StorageConstant.BUCKET_IMAGES);
             wrapper.set(BlogPostDO::getCoverUrl, coverUrl);
             changed = true;
         }

@@ -24,16 +24,16 @@ import com.relax.owl.admin.service.HeroVideoService;
 import com.relax.owl.common.exception.BizException;
 import com.relax.owl.common.result.ResultPage;
 import com.relax.owl.common.result.ResultStatus;
-import com.relax.owl.common.minio.constant.MinioConstant;
-import com.relax.owl.common.minio.service.FileStorageService;
+import com.relax.owl.common.oss.constant.StorageConstant;
+import com.relax.owl.common.oss.service.FileStorageService;
 import com.relax.owl.common.log.annotation.OperationLog;
 import com.relax.owl.common.log.constant.LogType;
 
 /**
  * Hero 视频业务实现。
  *
- * <p>对象存储的分工：视频放 {@link MinioConstant#BUCKET_VIDEOS}，封面图放
- * {@link MinioConstant#BUCKET_IMAGES}；数据库只存裸对象 key，出参统一预签名。</p>
+ * <p>对象存储的分工：视频放 {@link StorageConstant#BUCKET_VIDEOS}，封面图放
+ * {@link StorageConstant#BUCKET_IMAGES}；数据库只存裸对象 key，出参统一预签名。</p>
  *
  * @author slnt23
  * @since 2026/10/2
@@ -119,9 +119,9 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         validatePoster(dto.getPoster());
 
         HeroVideoDO heroVideoDO = heroVideoConvert.DTOConvertDO(dto);
-        heroVideoDO.setVideoUrl(fileStorageService.upload(dto.getVideo(), MinioConstant.BUCKET_VIDEOS));
+        heroVideoDO.setVideoUrl(fileStorageService.upload(dto.getVideo(), StorageConstant.BUCKET_VIDEOS));
         if (isPresent(dto.getPoster())) {
-            heroVideoDO.setPosterUrl(fileStorageService.upload(dto.getPoster(), MinioConstant.BUCKET_IMAGES));
+            heroVideoDO.setPosterUrl(fileStorageService.upload(dto.getPoster(), StorageConstant.BUCKET_IMAGES));
         }
         heroVideoDO.setSortOrder(dto.getSortOrder() == null ? 0 : dto.getSortOrder());
         heroVideoDO.setStatus(dto.getStatus() == null ? STATUS_ENABLED : dto.getStatus());
@@ -153,12 +153,12 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
 
         if (isPresent(dto.getVideo())) {
             validateVideo(dto.getVideo());
-            heroVideoDO.setVideoUrl(fileStorageService.upload(dto.getVideo(), MinioConstant.BUCKET_VIDEOS));
+            heroVideoDO.setVideoUrl(fileStorageService.upload(dto.getVideo(), StorageConstant.BUCKET_VIDEOS));
             replacedVideoKey = existing.getVideoUrl();
         }
         if (isPresent(dto.getPoster())) {
             validatePoster(dto.getPoster());
-            heroVideoDO.setPosterUrl(fileStorageService.upload(dto.getPoster(), MinioConstant.BUCKET_IMAGES));
+            heroVideoDO.setPosterUrl(fileStorageService.upload(dto.getPoster(), StorageConstant.BUCKET_IMAGES));
             replacedPosterKey = existing.getPosterUrl();
         }
 
@@ -167,8 +167,8 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         heroVideoMapper.updateById(heroVideoDO);
 
         // 数据库更新成功后再清理被替换掉的旧文件，避免更新失败导致文件已丢
-        deleteObjectQuietly(MinioConstant.BUCKET_VIDEOS, replacedVideoKey);
-        deleteObjectQuietly(MinioConstant.BUCKET_IMAGES, replacedPosterKey);
+        deleteObjectQuietly(StorageConstant.BUCKET_VIDEOS, replacedVideoKey);
+        deleteObjectQuietly(StorageConstant.BUCKET_IMAGES, replacedPosterKey);
         return true;
     }
 
@@ -186,8 +186,8 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         }
 
         // 先删记录再删文件；文件删除失败只记日志，不回滚已完成的删除
-        deleteObjectQuietly(MinioConstant.BUCKET_VIDEOS, existing.getVideoUrl());
-        deleteObjectQuietly(MinioConstant.BUCKET_IMAGES, existing.getPosterUrl());
+        deleteObjectQuietly(StorageConstant.BUCKET_VIDEOS, existing.getVideoUrl());
+        deleteObjectQuietly(StorageConstant.BUCKET_IMAGES, existing.getPosterUrl());
         return true;
     }
 
@@ -214,7 +214,7 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
     /**
      * 把 DO 中的裸对象 key 替换为预签名 URL。
      *
-     * <p>统一使用 {@link MinioConstant#EXPIRY_MAX_TIME}（7 天）：hero 是公开内容，
+     * <p>统一使用 {@link StorageConstant#EXPIRY_MAX_TIME}（7 天）：hero 是公开内容，
      * 长有效期没有额外风险，同时避免页面长时间停留后视频请求 403。</p>
      */
     private void fillPresignedUrls(HeroVideoDO heroVideoDO) {
@@ -223,11 +223,11 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         }
         if (StringUtils.hasText(heroVideoDO.getVideoUrl())) {
             heroVideoDO.setVideoUrl(fileStorageService.getUrl(
-                    MinioConstant.BUCKET_VIDEOS, heroVideoDO.getVideoUrl(), MinioConstant.EXPIRY_MAX_TIME));
+                    StorageConstant.BUCKET_VIDEOS, heroVideoDO.getVideoUrl(), StorageConstant.EXPIRY_MAX_TIME));
         }
         if (StringUtils.hasText(heroVideoDO.getPosterUrl())) {
             heroVideoDO.setPosterUrl(fileStorageService.getUrl(
-                    MinioConstant.BUCKET_IMAGES, heroVideoDO.getPosterUrl(), MinioConstant.EXPIRY_MAX_TIME));
+                    StorageConstant.BUCKET_IMAGES, heroVideoDO.getPosterUrl(), StorageConstant.EXPIRY_MAX_TIME));
         }
     }
 

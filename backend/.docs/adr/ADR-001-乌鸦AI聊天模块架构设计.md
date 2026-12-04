@@ -45,7 +45,7 @@
 **原因**：
 - 将"AI 能做什么"从代码中解耦，运营/产品可以上传新 Skill 模板到 OSS
 - 模板支持参数化（如 `{{product_name}}`），同一个 Skill 适配不同场景
-- `MinioSkillRegistryService` 本地缓存 Skill 元数据，避免每次调 AI 都访问 OSS
+- `OssSkillRegistryService` 本地缓存 Skill 元数据，避免每次调 AI 都访问 OSS
 - 架构上为未来的 Agent/工具调用预留了扩展点
 
 ### 5. Conversation 管理：UUID 主键 + 软删除 + Token 追踪
