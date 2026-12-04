@@ -8,14 +8,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @kite/web --filter @kite/admin dev",
-    "dev:web": "pnpm --filter @kite/web dev",
-    "dev:admin": "pnpm --filter @kite/admin dev",
+    "dev": "pnpm --filter @kite/web dev",
     "type-check": "pnpm -r type-check",
-    "build": "pnpm --filter @kite/web --filter @kite/admin build",
-    "build:web": "pnpm --filter @kite/web build",
-    "build:admin": "pnpm --filter @kite/admin build",
-    "preview": "pnpm --parallel --filter @kite/web --filter @kite/admin preview",
+    "build": "pnpm --filter @kite/web build",
+    "preview": "pnpm --filter @kite/web preview",
     "test:permissions": "node tests/permissions.mjs"
   },
   "devDependencies": {

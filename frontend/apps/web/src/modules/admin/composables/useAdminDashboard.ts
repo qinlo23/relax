@@ -17,7 +17,7 @@ export function useAdminDashboard() {
   const profileAvatar = computed(() => currentUser.value?.avatarUrl || '')
 
   const handleLogout = () => {
-    void logout().then(() => router.replace('/login'))
+    void logout().then(() => router.replace('/admin/login'))
   }
 
   onMounted(() => {

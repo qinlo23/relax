@@ -3,7 +3,7 @@ import AdminLayout from '@/layouts/AdminLayout.vue'
 
 const adminRoutes = [
   {
-    path: '/',
+    path: '/admin',
     component: AdminLayout,
     meta: {
       requiresAuth: true,
@@ -12,7 +12,7 @@ const adminRoutes = [
     children: [
       {
         path: '',
-        redirect: '/dashboard/overview',
+        redirect: '/admin/dashboard/overview',
       },
       {
         path: 'dashboard',
@@ -74,7 +74,7 @@ const adminRoutes = [
 ]
 
 for (const page of adminRoutes[0]!.children[1]!.children ?? []) {
-  const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/dashboard/${page.path}`)
+  const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/admin/dashboard/${page.path}`)
   Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured' } })
 }
 export default adminRoutes

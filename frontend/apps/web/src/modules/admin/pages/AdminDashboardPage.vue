@@ -108,7 +108,7 @@ watch(homeMenuActive, (active) => {
               </el-dropdown-menu>
             </template>
           </el-dropdown>
-          <RouterLink v-if="hasPermission('settings:read')" class="admin-shell__settings-button" to="/dashboard/settings" title="系统设置"
+          <RouterLink v-if="hasPermission('settings:read')" class="admin-shell__settings-button" to="/admin/dashboard/settings" title="系统设置"
             aria-label="系统设置">
             <el-icon>
               <Setting />

@@ -1,13 +1,12 @@
 # Kite Studio
 
-Vue 3 + TypeScript + Vite 前端，使用 pnpm workspace 管理前台、管理后台和共享包。
+Vue 3 + TypeScript + Vite 前端，使用 pnpm workspace 管理一个前后台应用和共享包。
 
 ## 结构
 
 ```text
 frontend/
-├── apps/web/          # 前台：/，业务模块仍按 modules/core/shared/layouts 分层
-├── apps/admin/        # 后台：/admin/，独立路由、登录页与构建
+├── apps/web/          # 单应用：前台 /、后台 /admin，按 modules/core/shared/layouts 分层
 ├── packages/contracts/ # 共享接口类型
 ├── packages/platform/ # HTTP、认证、权限、公共内容读取接口
 ├── packages/ui/       # 公共样式、主题、资源、登录表单
@@ -23,21 +22,15 @@ frontend/
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm dev           # 同时启动两个应用
-pnpm dev:web       # 仅前台 5173
-pnpm dev:admin     # 仅后台 5174
-pnpm type-check    # 检查所有应用和共享包
-pnpm build         # 生成 dist/web 和 dist/admin
-pnpm build:web     # 仅构建前台，保留后台产物
-pnpm build:admin   # 仅构建后台，保留前台产物
-pnpm preview       # 同时启动两个应用预览
+pnpm dev           # 启动单应用，端口 5173
+pnpm type-check    # 检查应用和共享包
+pnpm build         # 生成 dist/web
+pnpm preview       # 单应用预览，端口 5179
 ```
 
-日常统一访问 [前台](http://127.0.0.1:5173/) 和 [后台](http://127.0.0.1:5173/admin/)。
-前台开发服务器将 /admin/（含 HMR WebSocket）代理到 5174；/api 代理到 127.0.0.1:8080。
-统一入口仅方便本地开发。前后台使用独立登录存储，即使同域名部署也不共享登录态。
-单独运行后台时直接访问 5174/admin/，不依赖前台运行。
-预览统一入口为 127.0.0.1:5179，后台预览内部端口为 5180。
+统一访问前台 / 和后台 /admin；/api 代理到 127.0.0.1:8080。
+前后台共享构建和路由入口，分别维护登录及主题存储。
+跨前后台导航重新加载页面，以文档生命周期隔离权限缓存、请求与认证事件；各自内部使用 SPA 导航。
 
 后台未登录跳转 /admin/login，认证后恢复有权限的目标页，或进入第一个有权限的页面。
 前后台可共用 Java 后端账号和 /api，但分别登录并获得不同 token。
@@ -68,7 +61,6 @@ pnpm test:permissions
 
 ## Nginx 部署
 
-将 dist/web 和 dist/admin 分别放到 docker/nginx/dist/web、docker/nginx/dist/admin，
-现有 Compose 将整个 dist 挂载到 /usr/share/nginx/html。
-Nginx 配置将 / 指向 web、/admin/ 指向 admin，各自回退自己的 index.html；缺失构建资源返回 404。
-只更新一个应用时仅替换对应子目录。修改配置后先执行 `nginx -t`，通过后再重载。
+将 dist/web 放到 docker/nginx/dist/web，Compose 将 dist 挂载到 /usr/share/nginx/html。
+所有页面（含 /admin 深层地址）统一回退 web/index.html，缺失构建资源返回 404。
+修改 Nginx 配置后先执行 nginx -t，通过后再重载。
