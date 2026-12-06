@@ -18,6 +18,8 @@ const adminRoutes: RouteRecordRaw[] = [
       {
         path: 'dashboard',
         children: [
+          { path: 'requirements', name: 'admin-requirements', component: () => import('@/modules/requirement/pages/RequirementListPage.vue') },
+          { path: 'requirements/:id', name: 'admin-requirement-detail', component: () => import('@/modules/requirement/pages/RequirementDetailPage.vue') },
           {
             path: '',
             redirect: 'overview',
@@ -76,7 +78,7 @@ const adminRoutes: RouteRecordRaw[] = [
 const dashboardRoutes = adminRoutes[0]?.children?.find(route => route.path === 'dashboard')
 for (const page of dashboardRoutes?.children ?? []) {
   if (!page.path) continue
-  const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/admin/dashboard/${page.path}`)
-  Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured' } })
+  const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/admin/dashboard/${page.path === 'requirements/:id' ? 'requirements' : page.path}`)
+  Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured', role: menu?.role } })
 }
 export default adminRoutes

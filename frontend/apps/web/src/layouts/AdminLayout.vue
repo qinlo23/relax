@@ -5,7 +5,7 @@ import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { ArrowRight, Bell, Search, Setting, SwitchButton } from '@element-plus/icons-vue'
 import logoFold from '@kite/ui/assets/logos/project-fold.png'
 import logoUnfold from '@kite/ui/assets/logos/project-unfold.jpg'
-import { ADMIN_HOME_MENU_GROUP, ADMIN_MENU_ITEMS, ALL_ADMIN_MENU_ITEMS } from '@/modules/admin/constants'
+import { ADMIN_HOME_MENU_GROUP, ADMIN_MENU_ITEMS, ALL_ADMIN_MENU_ITEMS, canAccessAdminMenu } from '@/modules/admin/constants'
 import { useAdminDashboard } from '@/modules/admin/composables'
 
 const route = useRoute()
@@ -14,9 +14,9 @@ const homeMenuExpanded = ref(false)
 const accountDropdownVisible = ref(false)
 const { profileName, profileEmail, profileAvatar, handleLogout } = useAdminDashboard()
 
-const visibleMenu = computed(() => ADMIN_MENU_ITEMS.filter(item => hasPermission(item.permission)))
-const visibleHomeMenu = computed(() => ADMIN_HOME_MENU_GROUP.items.filter(item => hasPermission(item.permission)))
-const activeMenu = computed(() => ALL_ADMIN_MENU_ITEMS.find((item) => item.path === route.path))
+const visibleMenu = computed(() => ADMIN_MENU_ITEMS.filter(canAccessAdminMenu))
+const visibleHomeMenu = computed(() => ADMIN_HOME_MENU_GROUP.items.filter(canAccessAdminMenu))
+const activeMenu = computed(() => ALL_ADMIN_MENU_ITEMS.find((item) => (item.path === route.path || route.path.startsWith(item.path + '/'))))
 const homeMenuActive = computed(() => ADMIN_HOME_MENU_GROUP.items.some((item) => item.path === route.path))
 
 const activeTitle = computed(() => activeMenu.value?.label || '管理后台')
@@ -57,7 +57,7 @@ watch(homeMenuActive, (active) => {
 
         <nav class="admin-shell__nav">
           <RouterLink v-for="item in visibleMenu" :key="item.path" :to="item.path" class="admin-shell__nav-link"
-            :class="{ 'is-active': route.path === item.path }">
+            :class="{ 'is-active': activeMenu?.path === item.path }">
             <el-icon>
               <component :is="item.icon" />
             </el-icon>
@@ -76,7 +76,7 @@ watch(homeMenuActive, (active) => {
             </button>
             <div v-show="homeMenuExpanded && !sidebarCollapsed" class="admin-shell__nav-children">
               <RouterLink v-for="item in visibleHomeMenu" :key="item.path" :to="item.path"
-                class="admin-shell__nav-link admin-shell__nav-child" :class="{ 'is-active': route.path === item.path }">
+                class="admin-shell__nav-link admin-shell__nav-child" :class="{ 'is-active': activeMenu?.path === item.path }">
                 <el-icon>
                   <component :is="item.icon" />
                 </el-icon>

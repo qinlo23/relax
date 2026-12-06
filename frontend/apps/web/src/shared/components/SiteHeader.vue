@@ -215,6 +215,7 @@ onBeforeUnmount(() => {
         </RouterLink>
 
         <div class="site-header__actions">
+            <RouterLink class="site-header__button" to="/requirements" @click="emit('close-menu')">需求工单</RouterLink>
             <button class="site-header__button site-header__button--menu" type="button" @click="emit('toggle-menu')">
                 LET'S MENU
             </button>

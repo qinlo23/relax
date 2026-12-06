@@ -15,6 +15,7 @@
 
     <modules>
         <module>admin</module>
+        <module>requirement</module>
         <module>user</module>
         <module>price</module>
         <module>ai</module>

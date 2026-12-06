@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { isAuthenticated, ensureAuthorization, onAuthChange, hasPermission } from '@kite/platform/auth'
+import { isAuthenticated, ensureAuthorization, onAuthChange, hasPermission, hasRole } from '@kite/platform/auth'
 import { AUTH_SCOPE, authScopeForPath } from '@kite/platform/constants'
-import { ALL_ADMIN_MENU_ITEMS } from '@/modules/admin/constants/menu'
+import { ALL_ADMIN_MENU_ITEMS, canAccessAdminMenu } from '@/modules/admin/constants/menu'
 import adminRoutes from './modules/admin.routes'
 import frontRoutes from './modules/front.routes'
 
@@ -28,11 +28,11 @@ export function loginDestination(value: unknown): string {
   const internal = url.pathname + url.search + url.hash
   const resolved = router.resolve(internal)
   if (!resolved.matched.some(record => record.meta.requiresAuth) || !resolved.name) return '/admin'
-  if (resolved.matched.some(record => typeof record.meta.permission === 'string' && !hasPermission(record.meta.permission))) return '/admin'
+  if (resolved.matched.some(record => (typeof record.meta.permission === 'string' && !hasPermission(record.meta.permission)) || (typeof record.meta.role === 'string' && !hasRole(record.meta.role)))) return '/admin'
   return internal
 }
 
-const firstAllowed = () => ALL_ADMIN_MENU_ITEMS.find(item => hasPermission(item.permission))?.path
+const firstAllowed = () => ALL_ADMIN_MENU_ITEMS.find(canAccessAdminMenu)?.path
 const loginRedirect = (fullPath: string) => ({ name: 'admin-login', query: { redirect: fullPath } })
 
 router.beforeEach(async to => {
@@ -45,7 +45,7 @@ router.beforeEach(async to => {
     try { await ensureAuthorization() } catch { return loginRedirect(to.fullPath) }
     if (!isAuthenticated()) return loginRedirect(to.fullPath)
     if (!hasPermission('admin:access') || !firstAllowed()) return { name: 'admin-forbidden' }
-    if (to.matched.some(record => typeof record.meta.permission === 'string' && !hasPermission(record.meta.permission))) {
+    if (to.matched.some(record => (typeof record.meta.permission === 'string' && !hasPermission(record.meta.permission)) || (typeof record.meta.role === 'string' && !hasRole(record.meta.role)))) {
       return to.name === 'admin-home-dashboard' ? firstAllowed()! : { name: 'admin-forbidden' }
     }
     return true

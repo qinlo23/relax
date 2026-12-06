@@ -52,6 +52,11 @@
         <dependencies>
             <dependency>
                 <groupId>com.relax</groupId>
+                <artifactId>requirement</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.relax</groupId>
                 <artifactId>common-core</artifactId>
                 <version>${revision}</version>
             </dependency>

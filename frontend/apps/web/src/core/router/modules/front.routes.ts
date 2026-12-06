@@ -6,6 +6,9 @@ const frontRoutes: RouteRecordRaw[] = [
     path: '/',
     component: FrontLayout,
     children: [
+      { path: 'requirements', name: 'front-requirements', component: () => import('@/modules/requirement/pages/RequirementListPage.vue'), meta: { requiresAuth: true } },
+      { path: 'requirements/new', name: 'front-requirement-create', component: () => import('@/modules/requirement/pages/RequirementCreatePage.vue'), meta: { requiresAuth: true } },
+      { path: 'requirements/:id', name: 'front-requirement-detail', component: () => import('@/modules/requirement/pages/RequirementDetailPage.vue'), meta: { requiresAuth: true } },
       {
         path: '',
         name: 'front-home',

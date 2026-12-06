@@ -18,6 +18,10 @@
     </properties>
 
     <dependencies>
+            <dependency>
+                <groupId>com.relax</groupId>
+                <artifactId>requirement</artifactId>
+            </dependency>
         <dependency>
             <groupId>com.relax</groupId>
             <artifactId>user</artifactId>

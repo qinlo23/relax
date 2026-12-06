@@ -1,0 +1,46 @@
+package com.relax.owl.requirement;
+
+import com.relax.owl.common.oss.service.FileStorageService;
+import com.relax.owl.requirement.domain.entity.RequirementAttachmentDO;
+import com.relax.owl.requirement.mapper.RequirementAttachmentMapper;
+import com.relax.owl.requirement.service.*;
+import io.minio.*;
+import org.junit.jupiter.api.*;
+import org.springframework.mock.web.MockMultipartFile;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class RequirementAttachmentServiceTest {
+    FileStorageService storage;
+    MinioClient minio;
+    RequirementAttachmentMapper files;
+    RequirementService requirements;
+    RequirementAttachmentService service;
+    @BeforeEach void setup() {
+        storage = mock(FileStorageService.class); minio = mock(MinioClient.class);
+        files = mock(RequirementAttachmentMapper.class); requirements = mock(RequirementService.class);
+        service = new RequirementAttachmentService(storage, minio, files, requirements);
+    }
+    @Test void rejectsExecutableOrSpoofedImageBeforeUploading() {
+        assertThrows(RequirementException.class, () -> service.upload(new MockMultipartFile("file", "image.png", "image/png", "not an image".getBytes())));
+        assertThrows(RequirementException.class, () -> service.upload(new MockMultipartFile("file", "script.html", "text/html", "<script/>".getBytes())));
+        verifyNoInteractions(minio, storage, files);
+    }
+    @Test void rejectsPublicBucketWithoutUploading() throws Exception {
+        when(minio.bucketExists(any())).thenReturn(true);
+        when(minio.getBucketPolicy(any())).thenReturn("{public-policy}");
+        var error = assertThrows(RequirementException.class, () -> service.upload(new MockMultipartFile("file", "text.txt", "text/plain", "text".getBytes())));
+        assertEquals(503, error.getStatus()); verifyNoInteractions(storage, files);
+    }
+    @Test void checksRequirementAccessBeforeLookingUpFile() {
+        doThrow(new RequirementException(403, "无权访问")).when(requirements).readable(1L, false);
+        assertThrows(RequirementException.class, () -> service.download(1L, 2L, false));
+        verifyNoInteractions(files, minio, storage);
+    }
+    @Test void fileFromAnotherRequirementCannotBeDownloaded() {
+        var file = new RequirementAttachmentDO(); file.setRequirementId(9L);
+        when(files.selectById(2L)).thenReturn(file);
+        assertEquals(404, assertThrows(RequirementException.class, () -> service.download(1L, 2L, false)).getStatus());
+        verifyNoInteractions(minio, storage);
+    }
+}
