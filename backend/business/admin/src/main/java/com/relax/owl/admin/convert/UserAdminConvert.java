@@ -16,6 +16,8 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface UserAdminConvert {
 
+    @org.mapstruct.Mapping(target = "roles", ignore = true)
+    @org.mapstruct.Mapping(target = "manageable", ignore = true)
     AdminUserVO toVO(UserDO userDO);
 
     List<AdminUserVO> toVO(List<UserDO> userDOS);

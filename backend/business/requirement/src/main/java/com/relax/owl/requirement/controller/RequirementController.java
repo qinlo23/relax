@@ -35,7 +35,7 @@ public class RequirementController {
         service.action(id, action, dto, false); return Result.success();
     }
     @PostMapping(value = "/attachments", consumes = "multipart/form-data")
-    public Result<Long> upload(@RequestPart("file") MultipartFile file) { return Result.success(attachments.upload(file)); }
+    public Result<Long> upload(@RequestPart("file") MultipartFile file) { return Result.success(attachments.upload(file, false)); }
     @GetMapping("/{id}/attachments/{fileId}/download")
     public Result<String> download(@PathVariable Long id, @PathVariable Long fileId) {
         return Result.success(attachments.download(id, fileId, false));

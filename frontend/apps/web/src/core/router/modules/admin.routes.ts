@@ -18,6 +18,7 @@ const adminRoutes: RouteRecordRaw[] = [
       {
         path: 'dashboard',
         children: [
+          { path: 'authorization-audit', name: 'admin-authorization-audit', component: () => import('@/modules/admin/pages/AuthorizationAuditPage.vue') },
           { path: 'requirements', name: 'admin-requirements', component: () => import('@/modules/requirement/pages/RequirementListPage.vue') },
           { path: 'requirements/:id', name: 'admin-requirement-detail', component: () => import('@/modules/requirement/pages/RequirementDetailPage.vue') },
           {

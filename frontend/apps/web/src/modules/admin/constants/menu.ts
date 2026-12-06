@@ -10,11 +10,12 @@ export interface AdminMenuItem {
 }
 
 export const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
-  { path: '/admin/dashboard/requirements', label: '需求工单', permission: 'admin:access', role: 'SUPER_ADMIN', icon: Folder },
+  { path: '/admin/dashboard/requirements', label: '需求工单', permission: 'requirement:read', icon: Folder },
   { path: '/admin/dashboard/overview', label: '控制台', permission: 'dashboard:read', icon: Monitor },
   { path: '/admin/dashboard/content', label: '内容管理', permission: 'content:read', icon: Folder },
   { path: '/admin/dashboard/users', label: '用户管理', permission: 'user:read', icon: User },
-  { path: '/admin/dashboard/roles', label: '角色管理', permission: 'role:manage', icon: DataAnalysis },
+  { path: '/admin/dashboard/roles', label: '角色管理', permission: 'admin:access', role: 'SUPER_ADMIN', icon: DataAnalysis },
+  { path: '/admin/dashboard/authorization-audit', label: '授权审计', permission: 'admin:access', role: 'SUPER_ADMIN', icon: DataAnalysis },
 ]
 
 export const ADMIN_HOME_MENU_GROUP = {

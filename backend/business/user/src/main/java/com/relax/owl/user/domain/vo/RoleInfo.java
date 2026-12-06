@@ -26,6 +26,8 @@ public class RoleInfo {
 
     private Boolean builtIn;
 
+    private Boolean permissionsEditable;
+
     @Schema(description = "角色描述")
     private String description;
 

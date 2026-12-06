@@ -19,7 +19,7 @@ class AuthorizationServiceTest {
     @BeforeEach void setup() {
         mapper = mock(AuthorizationMapper.class);
         roles = mock(RoleMapper.class);
-        service = new AuthorizationService(mapper, roles);
+        service = new AuthorizationService(mapper, roles, mock(com.relax.owl.user.service.AuthorizationAuditService.class));
         when(mapper.lockAdministration()).thenReturn(1L);
     }
     @AfterEach void cleanup() { SecurityContextHolder.clearContext(); }
@@ -100,7 +100,7 @@ class AuthorizationServiceTest {
         verify(mapper, never()).clearPermissions(anyLong());
     }
     @Test void nonSuperAdminCannotModifySuperAdminCredentials() {
-        doReturn(List.of(role(1,"SUPER_ADMIN",true,true))).when(mapper).roles(8L);
+        when(mapper.protectedAccount(8L)).thenReturn(1L);
         assertThrows(AccessDeniedException.class, () -> service.guardAccountMutation(8L));
     }
 }

@@ -97,7 +97,7 @@ let pending: Promise<void> | null = null
 
 export const hasRole = (role: string): boolean => accessUser.value?.roles?.includes(role) ?? false
 export const hasPermission = (permission: string): boolean =>
-  permission === 'role:manage' ? hasRole('SUPER_ADMIN') : accessUser.value?.permissions?.includes(permission) ?? false
+  accessUser.value?.permissions?.includes(permission) ?? false
 
 export async function ensureAuthorization(): Promise<void> {
   const token = getToken()

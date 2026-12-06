@@ -16,7 +16,7 @@ import java.util.*;
 @RestController
 @RequestMapping("/api/admin/requirements")
 @RequiredArgsConstructor
-@org.springframework.security.access.prepost.PreAuthorize("hasRole('SUPER_ADMIN')")
+@org.springframework.security.access.prepost.PreAuthorize("hasRole('SUPER_ADMIN') or hasAuthority('requirement:read')")
 public class RequirementAdminController {
     private final RequirementService service;
     private final RequirementAttachmentService attachments;
@@ -35,14 +35,14 @@ public class RequirementAdminController {
         service.action(id, action, dto, true); return Result.success();
     }
     @PostMapping(value = "/attachments", consumes = "multipart/form-data")
-    public Result<Long> upload(@RequestPart("file") MultipartFile file) { return Result.success(attachments.upload(file)); }
+    public Result<Long> upload(@RequestPart("file") MultipartFile file) { return Result.success(attachments.upload(file, true)); }
     @GetMapping("/{id}/attachments/{fileId}/download")
     public Result<String> download(@PathVariable Long id, @PathVariable Long fileId) {
         return Result.success(attachments.download(id, fileId, true));
     }
     @GetMapping("/members")
-    public Result<List<RequirementMemberVO>> members(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "false") boolean administrators) {
-        return Result.success(service.members(keyword, administrators));
+    public Result<List<RequirementMemberVO>> members(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "") String capability) {
+        return Result.success(service.members(keyword, capability));
     }
     @PutMapping("/{id}/draft")
     public Result<Void> draft(@PathVariable Long id, @Valid @RequestBody RequirementContentDTO dto) {

@@ -15,7 +15,7 @@ const user = {
   permissions: [],
   avatarUrl: '',
 }
-const administrator = { ...user, id: 1, userCode: 'admin', nickname: '上帝管理员', roles: ['SUPER_ADMIN'], permissions: ['admin:access'] }
+const administrator = { ...user, id: 1, userCode: 'admin', nickname: '上帝管理员', roles: ['SUPER_ADMIN'], permissions: ['admin:access', ...['read','create','organize','assign','plan','develop','close','comment'].map(action => 'requirement:' + action)] }
 const labels = {
   DRAFT: '待整理',
   CONFIRMING: '待确认',
@@ -87,8 +87,8 @@ async function session(profile) {
       if (suffix === '/statistics') data = Object.fromEntries(Object.keys(labels).map((status) => [status, item?.status === status ? 1 : 0]))
       else if (suffix === '/members')
         data = [
-          { id: 1, name: '上帝管理员', administrator: true },
-          { id: 2, name: '业务提出人', administrator: false },
+          { id: 1, name: '上帝管理员', organizer: true, developer: true },
+          { id: 2, name: '业务提出人', organizer: false, developer: false },
         ]
       else if (suffix === '/attachments') data = ++fileCount
       else if (suffix === '' && request.method() === 'GET') data = { records: item ? [item] : [], total: item ? 1 : 0 }

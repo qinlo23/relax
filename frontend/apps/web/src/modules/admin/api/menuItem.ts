@@ -15,7 +15,7 @@ function toFormData(data: MenuItemDTO): FormData {
   return formData
 }
 
-/** 菜单项：管理端接口要求 ADMIN，公开读接口免登录 */
+/** 菜单项：管理端按业务操作权限授权，公开读接口免登录 */
 export const menuItemApi = {
   /** 分页获取全部菜单项 — GET /admin/menu-item/page */
   page(pageNum = 1, pageSize = 10): Promise<Result<PageResult<MenuItemVO>>> {

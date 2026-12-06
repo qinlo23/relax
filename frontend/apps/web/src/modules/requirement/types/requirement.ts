@@ -79,7 +79,8 @@ export interface RequirementDetailVO {
 export interface RequirementMemberVO {
   id: number
   name: string
-  administrator: boolean
+  organizer: boolean
+  developer: boolean
 }
 export interface CreateRequirementDTO {
   title: string

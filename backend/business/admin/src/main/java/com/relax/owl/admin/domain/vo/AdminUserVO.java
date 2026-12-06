@@ -40,6 +40,8 @@ public class AdminUserVO {
     @Schema(description = "状态：0=正常，1=封禁")
     private Byte status;
 
+    private Boolean manageable;
+
     @Schema(description = "头像URL")
     private String avatarUrl;
 

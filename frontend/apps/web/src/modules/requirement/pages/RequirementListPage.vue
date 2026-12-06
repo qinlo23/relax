@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hasPermission } from '@kite/platform/auth'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useRequirementList } from '@/modules/requirement/composables/useRequirementList'
@@ -24,7 +25,7 @@ function created(id: number) {
         <h1>{{ admin ? '需求工单工作台' : '我的需求工单' }}</h1>
         <p>从提出到交付，让每一项需求都有记录。</p>
       </div>
-      <el-button type="primary" @click="admin ? (creating = true) : router.push('/requirements/new')">{{
+      <el-button v-if="!admin || hasPermission('requirement:create')" type="primary" @click="admin ? (creating = true) : router.push('/requirements/new')">{{
         admin ? '登记需求' : '提交需求'
       }}</el-button>
     </header>
@@ -63,8 +64,8 @@ function created(id: number) {
             ><el-option v-for="value in ['P0', 'P1', 'P2', 'P3']" :key="value" :value="value" /></el-select
         ></el-form-item>
         <el-form-item label="提出人"><RequirementMemberSelect v-model="query.requesterId" /></el-form-item>
-        <el-form-item label="需求负责人"><RequirementMemberSelect v-model="query.ownerId" administrators /></el-form-item>
-        <el-form-item label="开发负责人"><RequirementMemberSelect v-model="query.developerId" administrators /></el-form-item>
+        <el-form-item label="需求负责人"><RequirementMemberSelect v-model="query.ownerId" capability="organize" /></el-form-item>
+        <el-form-item label="开发负责人"><RequirementMemberSelect v-model="query.developerId" capability="develop" /></el-form-item>
       </template>
       <el-form-item label="创建日期"
         ><el-date-picker v-model="query.from" type="date" value-format="YYYY-MM-DD" placeholder="开始日期"

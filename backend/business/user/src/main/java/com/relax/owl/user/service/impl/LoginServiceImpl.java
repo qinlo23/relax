@@ -62,6 +62,7 @@ public class LoginServiceImpl implements LoginService {
     final CodeCacheUtil codeCacheUtil;
     private final RoleMapper roleMapper;
     private final com.relax.owl.user.mapper.AuthorizationMapper authorizationMapper;
+    private final com.relax.owl.user.service.AuthorizationAuditService audits;
     private final JwtTokenProvider jwtTokenProvider;
     private final TokenRevocationService tokenRevocationService;
 
@@ -304,6 +305,7 @@ public class LoginServiceImpl implements LoginService {
 
         userMapper.insert(userDO);
         authorizationMapper.assign(userDO.getId(), defaultRole.getId());
+        audits.record("USER_ROLES", "USER", userDO.getId(), java.util.List.of(), java.util.List.of(defaultRole.getId()));
         return userDO;
     }
 

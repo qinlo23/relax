@@ -34,14 +34,14 @@ watch(
         ><el-form-item label="优先级" required
           ><el-select v-model="form.priority"
             ><el-option v-for="value in ['P0', 'P1', 'P2', 'P3']" :key="value" :value="value" /></el-select></el-form-item
-        ><el-form-item label="需求负责人" required><RequirementMemberSelect v-model="form.ownerId" administrators /></el-form-item
+        ><el-form-item label="需求负责人" required><RequirementMemberSelect v-model="form.ownerId" capability="organize" /></el-form-item
       ></template>
       <template v-if="action === 'assess'"
         ><el-form-item label="预计工作量（人日）" required
           ><el-input-number v-model="form.estimatedDays" :min="0.01" :max="99999" :precision="2" :step="0.01" /></el-form-item
       ></template>
       <template v-if="action === 'schedule'">
-        <el-form-item label="开发负责人" required><RequirementMemberSelect v-model="form.developerId" administrators /></el-form-item>
+        <el-form-item label="开发负责人" required><RequirementMemberSelect v-model="form.developerId" capability="develop" /></el-form-item>
         <el-form-item label="计划开始日期" required
           ><el-date-picker v-model="form.plannedStart" type="date" value-format="YYYY-MM-DD"
         /></el-form-item>

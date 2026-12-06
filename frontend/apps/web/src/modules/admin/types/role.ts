@@ -3,6 +3,7 @@ export interface RoleVO {
   /** 角色 ID */
   id: number
   builtIn: boolean
+  permissionsEditable: boolean
   /** 角色名，最大 100 字符，唯一 */
   roleName: string
   roleCode: string

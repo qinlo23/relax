@@ -33,6 +33,7 @@ export interface AdminUserVO {
   roles: import('./role').RoleVO[]
   /** 0=正常，1=封禁 */
   status: AdminUserStatus
+  manageable: boolean
   /** 头像 URL */
   avatarUrl: string
   /** 备注 */

@@ -11,7 +11,7 @@ import type { PageResult, Result } from '@kite/contracts'
 
 const ADMIN_USER_BASE_URL = '/admin/user-do'
 
-/** 后台用户管理（要求 ROLE_ADMIN） */
+/** 后台用户管理（按 user:* 授权，角色分配仅供 SUPER_ADMIN 使用） */
 export const adminUserApi = {
   /** 用户分页列表 — GET /admin/user-do */
   list(params?: AdminUserQuery): Promise<Result<PageResult<AdminUserVO>>> {

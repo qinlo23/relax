@@ -20,7 +20,6 @@ import java.util.List;
 @PreAuthorize("hasRole('SUPER_ADMIN')")
 @Transactional(rollbackFor = Exception.class)
 public class RoleServiceImpl implements RoleService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RoleServiceImpl.class);
     private final RoleMapper roleMapper;
     private final AuthorizationService authorization;
     public List<RoleInfo> listAll() {
@@ -31,6 +30,8 @@ public class RoleServiceImpl implements RoleService {
         authorization.lock();
         if (command.getRoleCode() == null || !command.getRoleCode().matches("[A-Z][A-Z0-9_]{1,63}"))
             throw new BizException(ResultStatus.PARAMS_INVALID);
+        if (java.util.Set.of("SUPER_ADMIN", "ADMIN", "USER").contains(command.getRoleCode()))
+            throw new BizException(ResultStatus.PARAMS_INVALID);
         RoleDO role = new RoleDO();
         role.setRoleCode(command.getRoleCode());
         role.setRoleName(command.getRoleName().trim());
@@ -38,13 +39,13 @@ public class RoleServiceImpl implements RoleService {
         role.setEnabled(!Boolean.FALSE.equals(command.getEnabled()));
         role.setBuiltIn(false);
         roleMapper.insert(role);
-        audit(role.getId(), null, role);
+        audit("ROLE_CREATE", role.getId(), null, snapshot(role));
         return role.getId();
     }
     public Boolean update(Long id, RoleUpdateCommand command) {
         authorization.lock();
         RoleDO role = authorization.requireRole(id);
-        String before = role.toString();
+        var before = snapshot(role);
         if (command.getEnabled() != null && !command.getEnabled().equals(role.getEnabled())) {
             checkMutable(role);
             role.setEnabled(command.getEnabled());
@@ -53,7 +54,8 @@ public class RoleServiceImpl implements RoleService {
         if (command.getRoleName() != null && !command.getRoleName().isBlank()) role.setRoleName(command.getRoleName().trim());
         if (command.getDescription() != null) role.setDescription(command.getDescription());
         boolean updated = roleMapper.updateById(role) > 0;
-        if (updated) audit(id, before, role);
+        if (updated) audit(java.util.Objects.equals(before.get("enabled"), role.getEnabled()) ? "ROLE_UPDATE"
+                : Boolean.TRUE.equals(role.getEnabled()) ? "ROLE_ENABLE" : "ROLE_DISABLE", id, before, snapshot(role));
         return updated;
     }
     public Boolean deleteById(Long id) {
@@ -62,7 +64,7 @@ public class RoleServiceImpl implements RoleService {
         checkMutable(role);
         authorization.bumpRole(id);
         boolean deleted = roleMapper.deleteById(id) > 0;
-        if (deleted) audit(id, role, null);
+        if (deleted) audit("ROLE_DELETE", id, snapshot(role), null);
         return deleted;
     }
     public Boolean updateEnabled(Long id, Boolean enabled) {
@@ -70,18 +72,14 @@ public class RoleServiceImpl implements RoleService {
         command.setEnabled(enabled);
         return update(id, command);
     }
-    private void audit(Long id, Object before, Object after) {
-        Long operator = com.relax.owl.common.security.CurrentUserContext.getUserId();
-        String previous = String.valueOf(before);
-        String next = String.valueOf(after);
-        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
-            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
-                new org.springframework.transaction.support.TransactionSynchronization() {
-                    public void afterCommit() {
-                        log.info("authorization operator={} role={} before={} after={} success=true", operator, id, previous, next);
-                    }
-                });
-        }
+    private java.util.Map<String, Object> snapshot(RoleDO role) {
+        var fields = new java.util.LinkedHashMap<String, Object>();
+        fields.put("id", role.getId()); fields.put("roleCode", role.getRoleCode()); fields.put("roleName", role.getRoleName());
+        fields.put("description", role.getDescription()); fields.put("enabled", role.getEnabled()); fields.put("builtIn", role.getBuiltIn());
+        return fields;
+    }
+    private void audit(String action, Long id, Object before, Object after) {
+        authorization.audit(action, "ROLE", id, before, after);
     }
     private void checkMutable(RoleDO role) {
         if (Boolean.TRUE.equals(role.getBuiltIn())) throw new BizException(ResultStatus.ROLE_IN_USE);
@@ -89,6 +87,7 @@ public class RoleServiceImpl implements RoleService {
     private RoleInfo toVO(RoleDO role) {
         RoleInfo result = new RoleInfo();
         BeanUtils.copyProperties(role, result);
+        result.setPermissionsEditable(AuthorizationService.permissionsEditable(role));
         return result;
     }
 }

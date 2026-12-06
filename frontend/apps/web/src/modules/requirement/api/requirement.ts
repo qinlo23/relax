@@ -19,8 +19,8 @@ export const requirementApi = {
     request.post(`${base(admin)}/${id}/actions/${action}`, data),
   content: (id: string, data: RequirementContentDTO, publish: boolean): Promise<Result<void>> =>
     publish ? request.post(`/admin/requirements/${id}/versions`, data) : request.put(`/admin/requirements/${id}/draft`, data),
-  members: (keyword = '', administrators = false): Promise<Result<RequirementMemberVO[]>> =>
-    request.get('/admin/requirements/members', { params: { keyword, administrators } }),
+  members: (keyword = '', capability = ''): Promise<Result<RequirementMemberVO[]>> =>
+    request.get('/admin/requirements/members', { params: { keyword, capability } }),
   upload: (admin: boolean, file: File): Promise<Result<number>> => {
     const data = new FormData()
     data.append('file', file)

@@ -21,7 +21,7 @@ import java.util.*;
 public class AuthorizationService implements AuthorizationProvider {
     private final AuthorizationMapper mapper;
     private final RoleMapper roleMapper;
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AuthorizationService.class);
+    private final AuthorizationAuditService audits;
 
     @Transactional(readOnly = true, isolation = org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public Authorization load(Long userId) {
@@ -31,7 +31,7 @@ public class AuthorizationService implements AuthorizationProvider {
         var roles = mapper.roles(userId).stream().filter(r -> Boolean.TRUE.equals(r.getEnabled()))
                 .map(RoleDO::getRoleCode).toList();
         var permissions = roles.contains("SUPER_ADMIN")
-                ? mapper.catalog().stream().map(PermissionInfo::getCode).toList() : mapper.permissions(userId);
+                ? mapper.catalog().stream().map(PermissionInfo::getCode).toList() : mapper.permissions(userId).stream().filter(code -> !reservedPermission(code)).toList();
         return new Authorization(user.getAuthVersion(), Objects.equals(user.getStatus(), 0), roles, permissions);
     }
 
@@ -61,8 +61,12 @@ public class AuthorizationService implements AuthorizationProvider {
     /** Prevent credential/status/profile operations from becoming an indirect super-admin grant. */
     public void guardAccountMutation(Long id) {
         boolean superAdmin = com.relax.owl.common.security.PermissionChecks.has("ROLE_SUPER_ADMIN");
-        if (!superAdmin && mapper.roles(id).stream().anyMatch(r -> "SUPER_ADMIN".equals(r.getRoleCode())))
-            throw new org.springframework.security.access.AccessDeniedException("Only SUPER_ADMIN may modify a super administrator");
+        if (!superAdmin && isProtectedAccount(id))
+            throw new org.springframework.security.access.AccessDeniedException("普通管理员只能管理普通用户账号");
+    }
+    public boolean isProtectedAccount(Long id) { return mapper.protectedAccount(id) > 0; }
+    public boolean canManageAccount(Long id) {
+        return com.relax.owl.common.security.PermissionChecks.has("ROLE_SUPER_ADMIN") || !isProtectedAccount(id);
     }
     @Transactional(rollbackFor = Exception.class)
     public void initializeDefaultRole(Long userId) {
@@ -73,7 +77,7 @@ public class AuthorizationService implements AuthorizationProvider {
                 .eq(RoleDO::getRoleCode, "USER").eq(RoleDO::getEnabled, true));
         if (role == null) throw new BizException(ResultStatus.ROLE_FAILED);
         mapper.assign(userId, role.getId());
-        audit("user", userId, List.of(), List.of(role.getId()));
+        audit("USER_ROLES", "USER", userId, List.of(), List.of(role.getId()));
     }
     public void bumpUser(Long id) { mapper.bumpUser(id); }
     public void bumpRole(Long id) { mapper.bumpRole(id); }
@@ -96,7 +100,7 @@ public class AuthorizationService implements AuthorizationProvider {
         mapper.clearRoles(userId);
         ids.forEach(id -> mapper.assign(userId, id));
         mapper.bumpUser(userId);
-        audit("user", userId, before, ids);
+        audit("USER_ROLES", "USER", userId, before, ids);
     }
 
     @PreAuthorize("hasRole('SUPER_ADMIN')")
@@ -105,11 +109,11 @@ public class AuthorizationService implements AuthorizationProvider {
     public void replacePermissions(Long roleId, List<String> codes) {
         lock();
         var role = requireRole(roleId);
-        if (Boolean.TRUE.equals(role.getBuiltIn()) || codes == null || codes.stream().anyMatch(Objects::isNull))
+        if (!permissionsEditable(role) || codes == null || codes.stream().anyMatch(Objects::isNull))
             throw new BizException(ResultStatus.PARAMS_INVALID);
         var selected = new TreeSet<>(codes);
         var known = mapper.catalog().stream().map(PermissionInfo::getCode).collect(java.util.stream.Collectors.toSet());
-        if (!known.containsAll(selected)) throw new BizException(ResultStatus.PARAMS_INVALID);
+        if (!known.containsAll(selected) || selected.stream().anyMatch(AuthorizationService::reservedPermission)) throw new BizException(ResultStatus.PARAMS_INVALID);
         // An operation requires its corresponding page; all admin permissions require entry access.
         for (String code : List.copyOf(selected)) {
             String read = code.substring(0, code.indexOf(':')) + ":read";
@@ -121,18 +125,16 @@ public class AuthorizationService implements AuthorizationProvider {
         mapper.clearPermissions(roleId);
         selected.forEach(code -> mapper.grant(roleId, code));
         mapper.bumpRole(roleId);
-        audit("role-permissions", roleId, before, selected);
+        audit("ROLE_PERMISSIONS", "ROLE", roleId, before, selected);
     }
-    private void audit(String targetType, Long id, Object before, Object after) {
-        Long operator = CurrentUserContext.getUserId();
-        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
-            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
-                new org.springframework.transaction.support.TransactionSynchronization() {
-                    public void afterCommit() {
-                        log.info("authorization operator={} targetType={} target={} before={} after={} success=true", operator, targetType, id, before, after);
-                    }
-                });
-        }
+    public static boolean permissionsEditable(RoleDO role) {
+        return !java.util.Set.of("SUPER_ADMIN", "USER").contains(role.getRoleCode())
+                && (!Boolean.TRUE.equals(role.getBuiltIn()) || "ADMIN".equals(role.getRoleCode()));
     }
-
+    private static boolean reservedPermission(String code) {
+        return code.startsWith("role:") || code.startsWith("authorization:") || code.startsWith("authorization-audit:");
+    }
+    public void audit(String action, String targetType, Long id, Object before, Object after) {
+        audits.record(action, targetType, id, before, after);
+    }
 }

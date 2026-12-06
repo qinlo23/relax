@@ -30,7 +30,7 @@ public class RequirementService {
     }
     public static boolean text(String value) { return value != null && !value.isBlank(); }
     public Long actor() { return CurrentUserContext.getUserId(); }
-    public void admin() { require(PermissionChecks.has("ROLE_SUPER_ADMIN"), 403, "仅上帝管理员可管理工单"); }
+    public void admin() { RequirementAccess.require(RequirementAccess.READ); }
     public RequirementDO readable(Long id, boolean management) {
         if (management) admin();
         var item = requirements.selectById(id);
@@ -38,11 +38,15 @@ public class RequirementService {
         require(management || Objects.equals(item.getRequesterId(), actor()), 403, "无权访问该工单");
         return item;
     }
-    public List<RequirementMemberVO> members(String keyword, boolean administrators) { admin(); return members.search(keyword, administrators); }
-    private RequirementMemberVO member(Long id, boolean administrator) {
+    public List<RequirementMemberVO> members(String keyword, String capability) {
+        admin();
+        require(Set.of("", "organize", "develop").contains(capability), 400, "候选人能力无效");
+        return members.search(keyword, capability);
+    }
+    private RequirementMemberVO member(Long id, String capability) {
         var member = id == null ? null : members.find(id);
-        require(member != null && (!administrator || member.administrator()), 400,
-                administrator ? "负责人必须是有效的上帝管理员" : "请选择有效提出人");
+        require(member != null && (capability == null || ("organize".equals(capability) ? member.organizer() : member.developer())),
+                400, "请选择有效且具备相应工单权限的用户");
         return member;
     }
     private LambdaQueryWrapper<RequirementDO> query(RequirementQueryDTO q, boolean management) {
@@ -96,13 +100,13 @@ public class RequirementService {
                 .eq(RequirementAttachmentDO::getRequirementId, id)).stream()
                 .map(f -> new RequirementDetailVO.AttachmentVO(f.getId(), f.getRecordId(), f.getFileName(), f.getFileSize())).toList();
         return new RequirementDetailVO(item, draft, snapshots.stream().filter(RequirementVersionDO::getPublished).toList(),
-                history, files, RequirementWorkflow.actions(item.getStatus(), management, Objects.equals(actor(), item.getRequesterId())));
+                history, files, RequirementAccess.actions(item.getStatus(), management, Objects.equals(actor(), item.getRequesterId())));
     }
     @Transactional(rollbackFor = Exception.class)
     public Long create(CreateRequirementDTO dto, boolean management) {
-        if (management) admin();
+        if (management) RequirementAccess.require(RequirementAccess.CREATE);
         require(List.of("FEATURE", "IMPROVEMENT", "BUG", "OTHER").contains(dto.type()), 400, "需求类型无效");
-        var requester = member(management && dto.requesterId() != null ? dto.requesterId() : actor(), false);
+        var requester = member(management && dto.requesterId() != null ? dto.requesterId() : actor(), null);
         boolean oral = management && Boolean.TRUE.equals(dto.oral());
         require(!oral || text(dto.registrationReason()), 400, "口头登记请填写补录原因");
         require(dto.actualStart() == null || (oral && !dto.actualStart().isAfter(LocalDateTime.now())), 400, "补录时间无效");
@@ -113,7 +117,7 @@ public class RequirementService {
         item.setSource(oral ? "ORAL" : "ONLINE"); item.setRegistrationReason(oral ? dto.registrationReason() : null);
         item.setExpectedDate(dto.expectedDate()); item.setActualStart(dto.actualStart()); item.setStatus("DRAFT");
         item.setPriority("P2"); item.setProgress(0); item.setPublishedVersion(0); item.setConfirmedVersion(0); item.setRevision(0L);
-        if (management) { item.setOwnerId(actor()); item.setOwnerName(member(actor(), true).name()); }
+        if (management && RequirementAccess.can(RequirementAccess.ORGANIZE)) { item.setOwnerId(actor()); item.setOwnerName(member(actor(), "organize").name()); }
         var now = LocalDateTime.now(); item.setCreateBy(actor()); item.setUpdateBy(actor()); item.setCreateTime(now); item.setUpdateTime(now);
         requirements.insert(item);
         var record = record(item, "EVENT", "create", oral ? "口头登记：" + dto.registrationReason() : "提交需求", null, "DRAFT");
@@ -135,6 +139,7 @@ public class RequirementService {
     }
     @Transactional(rollbackFor = Exception.class)
     public void content(Long id, RequirementContentDTO dto, boolean publish) {
+        RequirementAccess.require(RequirementAccess.ORGANIZE);
         var item = writable(id, dto.revision(), true);
         if (publish) {
             require(text(dto.features()) && text(dto.acceptance()), 400, "发布前请填写功能需求和验收标准");
@@ -149,7 +154,7 @@ public class RequirementService {
         version.setRules(dto.rules()); version.setExceptions(dto.exceptions()); version.setAcceptance(dto.acceptance());
         version.setReason(dto.reason()); version.setPublished(publish); version.setUpdateTime(LocalDateTime.now()); version.setUpdateBy(actor());
         if (version.getId() == null) versions.insert(version); else versions.updateById(version);
-        if (item.getOwnerId() == null) { item.setOwnerId(actor()); item.setOwnerName(member(actor(), true).name()); }
+        if (item.getOwnerId() == null) { item.setOwnerId(actor()); item.setOwnerName(member(actor(), "organize").name()); }
         String previous = item.getStatus();
         if (publish) { item.setTitle(version.getTitle()); item.setPublishedVersion(version.getVersionNumber()); item.setStatus("CONFIRMING"); }
         requirements.updateById(item);
@@ -157,8 +162,9 @@ public class RequirementService {
     }
     @Transactional(rollbackFor = Exception.class)
     public void action(Long id, String action, RequirementActionDTO dto, boolean management) {
+        if (management) RequirementAccess.requireAction(action);
         var item = writable(id, dto.revision(), management);
-        var allowed = RequirementWorkflow.actions(item.getStatus(), management, Objects.equals(item.getRequesterId(), actor()));
+        var allowed = RequirementAccess.actions(item.getStatus(), management, Objects.equals(item.getRequesterId(), actor()));
         require(allowed.contains(action) && !List.of("draft", "publish").contains(action), 409, "当前状态不能执行该操作");
         String before = item.getStatus(); String kind = "EVENT"; String beforeValue = before;
         String content = dto.content();
@@ -166,7 +172,7 @@ public class RequirementService {
             require(Objects.equals(dto.versionNumber(), item.getPublishedVersion()), 409, "需求版本已变化，请查看当前版本");
         }
         switch (action) {
-            case "confirm" -> { member(actor(), false); item.setConfirmedVersion(item.getPublishedVersion()); item.setStatus("ASSESSING"); kind = "CONFIRMATION"; }
+            case "confirm" -> { member(actor(), null); item.setConfirmedVersion(item.getPublishedVersion()); item.setStatus("ASSESSING"); kind = "CONFIRMATION"; }
             case "revise" -> { requiredText(dto.content()); item.setStatus("DRAFT"); kind = "CONFIRMATION"; }
             case "assess" -> {
                 requiredText(dto.content()); require(dto.estimatedDays() != null, 400, "请填写预计工作量");
@@ -176,18 +182,18 @@ public class RequirementService {
             case "schedule" -> {
                 require(dto.plannedStart() != null && dto.plannedEnd() != null && !dto.plannedEnd().isBefore(dto.plannedStart()), 400, "计划日期无效");
                 beforeValue = "开发负责人=" + item.getDeveloperName() + "；原计划=" + item.getPlannedStart() + " ~ " + item.getPlannedEnd();
-                var developer = member(dto.developerId(), true); item.setDeveloperId(developer.id()); item.setDeveloperName(developer.name());
+                var developer = member(dto.developerId(), "develop"); item.setDeveloperId(developer.id()); item.setDeveloperName(developer.name());
                 item.setPlannedStart(dto.plannedStart()); item.setPlannedEnd(dto.plannedEnd()); kind = "DEVELOPMENT";
             }
             case "start" -> {
                 require(Objects.equals(item.getConfirmedVersion(), item.getPublishedVersion()), 409, "请先确认当前版本");
                 require(item.getPlannedStart() != null && item.getPlannedEnd() != null, 400, "请先完成排期");
-                member(item.getDeveloperId(), true); item.setStatus("DEVELOPING");
+                member(item.getDeveloperId(), "develop"); item.setStatus("DEVELOPING");
                 if (item.getActualStart() == null) item.setActualStart(LocalDateTime.now()); kind = "DEVELOPMENT";
             }
             case "progress" -> { requiredText(dto.content()); require(dto.progress() != null, 400, "请填写开发进度"); beforeValue = "进度=" + item.getProgress() + "%"; item.setProgress(dto.progress()); kind = "DEVELOPMENT"; }
             case "deliver" -> {
-                requiredText(dto.content()); member(item.getDeveloperId(), true);
+                requiredText(dto.content()); member(item.getDeveloperId(), "develop");
                 require(Objects.equals(item.getConfirmedVersion(), item.getPublishedVersion()), 409, "请先确认当前版本");
                 require(dto.actualEnd() == null || (!dto.actualEnd().isAfter(LocalDateTime.now()) && !dto.actualEnd().isBefore(item.getActualStart())), 400, "实际完成时间无效");
                 item.setActualEnd(dto.actualEnd() == null ? LocalDateTime.now() : dto.actualEnd());
@@ -204,7 +210,7 @@ public class RequirementService {
             case "metadata" -> {
                 beforeValue = "优先级=" + item.getPriority() + "；负责人=" + item.getOwnerName();
                 require(dto.priority() != null && List.of("P0", "P1", "P2", "P3").contains(dto.priority()), 400, "优先级无效");
-                var owner = member(dto.ownerId(), true); item.setPriority(dto.priority()); item.setOwnerId(owner.id()); item.setOwnerName(owner.name());
+                var owner = member(dto.ownerId(), "organize"); item.setPriority(dto.priority()); item.setOwnerId(owner.id()); item.setOwnerName(owner.name());
             }
             case "comment" -> { requiredText(dto.content()); kind = "COMMENT"; }
             default -> throw new RequirementException(400, "不支持的工单操作");

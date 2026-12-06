@@ -15,7 +15,7 @@ function toFormData(data: HeroVideoDTO): FormData {
   return formData
 }
 
-/** Hero 视频：管理端接口要求 ADMIN，公开读接口免登录 */
+/** Hero 视频：管理端按业务操作权限授权，公开读接口免登录 */
 export const heroVideoApi = {
   /** 分页获取全部 Hero 视频 — GET /admin/hero-video/page */
   page(pageNum = 1, pageSize = 10): Promise<Result<PageResult<HeroVideoItem>>> {

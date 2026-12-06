@@ -14,7 +14,10 @@ public final class RoleConstants {
     /** Spring Security 权限前缀，拼接后形如 ROLE_ADMIN */
     public static final String ROLE_PREFIX = "ROLE_";
 
-    /** 管理员角色名 */
+    /** 上帝管理员角色名 */
+    public static final String SUPER_ADMIN = "SUPER_ADMIN";
+
+    /** 普通管理员角色名 */
     public static final String ADMIN = "ADMIN";
 
     /** 商家角色名 */

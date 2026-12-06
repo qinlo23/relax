@@ -28,8 +28,17 @@ public interface AuthorizationMapper {
     void grant(@Param("roleId") Long roleId, @Param("code") String code);
     @Update("UPDATE user_account SET auth_version=auth_version+1 WHERE id=#{id}")
     void bumpUser(Long id);
-    @Update("UPDATE user_account u JOIN user_account_role ur ON ur.user_id=u.id SET u.auth_version=u.auth_version+1 WHERE ur.role_id=#{id}")
+    @Update("UPDATE user_account SET auth_version=auth_version+1 WHERE id IN (SELECT user_id FROM user_account_role WHERE role_id=#{id})")
     void bumpRole(Long id);
+    @Select("""
+        SELECT COUNT(*) FROM user_account_role ur JOIN user_role r ON r.id=ur.role_id
+        WHERE ur.user_id=#{id} AND (r.role_code IN ('SUPER_ADMIN','ADMIN') OR EXISTS(
+          SELECT 1 FROM user_role_permission rp JOIN user_permission p ON p.id=rp.permission_id
+          WHERE rp.role_id=r.id AND p.code='admin:access'))
+        """)
+    long protectedAccount(Long id);
+    @Select("SELECT COALESCE(NULLIF(nickname,''),username) FROM user_account WHERE id=#{id}")
+    String operatorName(Long id);
     // Serialize authorization changes and account removal against a stable, non-deletable row.
     @Select("SELECT id FROM user_role WHERE role_code='SUPER_ADMIN' FOR UPDATE")
     Long lockAdministration();

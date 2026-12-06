@@ -78,4 +78,13 @@ class RequirementHttpSecurityTest {
         mvc.perform(get("/api/admin/requirements/99").header("Authorization", token))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value(409));
     }
+    @Test void ordinaryAndCustomAdministratorsWithReadPermissionCanReadRequirements() throws Exception {
+        for (String role : List.of("ADMIN", "READER")) {
+            String token = token(List.of(role), List.of("admin:access", "requirement:read"));
+            when(service.statistics(true)).thenReturn(Map.of("DRAFT", 3L));
+            mvc.perform(get("/api/admin/requirements/statistics").header("Authorization", token))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.data.DRAFT").value(3));
+        }
+    }
+
 }

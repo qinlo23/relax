@@ -54,4 +54,20 @@ class UserAuthorizationBoundaryTest {
         verify(users,never()).deleteById(2L);
         verify(authorization,never()).bumpUser(anyLong());
     }
+    @Test void protectedAccountsCannotBeDeletedDisabledOrHavePasswordReset() {
+        doThrow(new AccessDeniedException("管理员账号受保护")).when(authorization).guardAccountMutation(2L);
+        assertThrows(AccessDeniedException.class,()->service.deleteById(2L));
+        assertThrows(AccessDeniedException.class,()->service.updateStatus(2L,(byte)1));
+        var password=new UserPasswordResetDTO(); password.setNewPassword("validPassword123");
+        assertThrows(AccessDeniedException.class,()->service.resetPassword(2L,password));
+        verify(users,never()).deleteById(2L); verify(authorization,never()).bumpUser(anyLong());
+    }
+    @Test void ordinaryAdminCannotCreatePrivilegedAccountBySupplyingRoleIds() {
+        var command=new UserCreateDTO(); command.setUsername("new-user"); command.setEmail("new@example.com");
+        command.setPassword("validPassword123"); command.setRoleIds(List.of(1L));
+        assertThrows(AccessDeniedException.class,()->service.create(command));
+        verify(users,never()).insert(any(UserDO.class));
+        verify(authorization,never()).replaceRoles(anyLong(),anyList());
+    }
+
 }

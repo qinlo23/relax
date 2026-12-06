@@ -4,7 +4,7 @@ import { ElMessage } from 'element-plus'
 import { requirementApi } from '@/modules/requirement/api/requirement'
 import { errorText } from '@/modules/requirement/constants/requirement'
 import type { RequirementMemberVO } from '@/modules/requirement/types/requirement'
-const props = defineProps<{ administrators?: boolean }>()
+const props = defineProps<{ capability?: 'organize' | 'develop' }>()
 const model = defineModel<number>()
 const options = ref<RequirementMemberVO[]>([])
 const loading = ref(false)
@@ -13,8 +13,8 @@ async function search(keyword = '') {
   const current = ++sequence
   loading.value = true
   try {
-    const result = await requirementApi.members(keyword, props.administrators)
-    if (current === sequence) options.value = result.data.filter((member) => !props.administrators || member.administrator)
+    const result = await requirementApi.members(keyword, props.capability)
+    if (current === sequence) options.value = result.data
   } catch (error) {
     ElMessage.error(errorText(error))
   } finally {

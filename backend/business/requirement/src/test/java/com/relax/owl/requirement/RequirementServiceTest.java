@@ -68,6 +68,8 @@ class RequirementServiceTest {
         jdbc.execute("CREATE TABLE user_account(id BIGINT PRIMARY KEY, username VARCHAR(64), nickname VARCHAR(64), status INT)");
         jdbc.execute("CREATE TABLE user_role(id BIGINT PRIMARY KEY, role_code VARCHAR(64), enabled INT)");
         jdbc.execute("CREATE TABLE user_account_role(user_id BIGINT, role_id BIGINT)");
+        jdbc.execute("CREATE TABLE user_permission(id BIGINT PRIMARY KEY, code VARCHAR(100))");
+        jdbc.execute("CREATE TABLE user_role_permission(role_id BIGINT, permission_id BIGINT)");
         jdbc.execute("INSERT INTO user_account VALUES(1,'admin','管理员',0),(2,'requester','提出人',0),(3,'other','其他用户',0)");
         jdbc.execute("INSERT INTO user_role VALUES(1,'SUPER_ADMIN',1)");
         jdbc.execute("INSERT INTO user_account_role VALUES(1,1)");
@@ -180,6 +182,42 @@ class RequirementServiceTest {
         var query = new RequirementQueryDTO(); query.setRequesterId(3L);
         assertEquals(List.of(mine), service.list(query, false).getRecords().stream().map(RequirementDO::getId).toList());
         login(1, true); assertEquals(2L, service.statistics(true).get("DRAFT"));
+    }
+
+    void loginPermissions(long id, String... permissions) {
+        var user = new LoginUser(); user.setUserId(id); CurrentUserContext.setLoginUser(user);
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("test", "",
+                java.util.stream.Stream.concat(java.util.stream.Stream.of("admin:access", "requirement:read"), java.util.Arrays.stream(permissions))
+                    .map(SimpleGrantedAuthority::new).toList()));
+    }
+    @Test void readOnlyAdminCannotWriteOrBecomeResponsibleWithoutRequiredCapability() {
+        long id = create(); developing(id);
+        var jdbc = new JdbcTemplate(context.getBean(DataSource.class));
+        jdbc.execute("INSERT INTO user_role VALUES(2,'ADMIN',1)");
+        jdbc.execute("INSERT INTO user_account_role VALUES(3,2)");
+        jdbc.execute("INSERT INTO user_permission VALUES(1,'admin:access'),(2,'requirement:read'),(3,'requirement:develop'),(4,'requirement:organize')");
+        jdbc.execute("INSERT INTO user_role_permission VALUES(2,1),(2,2)");
+        loginPermissions(3);
+        assertTrue(service.detail(id, true).actions().isEmpty());
+        assertFalse(context.getBean(RequirementMemberMapper.class).find(3L).developer());
+        assertFalse(context.getBean(RequirementMemberMapper.class).find(3L).organizer());
+        long revision = item(id).getRevision();
+        assertEquals(403, assertThrows(RequirementException.class, () -> service.action(id, "progress", command(id,"尝试开发"), true)).getStatus());
+        assertEquals(403, assertThrows(RequirementException.class, () -> service.content(id, content(id,"尝试整理","原因"), true)).getStatus());
+        assertEquals(403, assertThrows(RequirementException.class, () -> service.create(new CreateRequirementDTO("代登记", "BUG", "问题", null, 2L, false, null, null, List.of()), true)).getStatus());
+        assertEquals(revision, item(id).getRevision());
+        jdbc.execute("INSERT INTO user_role VALUES(3,'DEVELOPER',1)");
+        jdbc.execute("INSERT INTO user_account_role VALUES(3,3)");
+        jdbc.execute("INSERT INTO user_role_permission VALUES(3,3)");
+        loginPermissions(3, "requirement:develop");
+        assertEquals(Set.of("progress","deliver"),new HashSet<>(service.detail(id,true).actions()));
+        assertTrue(service.members("other","develop").stream().anyMatch(member -> member.id().equals(3L)));
+        assertTrue(service.members("other","organize").isEmpty());
+        service.action(id,"progress",command(id,"开发说明"),true);
+        assertEquals(40,item(id).getProgress());
+        assertEquals(403, assertThrows(RequirementException.class, () -> service.action(id,"cancel",command(id,"尝试关闭"),true)).getStatus());
+        jdbc.execute("UPDATE user_role SET enabled=0 WHERE id=2");
+        assertFalse(context.getBean(RequirementMemberMapper.class).find(3L).developer());
     }
 
 }

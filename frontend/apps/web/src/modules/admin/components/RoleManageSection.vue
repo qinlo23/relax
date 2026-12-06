@@ -172,7 +172,7 @@ onMounted(fetchList)
   <div class="manage-panel">
     <AdminPageHeader
       title="角色管理"
-      subtitle="后台角色维护与启停控制"
+      subtitle="上帝管理员管理授权，普通管理员按业务权限处理事务，普通用户使用前台个人功能"
       action-label="新增角色"
       @action="openCreate"
     />
@@ -181,6 +181,7 @@ onMounted(fetchList)
     <div class="manage-panel__table-wrap">
       <el-table v-if="!loading || list.length" :data="list" class="manage-panel__table">
         <el-table-column prop="id" label="ID" width="80" />
+        <el-table-column label="类型" width="100"><template #default="{ row }"><el-tag :type="row.builtIn ? 'primary' : 'info'">{{ row.builtIn ? '内置角色' : '自定义' }}</el-tag></template></el-table-column>
         <el-table-column prop="roleCode" label="角色编码" min-width="160" />
         <el-table-column prop="roleName" label="角色名" min-width="180" show-overflow-tooltip />
         <el-table-column prop="description" label="描述" min-width="280" show-overflow-tooltip />
@@ -196,7 +197,7 @@ onMounted(fetchList)
         <el-table-column label="操作" width="300" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" :icon="EditPen" @click="openEdit(row)">编辑</el-button>
-            <el-button v-if="!row.builtIn" link type="primary" @click="openPermissions(row)">配置权限</el-button>
+            <el-button v-if="row.permissionsEditable" link type="primary" @click="openPermissions(row)">配置权限</el-button>
             <el-button v-if="!row.builtIn" link :type="row.enabled ? 'warning' : 'success'" @click="toggleEnabled(row)">
               {{ row.enabled ? '禁用' : '启用' }}
             </el-button>
@@ -212,7 +213,7 @@ onMounted(fetchList)
     </div>
 
     <el-dialog :model-value="permissionRole !== null" :title="`配置权限：${permissionRole?.roleName ?? ''}`" width="min(720px, 92vw)" @close="permissionRole = null">
-      <p>保存后，关联用户需要重新登录。操作权限会自动包含对应的查看权限和后台入口权限。</p>
+      <p>保存后，关联用户需要重新登录。操作权限自动包含对应查看权限和后台入口；清空后撤回后台授权。角色分配、权限配置及授权审计仅供上帝管理员使用。</p>
       <el-checkbox-group v-model="selectedPermissions">
         <section v-for="[module, items] in groupedPermissions" :key="module" style="margin-bottom: 16px">
           <strong style="display: block">{{ module }}</strong>

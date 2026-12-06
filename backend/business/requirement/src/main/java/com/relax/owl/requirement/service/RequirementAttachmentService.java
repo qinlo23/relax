@@ -44,7 +44,8 @@ public class RequirementAttachmentService {
         } catch (RequirementException error) { throw error; }
         catch (Exception error) { throw new RequirementException(503, "附件存储暂不可用"); }
     }
-    public Long upload(MultipartFile file) {
+    public Long upload(MultipartFile file, boolean management) {
+        if (management) RequirementAccess.requireUpload();
         RequirementService.require(file != null && !file.isEmpty() && file.getSize() <= 10 * 1024 * 1024, 400, "文件必须为 1 字节至 10MB");
         String name = Objects.toString(file.getOriginalFilename(), "").replace('\\', '/');
         name = name.substring(name.lastIndexOf('/') + 1);

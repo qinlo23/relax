@@ -313,13 +313,14 @@ onMounted(() => {
           <el-table-column prop="createTime" label="创建时间" min-width="170" show-overflow-tooltip />
           <el-table-column label="操作" width="300" fixed="right">
             <template #default="{ row }">
+              <el-tag v-if="!row.manageable" type="info">受保护账号</el-tag>
               <el-button v-if="hasRole('SUPER_ADMIN')" link type="primary" @click="openAssignment(row)">分配角色</el-button>
-              <el-button v-permission="'user:update'" link type="primary" :icon="EditPen" @click="openEdit(row)">编辑</el-button>
-              <el-button v-permission="'user:reset-password'" link :icon="Key" @click="openResetPassword(row)">重置密码</el-button>
-              <el-button v-permission="'user:status'" link :type="row.status === 0 ? 'warning' : 'success'" @click="toggleStatus(row)">
+              <el-button v-if="row.manageable" v-permission="'user:update'" link type="primary" :icon="EditPen" @click="openEdit(row)">编辑</el-button>
+              <el-button v-if="row.manageable" v-permission="'user:reset-password'" link :icon="Key" @click="openResetPassword(row)">重置密码</el-button>
+              <el-button v-if="row.manageable" v-permission="'user:status'" link :type="row.status === 0 ? 'warning' : 'success'" @click="toggleStatus(row)">
                 {{ row.status === 0 ? '封禁' : '启用' }}
               </el-button>
-              <el-button v-permission="'user:delete'" link type="danger" :icon="Delete" @click="remove(row)">删除</el-button>
+              <el-button v-if="row.manageable" v-permission="'user:delete'" link type="danger" :icon="Delete" @click="remove(row)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>

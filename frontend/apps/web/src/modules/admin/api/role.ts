@@ -4,7 +4,7 @@ import type { Result } from '@kite/contracts'
 
 const ADMIN_ROLE_BASE_URL = '/admin/role-do'
 
-/** 后台角色管理（要求 ROLE_ADMIN） */
+/** 后台角色管理（仅允许 SUPER_ADMIN） */
 export const adminRoleApi = {
   permissions(): Promise<Result<import('@/modules/admin/types').PermissionInfo[]>> {
     return request.get(`${ADMIN_ROLE_BASE_URL}/permissions`)

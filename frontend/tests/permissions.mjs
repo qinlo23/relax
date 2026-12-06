@@ -10,11 +10,11 @@ const user = {
   phone: '', remark: '', avatarUrl: '', role: 'USER', roles: ['USER'], permissions: [], createTime: '',
 }
 const roleList = [
-  { id: 1, roleCode: 'SUPER_ADMIN', roleName: '超级管理员', builtIn: true, enabled: true },
-  { id: 2, roleCode: 'USER', roleName: '普通用户', builtIn: true, enabled: true },
-  { id: 3, roleCode: 'EDITOR', roleName: '运营', builtIn: false, enabled: true },
+  { id: 1, roleCode: 'SUPER_ADMIN', roleName: '超级管理员', builtIn: true, permissionsEditable: false, enabled: true },
+  { id: 2, roleCode: 'USER', roleName: '普通用户', builtIn: true, permissionsEditable: false, enabled: true },
+  { id: 3, roleCode: 'EDITOR', roleName: '运营', builtIn: false, permissionsEditable: true, enabled: true },
 ]
-const record = { ...user, username: 'tester', status: 0, roles: [roleList[1]] }
+const record = { ...user, username: 'tester', status: 0, manageable: true, roles: [roleList[1]] }
 const feature = { id: 1, icon: 'star', title: '示例特性', description: '', sortOrder: 0 }
 const pageResult = records => ({ records, total: records.length, currentPage: 1, pageSize: 10, totalPage: 1 })
 

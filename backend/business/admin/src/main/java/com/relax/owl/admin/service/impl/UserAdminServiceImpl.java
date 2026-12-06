@@ -257,9 +257,11 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
     }
 
     private void populateRoles(AdminUserVO user) {
+        user.setManageable(authorization.canManageAccount(user.getId()));
         user.setRoles(authorization.roles(user.getId()).stream().map(role -> {
             var info = new com.relax.owl.user.domain.vo.RoleInfo();
             org.springframework.beans.BeanUtils.copyProperties(role, info);
+            info.setPermissionsEditable(com.relax.owl.user.service.AuthorizationService.permissionsEditable(role));
             return info;
         }).toList());
     }
