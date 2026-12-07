@@ -17,9 +17,9 @@
     "test:rbac": "node tests/rbac.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.65.1",
-    "typescript": "^6.0.2",
-    "vue-tsc": "^3.2.6",
-    "@vue/tsconfig": "^0.9.1"
+    "@vue/tsconfig": "^0.9.1",
+    "playwright": "^1.65.2",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.0"
   }
 }

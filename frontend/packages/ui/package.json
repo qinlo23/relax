@@ -12,7 +12,7 @@
     "type-check": "vue-tsc --noEmit"
   },
   "peerDependencies": {
-    "vue": "^3.5.25",
-    "element-plus": "^2.13.7"
+    "vue": "^3.5.47",
+    "element-plus": "^2.14.9"
   }
 }

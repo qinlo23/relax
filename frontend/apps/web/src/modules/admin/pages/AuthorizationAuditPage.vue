@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import AdminPageHeader from '@/modules/admin/components/AdminPageHeader.vue'
-import { AUDIT_ACTIONS, useAuthorizationAudit } from '@/modules/admin/composables/useAuthorizationAudit'
-const { query, rows, total, loading, selected, error, load, pretty } = useAuthorizationAudit()
+import AdminPageHeader from '@/modules/admin/components/AdminPageHeader.vue';
+import { AUDIT_ACTIONS, useAuthorizationAudit } from '@/modules/admin/composables/useAuthorizationAudit';
+import type { AuthorizationAuditVO } from '@/modules/admin/types/authorization-audit';
+const { query, rows, total, loading, selected, error, load, pretty } = useAuthorizationAudit();
 </script>
 <template>
   <section class="authorization-audit">
@@ -38,7 +39,9 @@ const { query, rows, total, loading, selected, error, load, pretty } = useAuthor
       >
       <el-table-column prop="traceId" label="追踪编号" min-width="170" show-overflow-tooltip />
       <el-table-column label="变更内容" width="110"
-        ><template #default="{ row }"><el-button link type="primary" @click="selected = row">查看差异</el-button></template></el-table-column
+        ><template #default="{ row }"
+          ><el-button link type="primary" @click="selected = row as AuthorizationAuditVO">查看差异</el-button></template
+        ></el-table-column
       >
     </el-table>
     <el-pagination

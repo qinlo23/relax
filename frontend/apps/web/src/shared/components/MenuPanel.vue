@@ -1,67 +1,70 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
-const isExternalApp = (path: string) => /^\/admin(?:\/|$)/.test(path) || /^(?:https?:)?\/\//.test(path)
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Close } from '@element-plus/icons-vue'
+import { RouterLink } from 'vue-router';
+const isExternalApp = (path: string) => /^\/admin(?:\/|$)/.test(path) || /^(?:https?:)?\/\//.test(path);
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { Close } from '@element-plus/icons-vue';
 
 interface MenuItem {
-  path: string
-  title: string
-  subtitle: string
-  image: string
-  size?: 'large' | 'normal' | 'small'
+  path: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  size?: 'large' | 'normal' | 'small';
 }
 
 interface Props {
-  open: boolean
-  items: MenuItem[]
+  open: boolean;
+  items: MenuItem[];
 }
 
-defineProps<Props>()
+defineProps<Props>();
 
-const emit = defineEmits(['close'])
+const emit = defineEmits(['close']);
 
-const imageLoadStates = ref<Record<string, 'loading' | 'loaded' | 'error'>>({})
+const imageLoadStates = ref<Record<string, 'loading' | 'loaded' | 'error'>>({});
 
 function handleImageLoad(path: string) {
-  imageLoadStates.value[path] = 'loaded'
+  imageLoadStates.value[path] = 'loaded';
 }
 
 function handleImageError(path: string) {
-  imageLoadStates.value[path] = 'error'
+  imageLoadStates.value[path] = 'error';
 }
 
 function handleBackdropClick(event: MouseEvent) {
   if ((event.target as HTMLElement).classList.contains('menu-panel')) {
-    emit('close')
+    emit('close');
   }
 }
 
 function handleKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
-    emit('close')
+    emit('close');
   }
 }
 
 onMounted(() => {
-  document.addEventListener('keydown', handleKeydown)
-})
+  document.addEventListener('keydown', handleKeydown);
+});
 
 onBeforeUnmount(() => {
-  document.removeEventListener('keydown', handleKeydown)
-})
+  document.removeEventListener('keydown', handleKeydown);
+});
 </script>
 
 <template>
   <Teleport to="body">
     <Transition name="menu-panel">
-      <div v-if="open" class="menu-panel" role="dialog" aria-modal="true" aria-label="导航菜单"
-        @click="handleBackdropClick">
+      <div v-if="open" class="menu-panel" role="dialog" aria-modal="true" aria-label="导航菜单" @click="handleBackdropClick">
         <section class="menu-panel__sheet glass-panel">
           <div class="menu-panel__header">
             <h2 class="menu-panel__title">菜单</h2>
-            <button class="ui-icon-close-button ui-icon-close-button--close ui-icon-close-button--right" type="button"
-              aria-label="关闭菜单" @click="emit('close')">
+            <button
+              class="ui-icon-close-button ui-icon-close-button--close ui-icon-close-button--right"
+              type="button"
+              aria-label="关闭菜单"
+              @click="emit('close')"
+            >
               <el-icon><Close /></el-icon>
             </button>
           </div>
@@ -69,13 +72,25 @@ onBeforeUnmount(() => {
           <div class="menu-panel__divider"></div>
 
           <div class="menu-panel__masonry">
-            <component :is="isExternalApp(item.path) ? 'a' : RouterLink" v-for="item in items" :key="item.path"
-              :to="isExternalApp(item.path) ? undefined : item.path" :href="isExternalApp(item.path) ? item.path : undefined" class="menu-panel__card"
-              :class="`menu-panel__card--${item.size || 'normal'}`" @click="emit('close')">
+            <component
+              :is="isExternalApp(item.path) ? 'a' : RouterLink"
+              v-for="item in items"
+              :key="item.path"
+              :to="(isExternalApp(item.path) ? undefined : item.path) as string"
+              :href="isExternalApp(item.path) ? item.path : undefined"
+              class="menu-panel__card"
+              :class="`menu-panel__card--${item.size || 'normal'}`"
+              @click="emit('close')"
+            >
               <!-- 仅未出结果时显示闪烁骨架；加载失败时退回卡片底色 + 文案覆盖层，避免无限闪烁 -->
               <div v-if="!imageLoadStates[item.path]" class="menu-panel__card-placeholder"></div>
-              <img v-show="imageLoadStates[item.path] === 'loaded'" :src="item.image" :alt="item.title"
-                @load="handleImageLoad(item.path)" @error="handleImageError(item.path)" />
+              <img
+                v-show="imageLoadStates[item.path] === 'loaded'"
+                :src="item.image"
+                :alt="item.title"
+                @load="handleImageLoad(item.path)"
+                @error="handleImageError(item.path)"
+              />
 
               <div class="menu-panel__card-overlay">
                 <p>{{ item.title }}</p>
@@ -329,7 +344,9 @@ onBeforeUnmount(() => {
 
 :global(.menu-panel-enter-active .menu-panel__sheet),
 :global(.menu-panel-leave-active .menu-panel__sheet) {
-  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), opacity 240ms ease;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 240ms ease;
 }
 
 :global(.menu-panel-enter-from .menu-panel__sheet),
