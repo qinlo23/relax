@@ -12,8 +12,8 @@
 | common-security | JWT、用户上下文、Token 撤销接口、安全响应处理器 | common-core |
 | common-mybatis | 数据访问配置、分页转换 | common-core |
 | common-mail | 通用邮件发送 | 无 |
-| common-redis | Redis、缓存、内部 Jackson 3 序列化 | 无 |
-| common-rabbitmq | 通用 AMQP JSON 转换，不声明业务队列 | 无 |
+| common-cache | 缓存与 Redis 配置、Redis 实现（含内部 Jackson 3 序列化） | 无 |
+| common-mq | 消息队列配置、RabbitMQ 实现（通用 AMQP JSON 转换，不声明业务队列） | 无 |
 | common-oss | 通用对象存储接口、MinIO 实现 | 无 |
 | common-log | 注解、操作消息模型、切面、请求 traceId | 无 |
 

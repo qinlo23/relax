@@ -16,8 +16,8 @@
         <module>common-security</module>
         <module>common-mybatis</module>
         <module>common-mail</module>
-        <module>common-redis</module>
-        <module>common-rabbitmq</module>
+        <module>common-cache</module>
+        <module>common-mq</module>
         <module>common-oss</module>
         <module>common-log</module>
     </modules>

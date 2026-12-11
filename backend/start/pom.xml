@@ -68,7 +68,7 @@
         </dependency>
         <dependency>
             <groupId>com.relax</groupId>
-            <artifactId>common-redis</artifactId>
+            <artifactId>common-cache</artifactId>
         </dependency>
         <dependency>
             <groupId>com.relax</groupId>

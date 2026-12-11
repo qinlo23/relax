@@ -1,3 +1,9 @@
+## 2026-12-11：公共缓存与消息队列模块改名
+
+- 将 `backend/common/common-rabbitmq` 更名为 `common-mq`，保持 RabbitMQ 作为实际实现并归入 `com.relax.owl.common.mq.provider.rabbitmq`。
+- 将 `backend/common/common-redis` 更名为 `common-cache`，保持 Redis 作为实际实现并归入 `com.relax.owl.common.cache.provider.redis`。
+- 同步更新根 POM、`common`、`start`、`user` 依赖声明及公共模块架构文档。
+
 ## 2026-12-11：前端包结构收敛
 
 - 将 `@kite/contracts` 与 `@kite/platform` 并入 `apps/web`（`src/shared/types/`、`src/shared/api/`、`src/core/http/`、`src/core/auth/`），移除多余共享包。
