@@ -6,10 +6,8 @@ Vue 3 + TypeScript + Vite 前端，使用 pnpm workspace 管理单应用与 UI �
 
 ```text
 frontend/
-├── apps/web/          # 单应用：前台 /、后台 /admin，按 core/modules/shared/layouts 分层
+├── apps/web/          # 单应用：前台 /、后台 /admin，按 core/modules/shared/layouts 分层（含 tests/）
 ├── packages/ui/       # 公共样式与主题系统（不含业务组件与业务图片）
-├── tests/             # 模拟 API 的权限与功能检查
-├── types/             # 共享资源类型声明
 └── tsconfig.base.json
 ```
 

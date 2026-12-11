@@ -2,6 +2,8 @@
 
 - 将 `@kite/contracts` 与 `@kite/platform` 并入 `apps/web`（`src/shared/types/`、`src/shared/api/`、`src/core/http/`、`src/core/auth/`），移除多余共享包。
 - 将 `@kite/ui` 中的图片资源迁入 `apps/web/src/shared/assets/`，`packages/ui` 仅保留样式与主题系统。
+- 将 `frontend/tests/` 移入 `frontend/apps/web/tests/`，测试脚本与截图产物随应用归位。
+- 清理冗余的 `frontend/types/` 声明目录及相关配置引用。
 
 ## 2026-12-06：RBAC 完善
 

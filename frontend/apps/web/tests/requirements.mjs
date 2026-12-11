@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
+import path from 'node:path'
 import { chromium } from 'playwright'
+
+const artifactsDir = path.join(import.meta.dirname, 'artifacts')
 
 // Browser checks use mocked HTTP only; they never change account or business data.
 const origin = process.env.REQUIREMENT_UI_URL || 'http://127.0.0.1:5179'
@@ -263,20 +266,20 @@ try {
     actions.map((item) => item.action),
     ['confirm', 'assess', 'schedule', 'start', 'confirm', 'assess', 'start', 'deliver', 'return', 'deliver', 'accept'],
   )
-  await mkdir('tests/artifacts', { recursive: true })
+  await mkdir(artifactsDir, { recursive: true })
   await front.page.locator('.el-message').first().waitFor({ state: 'hidden' })
-  await front.page.screenshot({ path: 'tests/artifacts/requirement-front-detail.png', fullPage: true })
+  await front.page.screenshot({ path: path.join(artifactsDir, 'requirement-front-detail.png'), fullPage: true })
   await reload(admin.page, base + '/101')
   await admin.page.getByRole('tab', { name: '版本与操作记录' }).click()
   await admin.page.getByRole('heading', { name: '历史版本与字段差异' }).waitFor()
-  await admin.page.screenshot({ path: 'tests/artifacts/requirement-admin-detail.png', fullPage: true })
+  await admin.page.screenshot({ path: path.join(artifactsDir, 'requirement-admin-detail.png'), fullPage: true })
   await front.page.setViewportSize({ width: 390, height: 844 })
-  await front.page.screenshot({ path: 'tests/artifacts/requirement-mobile-detail.png', fullPage: true })
+  await front.page.screenshot({ path: path.join(artifactsDir, 'requirement-mobile-detail.png'), fullPage: true })
   assert.equal(await front.page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false)
   await admin.page.goto(origin + base)
   await admin.page.getByRole('heading', { name: '需求工单工作台' }).waitFor()
   await admin.page.getByRole('link', { name: /REQ-101/ }).waitFor()
-  await admin.page.screenshot({ path: 'tests/artifacts/requirement-admin-list.png', fullPage: true })
+  await admin.page.screenshot({ path: path.join(artifactsDir, 'requirement-admin-list.png'), fullPage: true })
   await front.page.goto(origin + '/requirements')
   await front.page.getByRole('heading', { name: '我的需求工单' }).waitFor()
   await front.page.getByRole('link', { name: /REQ-101/ }).waitFor()

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
+import path from 'node:path'
 import { chromium } from 'playwright'
+
+const artifactsDir = path.join(import.meta.dirname, 'artifacts')
 
 // UI policy tests mock HTTP and never change real accounts or grants.
 const origin = process.env.RBAC_UI_URL || 'http://127.0.0.1:5179'
@@ -143,8 +146,8 @@ try {
   await reader.page.getByRole('heading', { name: item.title, level: 1 }).waitFor()
   for (const name of ['整理需求', '提交验收', '取消工单', '发表评论'])
     assert.equal(await reader.page.getByRole('button', { name, exact: true }).count(), 0)
-  await mkdir('tests/artifacts', { recursive: true })
-  await reader.page.screenshot({ path: 'tests/artifacts/rbac-readonly-requirement.png', fullPage: true, animations: 'disabled' })
+  await mkdir(artifactsDir, { recursive: true })
+  await reader.page.screenshot({ path: path.join(artifactsDir, 'rbac-readonly-requirement.png'), fullPage: true, animations: 'disabled' })
   console.log('PASS read-only custom role has no mutation controls')
 
   const developer = await session({ ...baseUser, roles: ['DEVELOPER'], permissions: ['admin:access', 'requirement:read', 'requirement:develop'] })
@@ -185,7 +188,7 @@ try {
     0
   )
   await adminRoleRow.getByText('内置角色', { exact: true }).waitFor()
-  await superAdmin.page.screenshot({ path: 'tests/artifacts/rbac-roles.png', fullPage: true, animations: 'disabled' })
+  await superAdmin.page.screenshot({ path: path.join(artifactsDir, 'rbac-roles.png'), fullPage: true, animations: 'disabled' })
   await adminRoleRow.getByRole('button', { name: '配置权限', exact: true }).click()
   const dialog = superAdmin.page.getByRole('dialog', { name: '配置权限：普通管理员' })
   await dialog.getByText('开发及交付', { exact: true }).click()
@@ -202,7 +205,7 @@ try {
   await auditDialog.getByRole('heading', { name: '修改前' }).waitFor()
   assert.equal(await auditDialog.locator('pre').count(), 2)
   assert.ok((await auditDialog.locator('pre').last().innerText()).includes('requirement:develop'))
-  await superAdmin.page.screenshot({ path: 'tests/artifacts/rbac-authorization-audit.png', fullPage: true, animations: 'disabled' })
+  await superAdmin.page.screenshot({ path: path.join(artifactsDir, 'rbac-authorization-audit.png'), fullPage: true, animations: 'disabled' })
   await auditDialog.locator('.el-dialog__headerbtn').click()
   await auditDialog.waitFor({ state: 'hidden' })
   await superAdmin.page.locator('.el-form-item').filter({ hasText: '目标编号' }).getByRole('spinbutton').fill('3')

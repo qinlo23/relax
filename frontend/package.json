@@ -12,9 +12,9 @@
     "type-check": "pnpm -r type-check",
     "build": "pnpm --filter @kite/web build",
     "preview": "pnpm --filter @kite/web preview",
-    "test:permissions": "node tests/permissions.mjs",
-    "test:requirements": "node tests/requirements.mjs",
-    "test:rbac": "node tests/rbac.mjs"
+    "test:permissions": "pnpm --filter @kite/web test:permissions",
+    "test:requirements": "pnpm --filter @kite/web test:requirements",
+    "test:rbac": "pnpm --filter @kite/web test:rbac"
   },
   "devDependencies": {
     "@vue/tsconfig": "^0.9.1",

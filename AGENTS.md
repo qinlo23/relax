@@ -11,7 +11,7 @@
 
 - `backend/`：Java 25、Spring Boot 4.1、Maven 多模块后端。`start/` 组装应用，`common/` 提供公共基础设施，`business/` 包含 `user`、`admin`、`ai`、`price`、`caishen` 等业务模块；废弃代码放在 `.rubbish/`。
 - 后端各模块使用 `src/main/java`、`src/main/resources` 和 `src/test/java` 存放源码、资源和测试；补充文档位于 `backend/.docs/`。
-- `frontend/`：Vue 3、TypeScript + Vite、pnpm workspace。`apps/web` 统一提供前台与后台（`/admin`），应用内部按 `core/modules/shared/layouts` 分层；`packages/ui` 提供共享样式与主题系统，`tests/` 存放浏览器端权限与功能检查。
+- `frontend/`：Vue 3、TypeScript + Vite、pnpm workspace。`apps/web` 统一提供前台与后台（`/admin`），应用内部按 `core/modules/shared/layouts` 分层，浏览器端权限与功能检查位于 `apps/web/tests/`；`packages/ui` 提供共享样式与主题系统。
 - `backend/database/` 存放数据库脚本，`docker/` 存放各服务的 Compose 配置。
 
 ## 构建、测试与本地开发
