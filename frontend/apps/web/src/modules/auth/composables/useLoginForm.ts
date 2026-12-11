@@ -1,9 +1,9 @@
 import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
-import type { LoginOrRegisterParams, SendCodeParams } from '@kite/contracts'
-import { loginMailApi, loginPasswordApi, resetPasswordApi, sendCodeApi } from '@kite/platform/auth-api'
-import { getUserInfoApi } from '@kite/platform/user-api'
-import { setCurrentUser, setToken } from '@kite/platform/auth'
+import type { LoginOrRegisterParams, SendCodeParams } from '@/shared/types'
+import { loginMailApi, loginPasswordApi, resetPasswordApi, sendCodeApi } from '@/shared/api/auth'
+import { getUserInfoApi } from '@/shared/api/user'
+import { setCurrentUser, setToken } from '@/core/auth'
 
 export function useLoginForm(onAuthenticated: () => void) {
   const submitting = ref(false)

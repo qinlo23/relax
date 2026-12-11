@@ -1,4 +1,4 @@
-<!-- Monorepo：前后台统一在 apps/web；公共复用进入 packages/contracts、platform、ui；应用内保留 core/modules/shared/layouts。统一命令与部署见 README.md。 -->
+<!-- Monorepo：前后台统一在 apps/web（core/modules/shared/layouts）；packages/ui 保留公共样式与主题系统。统一命令与部署见 README.md。 -->
 # Kite — AI Agent 项目指令
 
 ## 项目概述

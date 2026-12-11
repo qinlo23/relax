@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { hasPermission } from '@kite/platform/auth'
+import { hasPermission } from '@/core/auth'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useRequirementList } from '@/modules/requirement/composables/useRequirementList'

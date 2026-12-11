@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
-import { AUTH_CHANGE_EVENT, AUTH_STORAGE_KEY, TOKEN_STORAGE_KEY } from '../constants'
+import { AUTH_CHANGE_EVENT, AUTH_STORAGE_KEY, TOKEN_STORAGE_KEY } from '@/core/auth/constants'
 
 /** 后端业务码中表示登录态失效的集合 */
 const UNAUTH_CODES = new Set([401, 401001, 401002, 401003, 401004])

@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { getUserInfoApi } from '@kite/platform/user-api'
+import { getUserInfoApi } from '@/shared/api/user'
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { sendCodeApi } from '@kite/platform/auth-api'
+import { sendCodeApi } from '@/shared/api/auth'
 import { bindEmailApi, updatePasswordApi, updateUserInfoApi } from '@/modules/user/api/profile'
-import { setCurrentUser } from '@kite/platform/auth'
+import { setCurrentUser } from '@/core/auth'
 
 const phone = ref('')
 const newEmail = ref('')

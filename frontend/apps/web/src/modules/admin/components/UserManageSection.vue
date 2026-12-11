@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { hasPermission, hasRole } from '@kite/platform/auth';
+import { hasPermission, hasRole } from '@/core/auth';
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import type { FormInstance, FormRules } from 'element-plus';

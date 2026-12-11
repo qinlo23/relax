@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { getCurrentUser, onAuthChange } from '@kite/platform/auth'
+import { getCurrentUser, onAuthChange } from '@/core/auth'
 
 const emit = defineEmits(['toggle-menu', 'open-login', 'close-menu'])
 const route = useRoute()
@@ -29,7 +29,7 @@ onBeforeUnmount(() => {
  * 旧实现仅作保留，不注册滚动、键盘或鼠标监听器。
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { getCurrentUser, onAuthChange } from '@kite/platform/auth'
+import { getCurrentUser, onAuthChange } from '@/core/auth'
 
 const props = defineProps({
     isHome: { type: Boolean, default: false },
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
 <template>
     <header class="site-header">
         <RouterLink class="site-brand" to="/" @click="emit('close-menu')">
-            <img class="site-brand__logo" src="@kite/ui/assets/logos/brand-home-header.png" alt="主页" />
+            <img class="site-brand__logo" src="@/shared/assets/logos/brand-home-header.png" alt="主页" />
             <span class="site-brand__name">主页中心</span>
         </RouterLink>
 

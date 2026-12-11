@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { ChatRequestDTO } from '@/modules/ai/types'
-import type { Result } from '@kite/contracts'
+import type { Result } from '@/shared/types'
 import { TOKEN_STORAGE_KEY } from '@/shared/constants'
 
 /** 发送聊天消息（普通请求，返回完整回复） — POST /ai/chat */

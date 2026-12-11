@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
-import { isAuthenticated } from '@kite/platform/auth'
+import { isAuthenticated } from '@/core/auth'
 import { useFrontMenu } from '@/shared/composables/useFrontMenu'
 import SiteHeader from '@/shared/components/SiteHeader.vue'
 import MenuPanel from '@/shared/components/MenuPanel.vue'

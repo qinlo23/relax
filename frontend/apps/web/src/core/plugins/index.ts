@@ -1,4 +1,4 @@
-import { permissionDirective } from '@kite/platform/directive'
+import { permissionDirective } from '@/core/auth/directive'
 import type { App } from 'vue'
 import ElementPlus from 'element-plus'
 import '@kite/ui/styles/index.scss'

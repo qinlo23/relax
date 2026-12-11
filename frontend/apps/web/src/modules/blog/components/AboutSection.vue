@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
-import { getCurrentUser } from '@kite/platform/auth'
+import { getCurrentUser } from '@/core/auth'
 import { EXAMPLE_PUBLIC_PROFILE_DEFAULTS } from '@/shared/constants'
 import { useBlogSettings } from '@/modules/blog/composables'
 import GitHubStats from './GitHubStats.vue'

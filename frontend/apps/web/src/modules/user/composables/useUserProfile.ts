@@ -1,10 +1,10 @@
-import { getUserInfoApi } from '@kite/platform/user-api'
+import { getUserInfoApi } from '@/shared/api/user'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import type { DashboardSectionId, UserInfoVO } from '@kite/contracts'
+import type { DashboardSectionId, UserInfoVO } from '@/shared/types'
 import { EXAMPLE_PUBLIC_PROFILE_DEFAULTS } from '@/shared/constants'
-import { getCurrentUser, logout, onAuthChange, setCurrentUser } from '@kite/platform/auth'
+import { getCurrentUser, logout, onAuthChange, setCurrentUser } from '@/core/auth'
 import { updateUserInfoApi } from '@/modules/user/api/profile'
 
 export function useUserProfile() {

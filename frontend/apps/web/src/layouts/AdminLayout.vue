@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { hasPermission } from '@kite/platform/auth'
+import { hasPermission } from '@/core/auth'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { ArrowRight, Bell, Search, Setting, SwitchButton } from '@element-plus/icons-vue'
-import logoFold from '@kite/ui/assets/logos/project-fold.png'
-import logoUnfold from '@kite/ui/assets/logos/project-unfold.jpg'
+import logoFold from '@/shared/assets/logos/project-fold.png'
+import logoUnfold from '@/shared/assets/logos/project-unfold.jpg'
 import { ADMIN_HOME_MENU_GROUP, ADMIN_MENU_ITEMS, ALL_ADMIN_MENU_ITEMS, canAccessAdminMenu } from '@/modules/admin/constants'
 import { useAdminDashboard } from '@/modules/admin/composables'
 

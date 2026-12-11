@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { hasPermission } from '@kite/platform/auth';
+import { hasPermission } from '@/core/auth';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import type { FormInstance, FormRules } from 'element-plus';
 import { Delete, EditPen } from '@element-plus/icons-vue';
 import AdminPageHeader from '@/modules/admin/components/AdminPageHeader.vue';
 import { featureApi } from '@/modules/admin/api';
-import type { FeatureItem } from '@kite/contracts';
+import type { FeatureItem } from '@/shared/types';
 
 interface FeatureForm {
   icon: string;

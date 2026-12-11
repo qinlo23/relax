@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import featureCardBack from '@kite/ui/assets/ui/feature-items.png'
-import type { FeatureItem } from '@kite/contracts'
+import featureCardBack from '@/shared/assets/ui/feature-items.png'
+import type { FeatureItem } from '@/shared/types'
 
 const props = withDefaults(
   defineProps<{

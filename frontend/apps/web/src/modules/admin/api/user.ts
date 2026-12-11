@@ -1,4 +1,4 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type {
   AdminUserQuery,
   AdminUserStatus,
@@ -7,7 +7,7 @@ import type {
   UserPasswordResetDTO,
   UserUpdateDTO,
 } from '@/modules/admin/types'
-import type { PageResult, Result } from '@kite/contracts'
+import type { PageResult, Result } from '@/shared/types'
 
 const ADMIN_USER_BASE_URL = '/admin/user-do'
 

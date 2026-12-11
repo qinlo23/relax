@@ -1,4 +1,4 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type {
   PriceLatestVO,
   PriceTrendVO,
@@ -9,7 +9,7 @@ import type {
   PriceCompareLocationDTO,
   PriceCompareSourceDTO,
 } from '@/modules/price/types'
-import type { Result } from '@kite/contracts'
+import type { Result } from '@/shared/types'
 
 const PRICE_BASE_URL = '/price'
 

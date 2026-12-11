@@ -5,8 +5,7 @@
   "type": "module",
   "exports": {
     "./theme": "./src/theme/index.ts",
-    "./styles/*": "./src/styles/*",
-    "./assets/*": "./src/assets/*"
+    "./styles/*": "./src/styles/*"
   },
   "scripts": {
     "type-check": "vue-tsc --noEmit"

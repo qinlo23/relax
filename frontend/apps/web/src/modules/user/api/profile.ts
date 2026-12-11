@@ -1,4 +1,4 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type {
   AddressCreateDTO,
   AddressUpdateDTO,
@@ -7,7 +7,7 @@ import type {
   PasswordUpdateDTO,
   Result,
   UserInfoUpdateDTO,
-} from '@kite/contracts'
+} from '@/shared/types'
 
 /** 更新用户信息（用户名/昵称/手机号/备注） — PUT /user/info */
 export const updateUserInfoApi = async (data: UserInfoUpdateDTO): Promise<Result<null>> => {

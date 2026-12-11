@@ -1,3 +1,8 @@
+## 2026-12-11：前端包结构收敛
+
+- 将 `@kite/contracts` 与 `@kite/platform` 并入 `apps/web`（`src/shared/types/`、`src/shared/api/`、`src/core/http/`、`src/core/auth/`），移除多余共享包。
+- 将 `@kite/ui` 中的图片资源迁入 `apps/web/src/shared/assets/`，`packages/ui` 仅保留样式与主题系统。
+
 ## 2026-12-06：RBAC 完善
 
 - 新增普通管理员 ADMIN，支持按业务配置权限，保留自定义角色与多角色授权。

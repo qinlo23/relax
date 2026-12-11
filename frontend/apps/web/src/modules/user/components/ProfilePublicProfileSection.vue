@@ -3,7 +3,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { updateAvatarApi } from '@/modules/user/api/profile'
-import type { UserInfoVO } from '@kite/contracts'
+import type { UserInfoVO } from '@/shared/types'
 
 import {
   EXAMPLE_PUBLIC_PROFILE_EMAIL_OPTIONS,

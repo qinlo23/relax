@@ -5,8 +5,8 @@ import HeroSection from '@/modules/home/components/HeroSection.vue'
 import SectionIntro from '@/modules/home/components/SectionIntro.vue'
 import SpotlightSection from '@/modules/home/components/SpotlightSection.vue'
 import { onMounted, ref } from 'vue'
-import { featureApi, spotlightApi } from '@kite/platform/content-api'
-import type { SpotlightItem, FeatureItem } from '@kite/contracts'
+import { featureApi, spotlightApi } from '@/shared/api/content'
+import type { SpotlightItem, FeatureItem } from '@/shared/types'
 
 const spotlightItems = ref<SpotlightItem[]>([])
 const featureItems = ref<FeatureItem[]>([])

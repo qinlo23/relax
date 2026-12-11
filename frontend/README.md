@@ -1,17 +1,15 @@
 # Kite Studio
 
-Vue 3 + TypeScript + Vite 前端，使用 pnpm workspace 管理一个前后台应用和共享包。
+Vue 3 + TypeScript + Vite 前端，使用 pnpm workspace 管理单应用与 UI 主题包。
 
 ## 结构
 
 ```text
 frontend/
-├── apps/web/          # 单应用：前台 /、后台 /admin，按 modules/core/shared/layouts 分层
-├── packages/contracts/ # 共享接口类型
-├── packages/platform/ # HTTP、认证、权限、公共内容读取接口
-├── packages/ui/       # 公共样式、主题、资源、登录表单
-├── tests/            # 模拟 API 的跨应用权限检查
-├── types/            # 共享资源类型声明
+├── apps/web/          # 单应用：前台 /、后台 /admin，按 core/modules/shared/layouts 分层
+├── packages/ui/       # 公共样式与主题系统（不含业务组件与业务图片）
+├── tests/             # 模拟 API 的权限与功能检查
+├── types/             # 共享资源类型声明
 └── tsconfig.base.json
 ```
 
@@ -44,8 +42,8 @@ web 使用 kite_front_* 存储，admin 使用 kite_admin_* 存储；退出和 40
 给指定应用添加依赖，例如 `pnpm --filter @kite/web add <包名>`。
 源码直接使用的依赖必须在所属包声明；Vue、Element Plus 由应用提供给共享包。
 共享包只通过 package.json exports 暴露入口，不单独发布或预编译。
-@/ 只指向当前应用；应用之间不相互引用，共享包不得反向引用 apps。
-前台公共内容读取接口放 platform，后台管理增删改接口留在 admin。
+@/ 只指向当前应用；共享包不得反向引用 apps。
+HTTP、认证、权限放在 `apps/web/src/core/`，共享类型、共享静态资源与公共读取接口放在 `apps/web/src/shared/`，后台管理增删改接口留在 `admin` 模块。
 
 ## 验证
 
@@ -65,6 +63,6 @@ pnpm test:permissions
 所有页面（含 /admin 深层地址）统一回退 web/index.html，缺失构建资源返回 404。
 修改 Nginx 配置后先执行 nginx -t，通过后再重载。
 
-认证界面及表单逻辑归属 `apps/web/src/modules/auth`，由前台登录弹窗和后台登录页共用；`packages/ui` 提供主题、样式及展示资源，不依赖认证业务。主题初始化由应用传入存储键。
+认证界面及表单逻辑归属 `apps/web/src/modules/auth`，由前台登录弹窗和后台登录页共用；`packages/ui` 仅提供主题与样式系统，不依赖认证与业务资源。主题初始化由应用传入存储键。
 
 前台统一使用 FrontLayout，通过路由 meta 的 showFooter 和 contentMode 控制页脚及全屏内容模式；Hero 保留在首页。后台公共骨架统一由 AdminLayout 承载，dashboard 为无组件路由分组，业务 URL 保持不变。

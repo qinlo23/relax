@@ -1,5 +1,5 @@
-import request from './http/request'
-import type { Result, FeatureItem, SpotlightItem, HeroVideoItem, MenuItemVO } from '@kite/contracts'
+import request from '@/core/http/request'
+import type { Result, FeatureItem, SpotlightItem, HeroVideoItem, MenuItemVO } from '@/shared/types'
 
 export const featureApi = { list: (): Promise<Result<FeatureItem[]>> => request.get('/admin/feature') }
 export const spotlightApi = { list: (): Promise<Result<SpotlightItem[]>> => request.get('/admin/spotlight') }

@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import { menuItemApi } from '@kite/platform/content-api'
-import type { MenuItem, MenuItemVO } from '@kite/contracts'
+import { menuItemApi } from '@/shared/api/content'
+import type { MenuItem, MenuItemVO } from '@/shared/types'
 
 /**
  * 前台菜单面板的数据源。

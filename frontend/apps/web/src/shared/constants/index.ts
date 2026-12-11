@@ -1,2 +1,2 @@
 export * from './user'
-export * from '@kite/platform/constants'
+export * from '@/core/auth/constants'

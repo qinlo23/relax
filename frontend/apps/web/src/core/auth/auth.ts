@@ -1,9 +1,9 @@
 
 import { shallowRef } from "vue";
-import { getUserInfoApi } from "../user-api";
-import type { UserInfoVO } from "@kite/contracts";
-import { AUTH_STORAGE_KEY, TOKEN_STORAGE_KEY, AUTH_CHANGE_EVENT } from "../constants";
-import { logoutApi } from '../auth-api'
+import { getUserInfoApi } from "@/shared/api/user";
+import type { UserInfoVO } from "@/shared/types";
+import { AUTH_STORAGE_KEY, TOKEN_STORAGE_KEY, AUTH_CHANGE_EVENT } from "./constants";
+import { logoutApi } from '@/shared/api/auth'
 
 
 /**

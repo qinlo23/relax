@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCurrentUser, logout, onAuthChange } from '@kite/platform/auth'
-import type { UserInfoVO } from '@kite/contracts'
+import { getCurrentUser, logout, onAuthChange } from '@/core/auth'
+import type { UserInfoVO } from '@/shared/types'
 
 export function useAdminDashboard() {
   const router = useRouter()

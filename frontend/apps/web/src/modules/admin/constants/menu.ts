@@ -1,4 +1,4 @@
-import { hasPermission, hasRole } from '@kite/platform/auth'
+import { hasPermission, hasRole } from '@/core/auth'
 import { DataAnalysis, Folder, Grid, House, Menu, Monitor, Picture, User, VideoCamera } from '@element-plus/icons-vue'
 
 export interface AdminMenuItem {

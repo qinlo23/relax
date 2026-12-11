@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { ItemIntroDTO, PriceItemVO } from '@/modules/price/types'
-import type { PageResult, Result } from '@kite/contracts'
+import type { PageResult, Result } from '@/shared/types'
 
 /** 价格中心物品接口 */
 export const itemApi = {

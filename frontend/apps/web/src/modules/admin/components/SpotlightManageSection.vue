@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { hasPermission } from '@kite/platform/auth';
+import { hasPermission } from '@/core/auth';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import type { FormInstance, FormRules, UploadFile, UploadUserFile } from 'element-plus';
 import { Delete, EditPen, Plus } from '@element-plus/icons-vue';
 import AdminPageHeader from '@/modules/admin/components/AdminPageHeader.vue';
 import { spotlightApi } from '@/modules/admin/api';
-import type { SpotlightItem } from '@kite/contracts';
+import type { SpotlightItem } from '@/shared/types';
 
 interface SpotlightForm {
   eyebrow: string;

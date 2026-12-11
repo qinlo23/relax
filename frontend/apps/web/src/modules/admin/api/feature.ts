@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { FeatureDTO } from '@/modules/admin/types'
-import type { FeatureItem, PageResult, Result } from '@kite/contracts'
+import type { FeatureItem, PageResult, Result } from '@/shared/types'
 
 const FEATURE_BASE_URL = '/admin/feature'
 

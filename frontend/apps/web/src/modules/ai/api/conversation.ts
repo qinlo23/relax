@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { ConversationVO, CreateConversationDTO, MessageVO } from '@/modules/ai/types'
-import type { Result } from '@kite/contracts'
+import type { Result } from '@/shared/types'
 
 /** 新建会话 */
 export const createConversationApi = (data?: CreateConversationDTO): Promise<Result<string>> => {

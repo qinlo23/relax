@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { logout } from '@kite/platform/auth'
+import { logout } from '@/core/auth'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 async function switchAccount() { await logout(); await router.replace('/admin/login') }

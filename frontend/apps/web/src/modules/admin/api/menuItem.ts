@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { MenuItemDTO } from '@/modules/admin/types'
-import type { MenuItemVO, PageResult, Result } from '@kite/contracts'
+import type { MenuItemVO, PageResult, Result } from '@/shared/types'
 
 const MENU_ITEM_BASE_URL = '/admin/menu-item'
 

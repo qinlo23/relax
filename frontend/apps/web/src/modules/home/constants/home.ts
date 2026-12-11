@@ -1,4 +1,4 @@
-import type { SectionIntroData } from '@kite/contracts'
+import type { SectionIntroData } from '@/shared/types'
 
 // 首页内容区的介绍数据，每个对象包含眉头、标题和描述
 export const HOME_SECTION_INTROS: SectionIntroData[] = [

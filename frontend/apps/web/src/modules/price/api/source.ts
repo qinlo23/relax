@@ -1,5 +1,5 @@
-import request from '@kite/platform/http'
-import type { Result } from '@kite/contracts'
+import request from '@/core/http/request'
+import type { Result } from '@/shared/types'
 
 /** 价格中心来源接口 */
 export const sourceApi = {

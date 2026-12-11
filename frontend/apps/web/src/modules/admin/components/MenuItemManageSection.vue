@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { hasPermission } from '@kite/platform/auth';
+import { hasPermission } from '@/core/auth';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import type { FormInstance, FormRules, UploadFile, UploadUserFile } from 'element-plus';
@@ -7,7 +7,7 @@ import { Delete, EditPen, Plus } from '@element-plus/icons-vue';
 import AdminPageHeader from '@/modules/admin/components/AdminPageHeader.vue';
 import { menuItemApi } from '@/modules/admin/api';
 import { CARD_SIZE_OPTIONS, FRONT_ROUTE_OPTIONS } from '@/modules/admin/constants';
-import type { MenuItemVO } from '@kite/contracts';
+import type { MenuItemVO } from '@/shared/types';
 
 interface MenuItemForm {
   title: string;

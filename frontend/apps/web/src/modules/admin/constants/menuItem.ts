@@ -1,4 +1,4 @@
-import type { ProfileSelectOption } from '@kite/contracts'
+import type { ProfileSelectOption } from '@/shared/types'
 
 /**
  * 菜单项可跳转的前端路由选项。

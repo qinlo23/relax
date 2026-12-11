@@ -1,5 +1,5 @@
-import request from '@kite/platform/http'
-import type { Result } from '@kite/contracts'
+import request from '@/core/http/request'
+import type { Result } from '@/shared/types'
 import type {
   CreateRequirementDTO,
   RequirementActionDTO,

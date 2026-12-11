@@ -1,5 +1,5 @@
-import request from '@kite/platform/http'
-import type { PageResult, Result } from '@kite/contracts'
+import request from '@/core/http/request'
+import type { PageResult, Result } from '@/shared/types'
 import type { GalleryCreateDTO, GalleryItemVO, GalleryUpdateDTO } from '@/modules/gallery/types'
 
 const GALLERY_BASE_URL = '/gallery'

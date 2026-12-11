@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "2.3.2",
-    "@kite/contracts": "workspace:*",
-    "@kite/platform": "workspace:*",
     "@kite/ui": "workspace:*",
     "@vueuse/core": "15.1.0",
     "axios": "^1.22.0",

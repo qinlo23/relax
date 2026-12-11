@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProfileCardExample } from '@kite/contracts'
+import type { ProfileCardExample } from '@/shared/types'
 
 defineProps<{
   cards: ProfileCardExample[]

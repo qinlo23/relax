@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import { heroVideoApi } from '@kite/platform/content-api'
-import type { HeroVideoItem } from '@kite/contracts'
+import { heroVideoApi } from '@/shared/api/content'
+import type { HeroVideoItem } from '@/shared/types'
 
 /**
  * 首页 Hero 视频：挂载时从后端拉取当前生效的那一条。

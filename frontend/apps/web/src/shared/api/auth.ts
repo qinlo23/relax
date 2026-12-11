@@ -1,6 +1,5 @@
-import request from './http/request'
-import type { EmailLoginDTO, PasswordLoginDTO, ResetPasswordDTO, SendCodeDTO } from '@kite/contracts'
-import type { Result } from '@kite/contracts'
+import request from '@/core/http/request'
+import type { EmailLoginDTO, PasswordLoginDTO, ResetPasswordDTO, SendCodeDTO, Result } from '@/shared/types'
 
 /** 发送邮箱验证码 — POST /auth/send-code */
 export const sendCodeApi = async (data: SendCodeDTO): Promise<Result<string>> => {

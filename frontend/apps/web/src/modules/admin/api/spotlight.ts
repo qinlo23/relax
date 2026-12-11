@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { SpotlightCreateDTO, SpotlightUpdateDTO } from '@/modules/admin/types'
-import type { PageResult, Result, SpotlightItem } from '@kite/contracts'
+import type { PageResult, Result, SpotlightItem } from '@/shared/types'
 
 const SPOTLIGHT_BASE_URL = '/admin/spotlight'
 

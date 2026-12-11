@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { HeroVideoDTO } from '@/modules/admin/types'
-import type { HeroVideoItem, PageResult, Result } from '@kite/contracts'
+import type { HeroVideoItem, PageResult, Result } from '@/shared/types'
 
 const HERO_VIDEO_BASE_URL = '/admin/hero-video'
 

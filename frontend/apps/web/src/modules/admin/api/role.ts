@@ -1,6 +1,6 @@
-import request from '@kite/platform/http'
+import request from '@/core/http/request'
 import type { RoleCreateDTO, RoleUpdateDTO, RoleVO } from '@/modules/admin/types'
-import type { Result } from '@kite/contracts'
+import type { Result } from '@/shared/types'
 
 const ADMIN_ROLE_BASE_URL = '/admin/role-do'
 

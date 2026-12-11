@@ -1,4 +1,4 @@
-import type { NavSection, ProfileCardExample, ProfileSelectOption } from '@kite/contracts'
+import type { NavSection, ProfileCardExample, ProfileSelectOption } from '@/shared/types'
 
 // GitHub 风格设置侧栏：用户
 export const PROFILE_SETTINGS_NAV_SECTIONS: NavSection[] = [
