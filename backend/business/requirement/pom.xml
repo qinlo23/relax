@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <parent><groupId>com.relax</groupId><artifactId>OWL</artifactId><version>${revision}</version><relativePath>../../pom.xml</relativePath></parent>
+    <parent><groupId>com.relax</groupId><artifactId>relax</artifactId><version>${revision}</version><relativePath>../../pom.xml</relativePath></parent>
     <artifactId>requirement</artifactId>
     <dependencies>
         <dependency><groupId>com.relax</groupId><artifactId>common-core</artifactId></dependency>

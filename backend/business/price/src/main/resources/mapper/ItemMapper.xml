@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.relax.owl.price.mapper.ItemMapper">
+<mapper namespace="com.relax.price.mapper.ItemMapper">
 
-    <select id="selectPageItems" resultType="com.relax.owl.price.domain.vo.PriceItemVO">
+    <select id="selectPageItems" resultType="com.relax.price.domain.vo.PriceItemVO">
         SELECT pi.id          AS itemId,
                pi.item_name   AS itemName,
                pi.unit,

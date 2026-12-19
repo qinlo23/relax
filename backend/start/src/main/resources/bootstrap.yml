@@ -1,7 +1,7 @@
 #spring:
 ##      nacos
 #  application:
-#    name: OWL       # 必须，与 Nacos 中的 dataId 对应（如 your-application-name.yaml）
+#    name: relax       # 必须，与 Nacos 中的 dataId 对应（如 your-application-name.yaml）
 #
 #  cloud:
 #    nacos:

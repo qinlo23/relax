@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.relax.owl.user.mapper.GalleryMapper">
+<mapper namespace="com.relax.user.mapper.GalleryMapper">
 
-    <select id="selectListByUserId" resultType="com.relax.owl.user.domain.entity.GalleryDO">
+    <select id="selectListByUserId" resultType="com.relax.user.domain.entity.GalleryDO">
         select id,
                user_id,
                title,

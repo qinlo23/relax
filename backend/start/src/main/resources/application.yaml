@@ -1,6 +1,6 @@
 spring:
   application:
-    name: OWL
+    name: relax
   profiles:
     default: dev
 
@@ -16,6 +16,6 @@ spring:
   #     username: ${NACOS_USERNAME}
   #     password: ${NACOS_PASSWORD}
   #     config:
-  #       namespace: ${NACOS_NAMESPACE:owl}
+  #       namespace: ${NACOS_NAMESPACE:relax}
   #     discovery:
-  #       namespace: ${NACOS_NAMESPACE:owl}
+  #       namespace: ${NACOS_NAMESPACE:relax}

@@ -1,16 +1,16 @@
-# owl 数据库目录
+# relax 数据库目录
 
-`owl.sql` 是新库初始化的完整基线，由原 `sql/` 中的模块脚本按依赖顺序合并而成。文件内按模块添加分隔注释，包含数据库、全部业务表、初始角色、账号及 28 项权限目录。
+`relax.sql` 是新库初始化的完整基线，由原 `sql/` 中的模块脚本按依赖顺序合并而成。文件内按模块添加分隔注释，包含数据库、全部业务表、初始角色、账号及 28 项权限目录。
 
 ## 初始化
 
-要求 MySQL 8.4，数据库名为 `owl`，字符集为 `utf8mb4`，排序规则为 `utf8mb4_0900_ai_ci`。从仓库根目录执行：
+要求 MySQL 8.4，数据库名为 `relax`，字符集为 `utf8mb4`，排序规则为 `utf8mb4_0900_ai_ci`。从仓库根目录执行：
 
 ```bash
-mysql -h 127.0.0.1 -u root -p < backend/.database/owl.sql
+mysql -h 127.0.0.1 -u root -p < backend/.database/relax.sql
 ```
 
-图形化客户端可直接执行 `owl.sql` 全文。也可以进入 `backend/.database/` 后执行 `mysql -h 127.0.0.1 -u root -p < init.sql`；该入口使用 MySQL 客户端的 `SOURCE owl.sql` 命令。
+图形化客户端可直接执行 `relax.sql` 全文。也可以进入 `backend/.database/` 后执行 `mysql -h 127.0.0.1 -u root -p < init.sql`；该入口使用 MySQL 客户端的 `SOURCE relax.sql` 命令。
 
 本脚本用于空库，重复执行会因表已存在而失败，不会清空已有数据库，也不用于升级已有数据库。
 
@@ -26,7 +26,7 @@ mysql -h 127.0.0.1 -u root -p < backend/.database/owl.sql
 
 ## 模块顺序
 
-1. 创建并选中数据库 `owl`。
+1. 创建并选中数据库 `relax`。
 2. user：用户、角色、收货地址、权限及授权关系。
 3. user / blog：博客文章、设置、教育经历、技能分类与技能项。
 4. user / gallery：个人画廊。
@@ -42,7 +42,7 @@ mysql -h 127.0.0.1 -u root -p < backend/.database/owl.sql
 
 `.rubbish/` 保留本地归档，不参与初始化；[AUDIT.md](AUDIT.md) 是此前按模块维护时的历史核对记录。Docker 中独立维护的历史 SQL 副本未随本次合并更新。
 
-主应用通过 Nacos 导入连接配置，启动前需确保 JDBC URL 中的数据库名为小写 `owl`。
+主应用通过 Nacos 导入连接配置，启动前需确保 JDBC URL 中的数据库名为小写 `relax`。
 
 # 数据库维护规则
 
@@ -50,11 +50,11 @@ mysql -h 127.0.0.1 -u root -p < backend/.database/owl.sql
 
 ## 固定基线
 
-- `backend/.database/owl.sql` 是固定初始化基线，保留原样。
+- `backend/.database/relax.sql` 是固定初始化基线，保留原样。
 - 后续功能开发、缺陷修复、结构调整不得修改、覆盖、删除该基线文件，也不得将增量变更并入该文件。
 - 不将版本脚本中的变更回写、合并到基线。只有用户明确要求重新建立或调整基线时，才可在该明确范围内修改。
-- `backend/.database/owl.sql` 创建并选中小写 schema `owl`；各模块脚本显式使用 `owl`。
-- `backend/.database/init.sql` 通过 MySQL 客户端 SOURCE 命令执行 owl.sql，不作为后续增量变更的入口。
+- `backend/.database/relax.sql` 创建并选中小写 schema `relax`；各模块脚本显式使用 `relax`。
+- `backend/.database/init.sql` 通过 MySQL 客户端 SOURCE 命令执行 relax.sql，不作为后续增量变更的入口。
 
 ## 增量变更
 
@@ -67,16 +67,16 @@ mysql -h 127.0.0.1 -u root -p < backend/.database/owl.sql
 
 ## 初始化与升级
 
-- 新建库可通过 `init.sql` 一次执行当前基线，或直接执行 `owl.sql`；后续再执行适用且尚未包含的增量版本。
+- 新建库可通过 `init.sql` 一次执行当前基线，或直接执行 `relax.sql`；后续再执行适用且尚未包含的增量版本。
 - 已有库仅执行尚未应用且适用于当前数据库状态的版本；执行时记录脚本名、顺序和结果，避免重复执行非幂等脚本。
-- 当前 `owl.sql` 基线已包含 RBAC 最终结构与初始化数据；旧 `20261114_user_rbac.sql` 已归档至 `.rubbish/`，不参与新库初始化。
+- 当前 `relax.sql` 基线已包含 RBAC 最终结构与初始化数据；旧 `20261114_user_rbac.sql` 已归档至 `.rubbish/`，不参与新库初始化。
 - 不为承载后续变更而改写 Docker 初始化基线副本；后续变更仍以 `backend/.database/version/` 的增量脚本作为升级来源。
 - 目录和文档维护本身不代表需要执行数据库脚本，不自动修改运行中的数据库。
 
 ## 当前开发阶段与验证
 
 - 当前项目处于探索性开发阶段，可以为更好的方案进行破坏性变更；默认不维护旧表结构、旧数据兼容、历史数据库快照或迁移回归测试体系。
-- 保持 `owl.sql` 固定基线、后续变更放入 `version/` 的目录约定；未发布、未执行的开发版本可以随方案调整。
+- 保持 `relax.sql` 固定基线、后续变更放入 `version/` 的目录约定；未发布、未执行的开发版本可以随方案调整。
 - 不主动新增 `backend/.database/tests/`、历史结构 fixtures 或专用数据库测试容器。只有任务明确需要历史兼容或数据迁移保障时，再按实际需要引入。
 - 数据库变更同步更新涉及的业务代码、SQL 路径引用和说明，按当前功能与关键约束做适度验证。
 - 仅删除测试文件、重命名目录或更新文档时，检查引用和文件一致性即可，不需要重新运行无关的业务测试。

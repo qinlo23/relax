@@ -10,11 +10,11 @@
     </parent>
 
     <groupId>com.relax</groupId>
-    <artifactId>OWL</artifactId>
+    <artifactId>relax</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
-    <name>OWL</name>
+    <name>relax</name>
     <description>持续开发</description>
 
     <modules>

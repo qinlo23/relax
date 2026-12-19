@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-OWL is a multi-module Maven backend built with Java 25, Spring Boot 4.1, and MyBatis-Plus 3.5.17.
+relax is a multi-module Maven backend built with Java 25, Spring Boot 4.1, and MyBatis-Plus 3.5.17.
 
 - Base modules: `common` (Result, security, mail, config), `api` (shared business models such as `RoleDO`/`RoleMapper`), `infra` (Redis, RabbitMQ, MinIO, Nacos), `log` (operation logs), and `start` (runnable application).
 - Business modules live under `watermelon/<name>`: `user`, `administration`, `sugarcane`, `crow`, and `mango`. `pitaya` (电商) is deprecated: paused from development and removed from the Maven build, but its code stays in `.rubbish/pitaya`.

@@ -2,11 +2,11 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.relax.owl.ai.mapper.MessageMapper">
+<mapper namespace="com.relax.ai.mapper.MessageMapper">
 
     <!-- 先定义 resultMap -->
     <resultMap id="MessageVOResultMap"
-               type="com.relax.owl.ai.domain.vo.MessageVO">
+               type="com.relax.ai.domain.vo.MessageVO">
         <id property="id" column="id"/>
         <result property="role" column="role"/>
         <result property="content" column="content"/>
@@ -25,7 +25,7 @@
         ORDER BY create_time ASC
     </select>
 
-    <select id="selectRecentMessages" resultType="com.relax.owl.ai.domain.entity.MessageDO">
+    <select id="selectRecentMessages" resultType="com.relax.ai.domain.entity.MessageDO">
         SELECT
             id,
             conversation_id AS conversationId,

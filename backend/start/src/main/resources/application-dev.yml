@@ -2,7 +2,7 @@
 spring:
   # ==================== MySQL（必需） ====================
   datasource:
-    url: jdbc:mysql://192.168.58.130:3306/OWL?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://192.168.58.130:3306/relax?useUnicode=true&useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
     password: "123456qin"
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -48,10 +48,10 @@ spring:
       max-file-size: 100MB
       max-request-size: 200MB
 
-  # ==================== RabbitMQ（可选，开关见 owl.rabbitmq.enabled） ====================
+  # ==================== RabbitMQ（可选，开关见 relax.rabbitmq.enabled） ====================
   rabbitmq:
     # 开关控制自动声明、监听器和健康检查；直接调用 RabbitTemplate 仍会连接。
-    dynamic: ${owl.rabbitmq.enabled}
+    dynamic: ${relax.rabbitmq.enabled}
     host: 192.168.58.130
     port: 5672
     username: admin
@@ -59,10 +59,10 @@ spring:
     virtual-host: /
     listener:
       simple:
-        auto-startup: ${owl.rabbitmq.enabled}
+        auto-startup: ${relax.rabbitmq.enabled}
         acknowledge-mode: auto
       direct:
-        auto-startup: ${owl.rabbitmq.enabled}
+        auto-startup: ${relax.rabbitmq.enabled}
 
   # ==================== 邮件（按需填写授权码） ====================
   mail:
@@ -156,18 +156,18 @@ mybatis-plus:
 # ==================== JWT ====================
 jwt:
   expire-time: 86400000 # 1 天 = 86400000 毫秒
-  secret: nanian-owl-jwt-secret-key-32bytes-test
+  secret: nanian-relax-jwt-secret-key-32bytes-test
 
 # ==================== 功能开关与邮件模板 ====================
-owl:
+relax:
   rabbitmq:
     enabled: false
   mail:
-    sender-name: "OWL 官方团队"
+    sender-name: "relax 官方团队"
     username: "3436134614@qq.com"
     # 验证码邮件模板
     verification-code:
-      subject: "「OWL 账号验证」"
+      subject: "「relax 账号验证」"
       body: |
         尊敬的用户：
 
@@ -182,10 +182,10 @@ owl:
 
         此致
         敬礼
-        [OWL] 团队
+        [relax] 团队
     # 理财提醒邮件模板
     alert:
-      subject: "【OWL 理财提醒】基金 {fundCode}（{fundName}）净值触及阈值"
+      subject: "【relax 理财提醒】基金 {fundCode}（{fundName}）净值触及阈值"
       body: |
         <p>您关注的基金「{fundName}（{fundCode}）」已触及您设置的提醒阈值：</p>
         <ul>
@@ -197,7 +197,7 @@ owl:
         <p>请登录查看详情。</p>
     # 理财总结邮件模板
     summary:
-      subject: "【OWL 理财{periodLabel}报】您关注的基金本{periodLabel}变化总结"
+      subject: "【relax 理财{periodLabel}报】您关注的基金本{periodLabel}变化总结"
       body-header: |
         <p>您关注的 {count} 只基金本周期（{startDate} ~ {endDate}）变化如下：</p>
         <ul>
@@ -211,7 +211,7 @@ owl:
 management:
   health:
     rabbit:
-      enabled: ${owl.rabbitmq.enabled}
+      enabled: ${relax.rabbitmq.enabled}
 
 # ==================== 日志 ====================
 logging:

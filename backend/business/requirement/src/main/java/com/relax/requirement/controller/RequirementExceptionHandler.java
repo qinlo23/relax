@@ -1,0 +1,17 @@
+package com.relax.requirement.controller;
+
+import com.relax.common.result.Result;
+import com.relax.requirement.service.RequirementException;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+/** 复用统一响应格式，并保留冲突等 HTTP 语义。 */
+@Order(-10)
+@RestControllerAdvice(basePackages = "com.relax.requirement")
+public class RequirementExceptionHandler {
+    @ExceptionHandler(RequirementException.class)
+    public ResponseEntity<Result<?>> handle(RequirementException error) {
+        return ResponseEntity.status(error.getStatus()).body(Result.fail(error.getStatus(), error.getMessage()));
+    }
+}

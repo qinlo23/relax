@@ -2,7 +2,7 @@
 <!--
   logback-spring.xml 作用说明
 
-  1. 本文件用于自定义 OWL 的日志输出，包括控制台格式、日志文件、滚动策略和日志级别。
+  1. 本文件用于自定义 relax 的日志输出，包括控制台格式、日志文件、滚动策略和日志级别。
   2. 当前内容全部注释，项目运行时使用 Spring Boot 默认的 Logback 配置，控制台默认 INFO 级别。
   3. 需要启用时，取消下方 <configuration> 块的注释，并按需修改 pattern、file、level。
   4. pattern 中的 %X{traceId} 用于输出 TraceIdFilter 写入 MDC 的 traceId，方便按请求追踪日志。
@@ -19,9 +19,9 @@
     </appender>
 
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/owl.log</file>
+        <file>logs/relax.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>logs/owl.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <fileNamePattern>logs/relax.%d{yyyy-MM-dd}.log</fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
         <encoder>
