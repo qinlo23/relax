@@ -1,25 +1,27 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { marked } from 'marked'
-import type { AiMessage } from '@/modules/ai/types'
+import { computed } from 'vue';
+import { marked } from 'marked';
+import type { AiMessage } from '@/modules/ai/types';
 
 const props = defineProps<{
-  messages: AiMessage[]
-  isTyping: boolean
-}>()
+  messages: AiMessage[];
+  isTyping: boolean;
+}>();
 
 function renderMarkdown(content: string): string {
-  return marked.parse(content, { async: false }) as string
+  return marked.parse(content, { async: false }) as string;
 }
 </script>
 
 <template>
   <div class="chat-stream">
-    <article v-for="message in messages" :key="message.id" class="chat-stream__item"
-      :class="{ 'chat-stream__item--user': message.role === 'user' }">
+    <article v-for="message in messages" :key="message.id" class="chat-stream__item" :class="{ 'chat-stream__item--user': message.role === 'user' }">
       <div class="chat-stream__meta">{{ message.role === 'user' ? '你' : 'AI' }}</div>
-      <div class="chat-stream__content" :class="{ 'chat-stream__content--md': message.role === 'assistant' }"
-        v-html="message.role === 'assistant' ? renderMarkdown(message.content) : message.content"></div>
+      <div
+        class="chat-stream__content"
+        :class="{ 'chat-stream__content--md': message.role === 'assistant' }"
+        v-html="message.role === 'assistant' ? renderMarkdown(message.content) : message.content"
+      ></div>
       <div class="chat-stream__time">
         {{
           message.timestamp.toLocaleTimeString('zh-CN', {
@@ -186,7 +188,7 @@ function renderMarkdown(content: string): string {
 
   :deep(hr) {
     border: none;
-    border-top: 1px solid var(--theme-border-soft);
+    border-top: 1px solid var(--color-border-soft);
     margin: 14px 0;
   }
 
@@ -199,7 +201,7 @@ function renderMarkdown(content: string): string {
 
   :deep(th),
   :deep(td) {
-    border: 1px solid var(--theme-border-soft);
+    border: 1px solid var(--color-border-soft);
     padding: 8px 12px;
     text-align: left;
   }
@@ -250,7 +252,6 @@ function renderMarkdown(content: string): string {
 }
 
 @keyframes typing-bounce {
-
   0%,
   80%,
   100% {

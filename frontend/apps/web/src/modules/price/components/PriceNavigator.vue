@@ -1,18 +1,18 @@
 <script lang="ts" setup>
-import { ref, computed } from 'vue'
-import { useWindowSize } from '@vueuse/core'
-import { PRICE_NAV_ITEMS } from '@/modules/price/constants'
+import { ref, computed } from 'vue';
+import { useWindowSize } from '@vueuse/core';
+import { PRICE_NAV_ITEMS } from '@/modules/price/constants';
 
-const emit = defineEmits<{ (e: 'navigate', index: string): void }>()
+const emit = defineEmits<{ (e: 'navigate', index: string): void }>();
 
-const { width } = useWindowSize()
-const activeIndex = ref('0')
-const menuMode = computed(() => (width.value <= 760 ? 'horizontal' : 'vertical'))
+const { width } = useWindowSize();
+const activeIndex = ref('0');
+const menuMode = computed(() => (width.value <= 760 ? 'horizontal' : 'vertical'));
 
 const handleSelect = (index: string) => {
-  activeIndex.value = index
-  emit('navigate', index)
-}
+  activeIndex.value = index;
+  emit('navigate', index);
+};
 </script>
 
 <template>
@@ -36,33 +36,33 @@ const handleSelect = (index: string) => {
   display: flex;
   flex-direction: column;
   width: 220px;
-  background: var(--theme-surface);
-  border-right: 1px solid var(--theme-border-soft);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-soft);
 }
 
 .price-nav__header {
   padding: 16px 16px 12px;
   margin: 4px 8px 0;
-  border-bottom: 1px solid var(--theme-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 .price-nav__brand {
   font-family: 'Inter', 'Geist', system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
-  color: var(--theme-text);
+  color: var(--color-text);
   letter-spacing: -0.03em;
 }
 
 // el-menu 样式覆盖
 :deep(.el-menu) {
   border-right: none;
-  background: var(--theme-surface);
+  background: var(--color-surface);
 
   .el-menu-item {
     margin: 2px 8px;
-    border-radius: var(--theme-radius-control);
-    color: var(--theme-text-regular);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-soft);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.02em;
@@ -70,14 +70,14 @@ const handleSelect = (index: string) => {
     line-height: 38px;
 
     &:hover {
-      background: var(--theme-canvas);
-      color: var(--theme-text);
+      background: var(--color-background);
+      color: var(--color-text);
     }
 
     &.is-active {
-      color: var(--theme-text);
+      color: var(--color-text);
       background: rgba(0, 0, 0, 0.04);
-      box-shadow: inset 3px 0 0 var(--theme-text);
+      box-shadow: inset 3px 0 0 var(--color-text);
     }
   }
 }
@@ -86,7 +86,7 @@ const handleSelect = (index: string) => {
   .price-nav {
     width: 100%;
     border-right: none;
-    border-bottom: 1px solid var(--theme-border-soft);
+    border-bottom: 1px solid var(--color-border-soft);
   }
 
   .price-nav__header {
@@ -101,7 +101,7 @@ const handleSelect = (index: string) => {
       line-height: 40px;
 
       &.is-active {
-        box-shadow: inset 0 -2px 0 var(--theme-text);
+        box-shadow: inset 0 -2px 0 var(--color-text);
       }
     }
   }

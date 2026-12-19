@@ -1,59 +1,56 @@
 <script lang="ts" setup>
-import { ref, watch, onBeforeUnmount } from 'vue'
-import { storeToRefs } from 'pinia'
-import { usePriceItemStore } from '@/modules/price/store'
+import { ref, watch, onBeforeUnmount } from 'vue';
+import { storeToRefs } from 'pinia';
+import { usePriceItemStore } from '@/modules/price/store';
 
-const store = usePriceItemStore()
-const { selectedItem, searchResults, searchLoading } = storeToRefs(store)
-const { searchItems, selectItem, clearSelection } = store
+const store = usePriceItemStore();
+const { selectedItem, searchResults, searchLoading } = storeToRefs(store);
+const { searchItems, selectItem, clearSelection } = store;
 
-const keyword = ref('')
-let debounceTimer: ReturnType<typeof setTimeout> | null = null
+const keyword = ref('');
+let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 function immediateSearch() {
-  if (debounceTimer) clearTimeout(debounceTimer)
-  const trimmed = keyword.value.trim()
+  if (debounceTimer) clearTimeout(debounceTimer);
+  const trimmed = keyword.value.trim();
   if (!trimmed) {
-    searchResults.value = []
-    return
+    searchResults.value = [];
+    return;
   }
-  searchItems(trimmed)
+  searchItems(trimmed);
 }
 
 watch(
   () => keyword.value,
   (val) => {
-    if (debounceTimer) clearTimeout(debounceTimer)
-    const trimmed = val.trim()
+    if (debounceTimer) clearTimeout(debounceTimer);
+    const trimmed = val.trim();
     if (!trimmed) {
-      searchResults.value = []
-      return
+      searchResults.value = [];
+      return;
     }
     debounceTimer = setTimeout(() => {
-      searchItems(trimmed)
-    }, 400)
-  },
-)
+      searchItems(trimmed);
+    }, 400);
+  }
+);
 
 onBeforeUnmount(() => {
-  if (debounceTimer) clearTimeout(debounceTimer)
-})
+  if (debounceTimer) clearTimeout(debounceTimer);
+});
 </script>
 
 <template>
   <div class="price-item-query">
     <div class="query-search-area">
-      <el-input v-model="keyword" placeholder="请输入物品名称" clearable size="default" :prefix-icon="'Search'"
-        @keyup.enter="immediateSearch">
+      <el-input v-model="keyword" placeholder="请输入物品名称" clearable size="default" :prefix-icon="'Search'" @keyup.enter="immediateSearch">
         <template #append>
           <el-button :loading="searchLoading" :icon="'Search'" @click="immediateSearch">查询</el-button>
         </template>
       </el-input>
     </div>
 
-    <div v-if="!selectedItem && !searchLoading && searchResults.length === 0 && !keyword.trim()" class="query-hint">
-      输入物品名称进行搜索
-    </div>
+    <div v-if="!selectedItem && !searchLoading && searchResults.length === 0 && !keyword.trim()" class="query-hint">输入物品名称进行搜索</div>
 
     <div class="query-layout" v-else>
       <div class="query-left">
@@ -63,8 +60,13 @@ onBeforeUnmount(() => {
         </div>
 
         <div v-if="searchResults.length > 0 && !searchLoading" class="query-results">
-          <div v-for="item in searchResults" :key="item.itemId" class="result-card"
-            :class="{ 'result-card--active': selectedItem?.itemId === item.itemId }" @click="selectItem(item)">
+          <div
+            v-for="item in searchResults"
+            :key="item.itemId"
+            class="result-card"
+            :class="{ 'result-card--active': selectedItem?.itemId === item.itemId }"
+            @click="selectItem(item)"
+          >
             <div class="result-card__header">
               <span class="result-card__name">{{ item.itemName }}</span>
               <el-icon v-if="selectedItem?.itemId === item.itemId" class="result-card__check"><span>✓</span></el-icon>
@@ -77,9 +79,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div v-if="!searchLoading && keyword.trim() && searchResults.length === 0" class="query-empty">
-          未找到匹配的物品
-        </div>
+        <div v-if="!searchLoading && keyword.trim() && searchResults.length === 0" class="query-empty">未找到匹配的物品</div>
       </div>
 
       <div v-if="selectedItem" class="query-right">
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: 48px 0;
-  color: var(--theme-text-muted);
+  color: var(--color-muted-foreground);
   font-size: 14px;
 }
 
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   padding: 24px 0;
-  color: var(--theme-text-muted);
+  color: var(--color-muted-foreground);
   font-size: 14px;
   justify-content: center;
 }
@@ -165,16 +165,19 @@ onBeforeUnmount(() => {
 }
 
 .result-card {
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border-soft);
-  border-radius: var(--theme-radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
   padding: 14px 18px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
-    border-color: var(--theme-text);
-    box-shadow: var(--theme-shadow-card);
+    border-color: var(--color-text);
+    box-shadow: var(--shadow-soft);
   }
 
   &--active {
@@ -193,7 +196,7 @@ onBeforeUnmount(() => {
   &__name {
     font-size: 16px;
     font-weight: 600;
-    color: var(--theme-text);
+    color: var(--color-text);
     flex: 1;
   }
 
@@ -206,24 +209,24 @@ onBeforeUnmount(() => {
 
   &__meta {
     font-size: 13px;
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
     display: flex;
     gap: 12px;
   }
 
   &__unit {
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 }
 
 // ---- 已选物品详情卡片 ----
 .selected-card {
-  background: var(--theme-surface);
+  background: var(--color-surface);
   border: 1px solid #30d158;
   border-left: 4px solid #30d158;
-  border-radius: var(--theme-radius-card);
+  border-radius: var(--radius-sm);
   padding: 18px 22px;
-  box-shadow: var(--theme-shadow-card);
+  box-shadow: var(--shadow-soft);
 
   &__header {
     display: flex;
@@ -249,7 +252,7 @@ onBeforeUnmount(() => {
     font-family: 'Inter', 'Geist', system-ui, sans-serif;
     font-size: 20px;
     font-weight: 600;
-    color: var(--theme-text);
+    color: var(--color-text);
     letter-spacing: -0.04em;
   }
 
@@ -258,7 +261,7 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 10px;
     font-size: 13px;
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 
   &__info {
@@ -266,11 +269,11 @@ onBeforeUnmount(() => {
     flex-direction: column;
     gap: 4px;
     font-size: 12px;
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 
   &__id {
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 }
 

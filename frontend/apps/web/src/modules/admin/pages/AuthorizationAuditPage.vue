@@ -92,7 +92,7 @@ const { query, rows, total, loading, selected, error, load, pretty } = useAuthor
       overflow-wrap: anywhere;
       background: var(--color-surface-soft);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-ui);
+      border-radius: var(--radius-sm);
     }
   }
   .el-pagination {

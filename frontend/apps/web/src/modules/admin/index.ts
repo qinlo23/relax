@@ -1,13 +1,12 @@
-export { default as DashboardOverviewPage } from './pages/DashboardOverviewPage.vue'
-export { default as ContentPage } from './pages/ContentPage.vue'
-export { default as UsersPage } from './pages/UsersPage.vue'
-export { default as RolesPage } from './pages/RolesPage.vue'
-export { default as SpotlightPage } from './pages/SpotlightPage.vue'
-export { default as FeaturesPage } from './pages/FeaturesPage.vue'
-export { default as HeroVideoPage } from './pages/HeroVideoPage.vue'
-export { default as MenuItemPage } from './pages/MenuItemPage.vue'
-export { default as SettingsPage } from './pages/SettingsPage.vue'
-export * from './api'
-export * from './types'
-export * from './constants'
-export * from './composables'
+export { default as DashboardOverviewPage } from './pages/DashboardOverviewPage.vue';
+export { default as ContentPage } from './pages/ContentPage.vue';
+export { default as UsersPage } from './pages/UsersPage.vue';
+export { default as RolesPage } from './pages/RolesPage.vue';
+export { default as SpotlightPage } from './pages/SpotlightPage.vue';
+export { default as FeaturesPage } from './pages/FeaturesPage.vue';
+export { default as HeroVideoPage } from './pages/HeroVideoPage.vue';
+export { default as MenuItemPage } from './pages/MenuItemPage.vue';
+export * from './api';
+export * from './types';
+export * from './constants';
+export * from './composables';

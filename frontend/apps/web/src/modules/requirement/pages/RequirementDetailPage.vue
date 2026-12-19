@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useRequirementDetail } from '@/modules/requirement/composables/useRequirementDetail'
-import { REQUIREMENT_STATUSES, REQUIREMENT_TYPES, REQUIREMENT_ACTIONS, CONTENT_FIELDS, statusType } from '@/modules/requirement/constants/requirement'
-import RequirementActionDialog from '@/modules/requirement/components/RequirementActionDialog.vue'
-const route = useRoute()
-const router = useRouter()
-const admin = route.path.startsWith('/admin/')
-const base = admin ? '/admin/dashboard/requirements' : '/requirements'
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useRequirementDetail } from '@/modules/requirement/composables/useRequirementDetail';
+import {
+  REQUIREMENT_STATUSES,
+  REQUIREMENT_TYPES,
+  REQUIREMENT_ACTIONS,
+  CONTENT_FIELDS,
+  statusType,
+} from '@/modules/requirement/constants/requirement';
+import RequirementActionDialog from '@/modules/requirement/components/RequirementActionDialog.vue';
+const route = useRoute();
+const router = useRouter();
+const admin = route.path.startsWith('/admin/');
+const base = admin ? '/admin/dashboard/requirements' : '/requirements';
 const {
   detail,
   busy,
@@ -25,11 +31,11 @@ const {
   viewedVersion,
   previousVersion,
   download,
-} = useRequirementDetail(admin)
-const item = computed(() => detail.value?.requirement)
-const actions = computed(() => detail.value?.actions.filter((action) => !['draft', 'publish'].includes(action)) ?? [])
-const tab = ref('content')
-const records = computed(() => detail.value?.records.filter((record) => (tab.value === 'comments' ? record.kind === 'COMMENT' : true)) ?? [])
+} = useRequirementDetail(admin);
+const item = computed(() => detail.value?.requirement);
+const actions = computed(() => detail.value?.actions.filter((action) => !['draft', 'publish'].includes(action)) ?? []);
+const tab = ref('content');
+const records = computed(() => detail.value?.records.filter((record) => (tab.value === 'comments' ? record.kind === 'COMMENT' : true)) ?? []);
 </script>
 <template>
   <section class="requirement-detail" :class="{ 'requirement-detail--front': !admin }" v-loading="busy">
@@ -257,7 +263,7 @@ const records = computed(() => detail.value?.records.filter((record) => (tab.val
   &__section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-ui);
+    border-radius: var(--radius-sm);
     padding: 20px;
     margin-bottom: 16px;
   }

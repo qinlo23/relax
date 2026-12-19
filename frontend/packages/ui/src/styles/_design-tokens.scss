@@ -1,5 +1,5 @@
-:root,
-[data-ui-theme='element'] {
+// 唯一基线主题的 design tokens，引用 Element Plus 原生 --el-*。
+:root {
   color-scheme: light;
 
   --theme-font-family: var(--el-font-family, 'Helvetica Neue', Arial, sans-serif);
@@ -11,17 +11,9 @@
   --theme-text-regular: var(--el-text-color-regular, #606266);
   --theme-text-muted: var(--el-text-color-secondary, #909399);
   --theme-primary: var(--el-color-primary, #409eff);
-  --theme-primary-strong: var(--el-color-primary-dark-2, #337ecc);
-  --theme-primary-soft: var(--el-color-primary-light-9, #ecf5ff);
   --theme-border: var(--el-border-color, #dcdfe6);
   --theme-border-soft: var(--el-border-color-light, #e4e7ed);
-  --theme-radius-control: var(--el-border-radius-base, 4px);
-  --theme-radius-card: var(--el-border-radius-base, 4px);
-  --theme-radius-large: var(--el-border-radius-round, 20px);
-  --theme-radius-action: var(--el-border-radius-base, 4px);
+  --theme-radius-sm: var(--el-border-radius-base, 4px);
+  --theme-radius-lg: var(--el-border-radius-round, 20px);
   --theme-shadow-card: var(--el-box-shadow-light);
-  --theme-shadow-overlay: var(--el-box-shadow);
-  --theme-section-space: 64px;
-  --theme-control-height: 32px;
-  --theme-active-scale: 1;
 }

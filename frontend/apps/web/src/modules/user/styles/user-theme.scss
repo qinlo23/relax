@@ -12,12 +12,20 @@
   --user-radius-sm: 6px;
   --user-radius-md: 8px;
   --user-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 0 0 1px rgba(16, 24, 40, 0.06);
+  --user-text: #1f2937;
+  --user-panel-text: #1d2129;
+  --user-panel-text-soft: #4e5969;
+  --user-panel-text-muted: #86909c;
+  --user-panel-text-faint: #a0a4b0;
+  --user-panel-bg: #f7f8fa;
+  --user-panel-bg-subtle: #f2f3f5;
+  --user-panel-border-dashed: #c9cdd4;
 
   height: 100vh;
   overflow: hidden;
   display: flex;
   background: var(--user-content-bg);
-  color: #1f2937;
+  color: var(--user-text);
   font-family: var(--font-family-base);
 }
 
@@ -91,7 +99,7 @@
 
     &.is-active {
       background: var(--user-sidebar-active-bg);
-      color: var(--el-color-primary);
+      color: var(--color-primary);
       font-weight: 500;
     }
   }
@@ -157,7 +165,7 @@
   }
 
   &.is-active {
-    color: var(--el-color-primary);
+    color: var(--color-primary);
     font-weight: 500;
   }
 }
@@ -190,7 +198,7 @@
 
   &.is-active {
     background: var(--user-sidebar-active-bg);
-    color: var(--el-color-primary);
+    color: var(--color-primary);
     font-weight: 500;
   }
 

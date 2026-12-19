@@ -1,11 +1,8 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import { setupAppPlugins } from '@/core/plugins'
-import { initializeUiTheme } from '@kite/ui/theme'
-import { UI_THEME_STORAGE_KEY } from '@/core/auth/constants'
+import { createApp } from 'vue';
+import App from './App.vue';
+import { setupAppPlugins } from '@/core/plugins';
 
-initializeUiTheme({ storageKey: UI_THEME_STORAGE_KEY })
-const app = createApp(App)
+const app = createApp(App);
 
-setupAppPlugins(app)
-app.mount('#app')
+setupAppPlugins(app);
+app.mount('#app');

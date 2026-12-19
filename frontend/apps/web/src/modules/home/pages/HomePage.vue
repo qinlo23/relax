@@ -1,44 +1,41 @@
 <script setup lang="ts">
-import { HOME_SECTION_INTROS } from '@/modules/home/constants'
-import FeatureGrid from '@/modules/home/components/FeatureGrid.vue'
-import HeroSection from '@/modules/home/components/HeroSection.vue'
-import SectionIntro from '@/modules/home/components/SectionIntro.vue'
-import SpotlightSection from '@/modules/home/components/SpotlightSection.vue'
-import { onMounted, ref } from 'vue'
-import { featureApi, spotlightApi } from '@/shared/api/content'
-import type { SpotlightItem, FeatureItem } from '@/shared/types'
+import { HOME_SECTION_INTROS } from '@/modules/home/constants';
+import FeatureGrid from '@/modules/home/components/FeatureGrid.vue';
+import HeroSection from '@/modules/home/components/HeroSection.vue';
+import SectionIntro from '@/modules/home/components/SectionIntro.vue';
+import SpotlightSection from '@/modules/home/components/SpotlightSection.vue';
+import { onMounted, ref } from 'vue';
+import { featureApi, spotlightApi } from '@/shared/api/content';
+import type { SpotlightItem, FeatureItem } from '@/shared/types';
 
-const spotlightItems = ref<SpotlightItem[]>([])
-const featureItems = ref<FeatureItem[]>([])
+const spotlightItems = ref<SpotlightItem[]>([]);
+const featureItems = ref<FeatureItem[]>([]);
 
-const loading = ref(true)
+const loading = ref(true);
 
 const fetchData = async () => {
   try {
-    loading.value = true
+    loading.value = true;
 
-    const [spotlightResponse, featureResponse] = await Promise.all([
-      spotlightApi.list(),
-      featureApi.list(),
-    ])
+    const [spotlightResponse, featureResponse] = await Promise.all([spotlightApi.list(), featureApi.list()]);
 
     if (spotlightResponse.code === 200) {
-      spotlightItems.value = spotlightResponse.data
+      spotlightItems.value = spotlightResponse.data;
     }
 
     if (featureResponse.code === 200) {
-      featureItems.value = featureResponse.data
+      featureItems.value = featureResponse.data;
     }
   } catch (error) {
-    console.error('获取焦点数据，特性数据失败', error)
+    console.error('获取焦点数据，特性数据失败', error);
   } finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 
 onMounted(() => {
-  fetchData()
-})
+  fetchData();
+});
 </script>
 
 <template>
@@ -62,8 +59,8 @@ onMounted(() => {
 <style scoped lang="scss">
 .front-page {
   display: grid;
-  gap: var(--theme-section-gap);
-  background: var(--theme-canvas);
+  gap: var(--section-gap);
+  background: var(--color-background);
 }
 
 @media (max-width: 760px) {

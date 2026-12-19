@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { useBlogSettings } from '@/modules/blog/composables'
+import { computed, onMounted } from 'vue';
+import { useBlogSettings } from '@/modules/blog/composables';
 
-const { settings, fetchSettings } = useBlogSettings()
+const { settings, fetchSettings } = useBlogSettings();
 
-onMounted(fetchSettings)
+onMounted(fetchSettings);
 
 const educations = computed(() => {
-  return settings.value?.educations || []
-})
+  return settings.value?.educations || [];
+});
 </script>
 
 <template>
@@ -48,7 +48,7 @@ const educations = computed(() => {
     font-size: 20px;
     font-weight: 600;
     margin: 0;
-    color: var(--color-text-deep);
+    color: var(--color-text);
   }
 }
 
@@ -79,7 +79,7 @@ const educations = computed(() => {
   font-size: 1.05rem;
   font-weight: 600;
   margin: 0 0 4px;
-  color: var(--color-text-deep);
+  color: var(--color-text);
 }
 
 .degree {

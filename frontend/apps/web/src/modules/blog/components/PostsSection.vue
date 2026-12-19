@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { useBlogList } from '@/modules/blog/composables'
-import { useRouteLink } from '@/core/composables/useRouteLink'
+import { onMounted } from 'vue';
+import { useBlogList } from '@/modules/blog/composables';
+import { useRouteLink } from '@/core/composables/useRouteLink';
 
-const { posts, loading, fetchPosts, formatDate } = useBlogList()
+const { posts, loading, fetchPosts, formatDate } = useBlogList();
 
-onMounted(fetchPosts)
+onMounted(fetchPosts);
 
 function getPostLink(postId: number) {
-  return useRouteLink({ to: `/blog/posts/${postId}` })
+  return useRouteLink({ to: `/blog/posts/${postId}` });
 }
 </script>
 
@@ -26,8 +26,17 @@ function getPostLink(postId: number) {
             </time>
             <div class="post-title-row">
               <span class="post-title">{{ post.title }}</span>
-              <svg class="post-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                class="post-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <line x1="5" y1="12" x2="19" y2="12" class="arrow-line" />
                 <polyline points="12 5 19 12 12 19" class="arrow-head" />
               </svg>
@@ -37,8 +46,16 @@ function getPostLink(postId: number) {
       </ul>
       <RouterLink class="view-all" to="/blog/posts">
         View All
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="5" y1="12" x2="19" y2="12" class="arrow-line" />
           <polyline points="12 5 19 12 12 19" class="arrow-head" />
         </svg>
@@ -69,7 +86,7 @@ function getPostLink(postId: number) {
     font-size: 20px;
     font-weight: 600;
     margin: 0;
-    color: var(--color-text-deep);
+    color: var(--color-text);
   }
 }
 

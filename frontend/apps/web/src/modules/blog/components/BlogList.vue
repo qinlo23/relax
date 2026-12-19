@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { useBlogList } from '@/modules/blog/composables'
-import { useRouteLink } from '@/core/composables/useRouteLink'
+import { onMounted } from 'vue';
+import { useBlogList } from '@/modules/blog/composables';
+import { useRouteLink } from '@/core/composables/useRouteLink';
 
-const { posts, currentPage, totalPages, totalPosts, loading, formatDate, fetchPosts } = useBlogList()
+const { posts, currentPage, totalPages, totalPosts, loading, formatDate, fetchPosts } = useBlogList();
 
-onMounted(() => fetchPosts(1, 10))
+onMounted(() => fetchPosts(1, 10));
 
 function loadMore() {
   if (currentPage.value < totalPages.value && !loading.value) {
-    fetchPosts(currentPage.value + 1, 10)
+    fetchPosts(currentPage.value + 1, 10);
   }
 }
 
 function getPostLink(href: string) {
-  return useRouteLink({ to: href })
+  return useRouteLink({ to: href });
 }
 </script>
 
@@ -41,8 +41,17 @@ function getPostLink(href: string) {
                 <!-- Title row -->
                 <div class="post-title-row">
                   <span class="post-title">{{ post.title }}</span>
-                  <svg class="post-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="post-arrow"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <line x1="5" y1="12" x2="19" y2="12" class="arrow-line" />
                     <polyline points="12 5 19 12 12 19" class="arrow-head" />
                   </svg>
@@ -53,7 +62,8 @@ function getPostLink(href: string) {
                 <div class="post-meta">
                   <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <path
-                      d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+                      d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"
+                    />
                   </svg>
                   <span>{{ post.readTime }}</span>
                   <span class="meta-sep">·</span>
@@ -72,13 +82,19 @@ function getPostLink(href: string) {
       <!-- Sidebar -->
       <aside class="blog-sidebar">
         <div class="sidebar-content">
-          <p class="pagination-info">
-            Page {{ currentPage }} - Showing {{ posts.length }} of {{ totalPosts }} posts
-          </p>
+          <p class="pagination-info">Page {{ currentPage }} - Showing {{ posts.length }} of {{ totalPosts }} posts</p>
           <a class="sidebar-link" href="#">
             View all posts by years
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <line x1="5" y1="12" x2="19" y2="12" class="arrow-line" />
               <polyline points="12 5 19 12 12 19" class="arrow-head" />
             </svg>
@@ -107,7 +123,7 @@ function getPostLink(href: string) {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
-  color: var(--color-text-deep);
+  color: var(--color-text);
 }
 
 /* ── Two-column layout ── */

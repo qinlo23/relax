@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { ProfileCardExample } from '@/shared/types'
+import type { ProfileCardExample } from '@/shared/types';
 
 defineProps<{
-  cards: ProfileCardExample[]
-}>()
+  cards: ProfileCardExample[];
+}>();
 </script>
 
 <template>
@@ -40,7 +40,7 @@ defineProps<{
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text);
 }
 
 .profile-accessibility__list {
@@ -49,7 +49,7 @@ defineProps<{
 }
 
 .profile-accessibility__item {
-  border: 1px solid var(--el-border-color-light);
+  border: 1px solid var(--color-border-soft);
 
   :deep(.el-card__header) {
     padding: 0;
@@ -63,7 +63,7 @@ defineProps<{
 
 .profile-accessibility__item-title {
   margin: 0 0 8px;
-  color: var(--el-text-color-primary);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -71,7 +71,7 @@ defineProps<{
 
 .profile-accessibility__item-desc {
   margin: 0;
-  color: var(--el-text-color-secondary);
+  color: var(--color-muted-foreground);
   font-size: 14px;
   line-height: 20px;
 }

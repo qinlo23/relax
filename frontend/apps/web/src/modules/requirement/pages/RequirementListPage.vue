@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { hasPermission } from '@/core/auth'
-import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useRequirementList } from '@/modules/requirement/composables/useRequirementList'
-import { REQUIREMENT_STATUSES, REQUIREMENT_TYPES, statusType } from '@/modules/requirement/constants/requirement'
-import RequirementCreateForm from '@/modules/requirement/components/RequirementCreateForm.vue'
-import RequirementMemberSelect from '@/modules/requirement/components/RequirementMemberSelect.vue'
-const route = useRoute()
-const router = useRouter()
-const admin = route.path.startsWith('/admin/')
-const base = admin ? '/admin/dashboard/requirements' : '/requirements'
-const { query, rows, total, statistics, busy, error, load, filterStatus } = useRequirementList(admin)
-const creating = ref(false)
-const allCount = computed(() => Object.values(statistics.value).reduce((sum, value) => sum + value, 0))
+import { hasPermission } from '@/core/auth';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useRequirementList } from '@/modules/requirement/composables/useRequirementList';
+import { REQUIREMENT_STATUSES, REQUIREMENT_TYPES, statusType } from '@/modules/requirement/constants/requirement';
+import RequirementCreateForm from '@/modules/requirement/components/RequirementCreateForm.vue';
+import RequirementMemberSelect from '@/modules/requirement/components/RequirementMemberSelect.vue';
+const route = useRoute();
+const router = useRouter();
+const admin = route.path.startsWith('/admin/');
+const base = admin ? '/admin/dashboard/requirements' : '/requirements';
+const { query, rows, total, statistics, busy, error, load, filterStatus } = useRequirementList(admin);
+const creating = ref(false);
+const allCount = computed(() => Object.values(statistics.value).reduce((sum, value) => sum + value, 0));
 function created(id: number) {
-  creating.value = false
-  void router.push(`${base}/${id}`)
+  creating.value = false;
+  void router.push(`${base}/${id}`);
 }
 </script>
 <template>
@@ -25,9 +25,12 @@ function created(id: number) {
         <h1>{{ admin ? '需求工单工作台' : '我的需求工单' }}</h1>
         <p>从提出到交付，让每一项需求都有记录。</p>
       </div>
-      <el-button v-if="!admin || hasPermission('requirement:create')" type="primary" @click="admin ? (creating = true) : router.push('/requirements/new')">{{
-        admin ? '登记需求' : '提交需求'
-      }}</el-button>
+      <el-button
+        v-if="!admin || hasPermission('requirement:create')"
+        type="primary"
+        @click="admin ? (creating = true) : router.push('/requirements/new')"
+        >{{ admin ? '登记需求' : '提交需求' }}</el-button
+      >
     </header>
     <div class="requirement-list__statistics">
       <button type="button" :class="{ 'is-active': !query.status }" @click="filterStatus('')">
@@ -150,7 +153,7 @@ function created(id: number) {
     button {
       text-align: left;
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-ui);
+      border-radius: var(--radius-sm);
       background: var(--color-surface);
       color: var(--color-text);
       padding: 12px;

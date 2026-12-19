@@ -1,39 +1,36 @@
 <script lang="ts" setup>
-import { ref, computed } from 'vue'
-import { ElMessage } from 'element-plus'
-import { priceApi } from '@/modules/price/api'
-import {
-  PRICE_LOCATION_OPTIONS,
-  PRICE_CURRENCY_OPTIONS,
-} from '@/modules/price/constants'
-import { storeToRefs } from 'pinia'
-import { usePriceItemStore } from '@/modules/price/store'
-import type { PriceLatestVO, Currency } from '@/modules/price/types'
+import { ref, computed } from 'vue';
+import { ElMessage } from 'element-plus';
+import { priceApi } from '@/modules/price/api';
+import { PRICE_LOCATION_OPTIONS, PRICE_CURRENCY_OPTIONS } from '@/modules/price/constants';
+import { storeToRefs } from 'pinia';
+import { usePriceItemStore } from '@/modules/price/store';
+import type { PriceLatestVO, Currency } from '@/modules/price/types';
 
-const loading = ref(false)
-const latestItem = ref<PriceLatestVO | null>(null)
+const loading = ref(false);
+const latestItem = ref<PriceLatestVO | null>(null);
 
 const query = ref({
   currency: 'CNY' as Currency | undefined,
-})
+});
 
-const { selectedItem, selectedLocationId } = storeToRefs(usePriceItemStore())
+const { selectedItem, selectedLocationId } = storeToRefs(usePriceItemStore());
 
 async function fetchLatest() {
   if (!selectedItem.value) {
-    ElMessage.warning('请先在「物品查询」中选择一个物品')
-    return
+    ElMessage.warning('请先在「物品查询」中选择一个物品');
+    return;
   }
 
   // 后端返回 id 字段（非 itemId），这里提取 itemId
-  const itemId = selectedItem.value.itemId
+  const itemId = selectedItem.value.itemId;
 
   if (!itemId) {
-    ElMessage.warning('无法获取物品ID，请返回「物品查询」重新选择物品')
-    return
+    ElMessage.warning('无法获取物品ID，请返回「物品查询」重新选择物品');
+    return;
   }
 
-  loading.value = true
+  loading.value = true;
   try {
     // console.log('查询参数：', {
     //   itemId: selectedItem.value.itemId,
@@ -45,17 +42,17 @@ async function fetchLatest() {
       itemId: selectedItem.value.itemId,
       locationId: selectedLocationId.value,
       currency: query.value.currency,
-    })
-    latestItem.value = res.data
+    });
+    latestItem.value = res.data;
   } catch (error) {
-    ElMessage.error((error as Error).message || '查询失败，请稍后再试')
+    ElMessage.error((error as Error).message || '查询失败，请稍后再试');
   } finally {
-    loading.value = false
+    loading.value = false;
   }
 }
 
 const gaugeOption = computed(() => {
-  const c = latestItem.value?.confidence ?? 0
+  const c = latestItem.value?.confidence ?? 0;
   return {
     series: [
       {
@@ -64,16 +61,17 @@ const gaugeOption = computed(() => {
         center: ['50%', '50%'],
         silent: true,
         label: {
-          show: true, position: 'center' as const,
+          show: true,
+          position: 'center' as const,
           formatter: () => `{big|${c.toFixed(1)}%}\n{small|可信度}`,
           rich: {
-            big: { fontSize: 22, fontWeight: 600, color: 'var(--theme-text)', lineHeight: 28 },
-            small: { fontSize: 12, color: 'var(--theme-text-muted)', lineHeight: 20 },
+            big: { fontSize: 22, fontWeight: 600, color: 'var(--color-text)', lineHeight: 28 },
+            small: { fontSize: 12, color: 'var(--color-muted-foreground)', lineHeight: 20 },
           },
         },
         data: [
           { value: c, name: '可信度', itemStyle: { color: c >= 90 ? '#30d158' : c >= 80 ? '#f5a623' : '#ee0000' } },
-          { value: 100 - c, name: '', itemStyle: { color: 'var(--theme-border-soft)' }, label: { show: false } },
+          { value: 100 - c, name: '', itemStyle: { color: 'var(--color-border-soft)' }, label: { show: false } },
         ],
       },
       {
@@ -85,15 +83,15 @@ const gaugeOption = computed(() => {
         data: Array.from({ length: 40 }, (_, i) => ({
           value: 1,
           itemStyle: {
-            color: i < (latestItem.value?.reliabilityLevel ?? 0) * 8 ? 'var(--theme-text)' : 'var(--theme-border-soft)',
-            borderColor: 'var(--theme-surface)',
+            color: i < (latestItem.value?.reliabilityLevel ?? 0) * 8 ? 'var(--color-text)' : 'var(--color-border-soft)',
+            borderColor: 'var(--color-surface)',
             borderWidth: 1,
           },
         })),
       },
     ],
-  }
-})
+  };
+});
 </script>
 
 <template>
@@ -104,8 +102,7 @@ const gaugeOption = computed(() => {
         <el-option v-for="loc in PRICE_LOCATION_OPTIONS" :key="loc.value" :label="loc.label" :value="loc.value" />
       </el-select>
       <el-select v-model="query.currency" placeholder="币种" size="default">
-        <el-option v-for="currency in PRICE_CURRENCY_OPTIONS" :key="currency.value" :label="currency.label"
-          :value="currency.value" />
+        <el-option v-for="currency in PRICE_CURRENCY_OPTIONS" :key="currency.value" :label="currency.label" :value="currency.value" />
       </el-select>
       <el-button type="primary" :loading="loading" @click="fetchLatest" size="default">查询</el-button>
     </div>
@@ -132,13 +129,9 @@ const gaugeOption = computed(() => {
       </div>
     </div>
 
-    <div v-if="!selectedItem" class="empty-hint">
-      请先在「物品查询」中选择一个物品
-    </div>
+    <div v-if="!selectedItem" class="empty-hint">请先在「物品查询」中选择一个物品</div>
   </div>
 </template>
-
-
 
 <style scoped lang="scss">
 .price-latest {
@@ -162,11 +155,11 @@ const gaugeOption = computed(() => {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border-soft);
-  border-radius: var(--theme-radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
   padding: 28px 32px;
-  box-shadow: var(--theme-shadow-card);
+  box-shadow: var(--shadow-soft);
 
   &__left {
     flex: 1;
@@ -176,7 +169,7 @@ const gaugeOption = computed(() => {
     font-family: 'Inter', 'Geist', system-ui, sans-serif;
     font-size: 22px;
     font-weight: 600;
-    color: var(--theme-text);
+    color: var(--color-text);
     letter-spacing: -0.04em;
     margin-bottom: 8px;
   }
@@ -187,7 +180,7 @@ const gaugeOption = computed(() => {
     gap: 12px;
     margin-bottom: 16px;
     font-size: 13px;
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 
   &__price {
@@ -197,14 +190,14 @@ const gaugeOption = computed(() => {
       font-family: 'Inter', 'Geist', system-ui, sans-serif;
       font-size: 42px;
       font-weight: 700;
-      color: var(--theme-text);
+      color: var(--color-text);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.04em;
     }
 
     .price-unit {
       font-size: 16px;
-      color: var(--theme-text-muted);
+      color: var(--color-muted-foreground);
       margin-left: 4px;
     }
   }
@@ -213,7 +206,7 @@ const gaugeOption = computed(() => {
     display: flex;
     gap: 20px;
     font-size: 13px;
-    color: var(--theme-text-muted);
+    color: var(--color-muted-foreground);
   }
 
   &__gauge {
@@ -225,7 +218,7 @@ const gaugeOption = computed(() => {
 
 .empty-hint {
   text-align: center;
-  color: var(--theme-text-muted);
+  color: var(--color-muted-foreground);
   font-size: 14px;
   padding: 48px 0;
 }

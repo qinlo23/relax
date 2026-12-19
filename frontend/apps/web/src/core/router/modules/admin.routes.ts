@@ -1,6 +1,6 @@
-import type { RouteRecordRaw } from 'vue-router'
-import { ALL_ADMIN_MENU_ITEMS } from '@/modules/admin/constants/menu'
-import AdminLayout from '@/layouts/AdminLayout.vue'
+import type { RouteRecordRaw } from 'vue-router';
+import { ALL_ADMIN_MENU_ITEMS } from '@/modules/admin/constants/menu';
+import AdminLayout from '@/layouts/AdminLayout.vue';
 
 const adminRoutes: RouteRecordRaw[] = [
   {
@@ -18,9 +18,17 @@ const adminRoutes: RouteRecordRaw[] = [
       {
         path: 'dashboard',
         children: [
-          { path: 'authorization-audit', name: 'admin-authorization-audit', component: () => import('@/modules/admin/pages/AuthorizationAuditPage.vue') },
+          {
+            path: 'authorization-audit',
+            name: 'admin-authorization-audit',
+            component: () => import('@/modules/admin/pages/AuthorizationAuditPage.vue'),
+          },
           { path: 'requirements', name: 'admin-requirements', component: () => import('@/modules/requirement/pages/RequirementListPage.vue') },
-          { path: 'requirements/:id', name: 'admin-requirement-detail', component: () => import('@/modules/requirement/pages/RequirementDetailPage.vue') },
+          {
+            path: 'requirements/:id',
+            name: 'admin-requirement-detail',
+            component: () => import('@/modules/requirement/pages/RequirementDetailPage.vue'),
+          },
           {
             path: '',
             redirect: 'overview',
@@ -65,21 +73,16 @@ const adminRoutes: RouteRecordRaw[] = [
             name: 'admin-menu-item',
             component: () => import('@/modules/admin/pages/MenuItemPage.vue'),
           },
-          {
-            path: 'settings',
-            name: 'admin-settings',
-            component: () => import('@/modules/admin/pages/SettingsPage.vue'),
-          },
         ],
       },
     ],
   },
-]
+];
 
-const dashboardRoutes = adminRoutes[0]?.children?.find(route => route.path === 'dashboard')
+const dashboardRoutes = adminRoutes[0]?.children?.find((route) => route.path === 'dashboard');
 for (const page of dashboardRoutes?.children ?? []) {
-  if (!page.path) continue
-  const menu = ALL_ADMIN_MENU_ITEMS.find(item => item.path === `/admin/dashboard/${page.path === 'requirements/:id' ? 'requirements' : page.path}`)
-  Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured', role: menu?.role } })
+  if (!page.path) continue;
+  const menu = ALL_ADMIN_MENU_ITEMS.find((item) => item.path === `/admin/dashboard/${page.path === 'requirements/:id' ? 'requirements' : page.path}`);
+  Object.assign(page, { meta: { permission: menu?.permission ?? 'admin:unconfigured', role: menu?.role } });
 }
-export default adminRoutes
+export default adminRoutes;

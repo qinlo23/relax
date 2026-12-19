@@ -3,7 +3,7 @@ defineProps({
   eyebrow: { type: String, required: true },
   title: { type: String, required: true },
   description: { type: String, required: true },
-})
+});
 </script>
 
 <template>
@@ -35,13 +35,13 @@ defineProps({
     .section-intro__line {
       width: 28px;
       height: 1px;
-      background: var(--theme-border);
+      background: var(--color-border);
       opacity: 0.5;
     }
 
     .eyebrow-label {
       margin: 0;
-      color: var(--theme-text-muted);
+      color: var(--color-muted-foreground);
       font-family: 'Inter', 'Geist', system-ui, sans-serif;
       font-size: 0.78rem;
       font-weight: 500;
@@ -52,7 +52,7 @@ defineProps({
 
   &__title {
     margin: 0;
-    color: var(--theme-text);
+    color: var(--color-text);
     font-family: 'Inter', 'Geist', system-ui, sans-serif;
     font-size: clamp(2rem, 4vw, 2.75rem);
     font-weight: 600;
@@ -63,7 +63,7 @@ defineProps({
   &__body {
     margin: 18px 0 0;
     max-width: 460px;
-    color: var(--theme-text-regular);
+    color: var(--color-text-soft);
     font-size: 1rem;
     line-height: 1.7;
   }

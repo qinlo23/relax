@@ -1,12 +1,12 @@
-import { hasPermission, hasRole } from '@/core/auth'
-import { DataAnalysis, Folder, Grid, House, Menu, Monitor, Picture, User, VideoCamera } from '@element-plus/icons-vue'
+import { hasPermission, hasRole } from '@/core/auth';
+import { DataAnalysis, Folder, Grid, House, Menu, Monitor, Picture, User, VideoCamera } from '@element-plus/icons-vue';
 
 export interface AdminMenuItem {
-  path: string
-  label: string
-  icon: unknown
-  permission: string
-  role?: string
+  path: string;
+  label: string;
+  icon: unknown;
+  permission: string;
+  role?: string;
 }
 
 export const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
@@ -16,7 +16,7 @@ export const ADMIN_MENU_ITEMS: AdminMenuItem[] = [
   { path: '/admin/dashboard/users', label: '用户管理', permission: 'user:read', icon: User },
   { path: '/admin/dashboard/roles', label: '角色管理', permission: 'admin:access', role: 'SUPER_ADMIN', icon: DataAnalysis },
   { path: '/admin/dashboard/authorization-audit', label: '授权审计', permission: 'admin:access', role: 'SUPER_ADMIN', icon: DataAnalysis },
-]
+];
 
 export const ADMIN_HOME_MENU_GROUP = {
   label: '首页展示',
@@ -27,14 +27,9 @@ export const ADMIN_HOME_MENU_GROUP = {
     { path: '/admin/dashboard/hero-video', label: 'Hero 视频', permission: 'hero-video:read', icon: VideoCamera },
     { path: '/admin/dashboard/menu-item', label: '菜单管理', permission: 'menu-item:read', icon: Menu },
   ] satisfies AdminMenuItem[],
-}
+};
 
-export const ALL_ADMIN_MENU_ITEMS: AdminMenuItem[] = [
-  ...ADMIN_MENU_ITEMS,
-  ...ADMIN_HOME_MENU_GROUP.items,
-  { path: '/admin/dashboard/settings', label: '系统设置', permission: 'settings:read', icon: null },
-]
+export const ALL_ADMIN_MENU_ITEMS: AdminMenuItem[] = [...ADMIN_MENU_ITEMS, ...ADMIN_HOME_MENU_GROUP.items];
 
 /** 后台菜单同时遵循操作权限和可选的角色限制。 */
-export const canAccessAdminMenu = (item: AdminMenuItem): boolean =>
-  hasPermission(item.permission) && (!item.role || hasRole(item.role))
+export const canAccessAdminMenu = (item: AdminMenuItem): boolean => hasPermission(item.permission) && (!item.role || hasRole(item.role));

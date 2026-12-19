@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import { ref, computed, watch } from 'vue'
-import { ElMessage } from 'element-plus'
-import { priceApi } from '@/modules/price/api'
-import { PRICE_LOCATION_OPTIONS } from '@/modules/price/constants'
-import { storeToRefs } from 'pinia'
-import { usePriceItemStore } from '@/modules/price/store'
-import type { SourceCompareVO } from '@/modules/price/types'
+import { ref, computed, watch } from 'vue';
+import { ElMessage } from 'element-plus';
+import { priceApi } from '@/modules/price/api';
+import { PRICE_LOCATION_OPTIONS } from '@/modules/price/constants';
+import { storeToRefs } from 'pinia';
+import { usePriceItemStore } from '@/modules/price/store';
+import type { SourceCompareVO } from '@/modules/price/types';
 
-const loading = ref(false)
-const sourceData = ref<SourceCompareVO[]>([])
-const targetTime = ref<string | null>(null)
+const loading = ref(false);
+const sourceData = ref<SourceCompareVO[]>([]);
+const targetTime = ref<string | null>(null);
 
-const { selectedItem, selectedLocationId } = storeToRefs(usePriceItemStore())
+const { selectedItem, selectedLocationId } = storeToRefs(usePriceItemStore());
 
 // 改为手动点击查询按钮触发
 // watch(selectedItem, (item) => {
@@ -20,36 +20,39 @@ const { selectedItem, selectedLocationId } = storeToRefs(usePriceItemStore())
 
 async function fetchSourceCompare() {
   if (!selectedItem.value) {
-    ElMessage.warning('请先在「物品查询」中选择一个物品')
-    return
+    ElMessage.warning('请先在「物品查询」中选择一个物品');
+    return;
   }
-  loading.value = true
+  loading.value = true;
   try {
     const res = await priceApi.compareSource({
       itemId: selectedItem.value.itemId,
       locationId: selectedLocationId.value,
       targetTime: targetTime.value ?? new Date().toISOString().slice(0, 19),
-    })
-    sourceData.value = res.data ?? []
+    });
+    sourceData.value = res.data ?? [];
   } catch (error) {
-    ElMessage.error((error as Error).message || '查询失败，请稍后再试')
-  } finally { loading.value = false }
+    ElMessage.error((error as Error).message || '查询失败，请稍后再试');
+  } finally {
+    loading.value = false;
+  }
 }
 
 const barOption = computed(() => {
-  const sorted = [...sourceData.value].sort((a, b) => Number(a.price) - Number(b.price))
-  const names = sorted.map((s) => s.sourceName)
-  const prices = sorted.map((s) => Number(s.price))
-  const confidences = sorted.map((s) => s.confidence)
-  const reliabilities = sorted.map((s) => s.reliabilityLevel)
+  const sorted = [...sourceData.value].sort((a, b) => Number(a.price) - Number(b.price));
+  const names = sorted.map((s) => s.sourceName);
+  const prices = sorted.map((s) => Number(s.price));
+  const confidences = sorted.map((s) => s.confidence);
+  const reliabilities = sorted.map((s) => s.reliabilityLevel);
 
   return {
     title: { text: '各来源价格对比', left: 'center', textStyle: { color: '#171717' } },
     tooltip: {
-      trigger: 'axis' as const, axisPointer: { type: 'shadow' as const },
+      trigger: 'axis' as const,
+      axisPointer: { type: 'shadow' as const },
       formatter: (params: any[]) => {
-        const i = params[0].dataIndex
-        return `${names[i]}<br/>价格: ¥${prices[i].toFixed(2)}<br/>可靠等级: Lv${reliabilities[i]}<br/>可信度: ${confidences[i]}%`
+        const i = params[0].dataIndex;
+        return `${names[i]}<br/>价格: ¥${prices[i].toFixed(2)}<br/>可靠等级: Lv${reliabilities[i]}<br/>可信度: ${confidences[i]}%`;
       },
     },
     grid: { left: 130, right: 55, top: 40, bottom: 50 },
@@ -59,44 +62,48 @@ const barOption = computed(() => {
       data: names,
       axisLabel: { color: '#4d4d4d' },
     },
-    dataZoom: [{
-      type: 'slider' as const,
-      yAxisIndex: 0,
-      left: 0,
-      width: 16,
-      show: names.length > 10,
-    }],
-    series: [{
-      type: 'bar' as const,
-      data: prices.map((price, i) => ({
-        value: price,
-        itemStyle: {
-          color: confidences[i] >= 90 ? '#30d158' : confidences[i] >= 80 ? '#f5a623' : '#ee0000',
-          borderRadius: [0, 4, 4, 0],
-        },
-      })),
-      label: { show: true, position: 'right' as const, formatter: (p: any) => `¥${Number(p.value).toFixed(2)}` },
-      markLine: {
-        silent: true,
-        data: [{ type: 'average' as const, name: '均价' }],
-        lineStyle: { type: 'dashed' as const, color: '#a1a1a1' },
-        label: { formatter: '均价 ¥{c}' },
+    dataZoom: [
+      {
+        type: 'slider' as const,
+        yAxisIndex: 0,
+        left: 0,
+        width: 16,
+        show: names.length > 10,
       },
-    }],
+    ],
+    series: [
+      {
+        type: 'bar' as const,
+        data: prices.map((price, i) => ({
+          value: price,
+          itemStyle: {
+            color: confidences[i] >= 90 ? '#30d158' : confidences[i] >= 80 ? '#f5a623' : '#ee0000',
+            borderRadius: [0, 4, 4, 0],
+          },
+        })),
+        label: { show: true, position: 'right' as const, formatter: (p: any) => `¥${Number(p.value).toFixed(2)}` },
+        markLine: {
+          silent: true,
+          data: [{ type: 'average' as const, name: '均价' }],
+          lineStyle: { type: 'dashed' as const, color: '#a1a1a1' },
+          label: { formatter: '均价 ¥{c}' },
+        },
+      },
+    ],
     toolbox: { feature: { saveAsImage: { title: '保存' } }, right: 10 },
-  }
-})
+  };
+});
 
 const bubbleOption = computed(() => {
-  const maxReliability = Math.max(...sourceData.value.map((s) => s.reliabilityLevel), 1)
+  const maxReliability = Math.max(...sourceData.value.map((s) => s.reliabilityLevel), 1);
 
   return {
     title: { text: '价格 × 可信度', left: 'center', textStyle: { color: '#171717' } },
     tooltip: {
       trigger: 'item' as const,
       formatter: (params: any) => {
-        const d = params.data
-        return `<b>${d[3]}</b><br/>价格: ¥${Number(d[0]).toFixed(2)}<br/>可信度: ${d[1]}%<br/>可靠等级: Lv${d[2]}`
+        const d = params.data;
+        return `<b>${d[3]}</b><br/>价格: ¥${Number(d[0]).toFixed(2)}<br/>可信度: ${d[1]}%<br/>可靠等级: Lv${d[2]}`;
       },
     },
     grid: { left: 60, right: 30, top: 40, bottom: 40 },
@@ -112,37 +119,34 @@ const bubbleOption = computed(() => {
       max: 100,
       axisLabel: { formatter: '{value}%', color: '#888888' },
     },
-    series: [{
-      type: 'scatter' as const,
-      symbolSize: (data: number[]) => Math.max(12, (data[2] / maxReliability) * 48),
-      data: sourceData.value.map((s) => [
-        Number(s.price),
-        s.confidence,
-        s.reliabilityLevel,
-        s.sourceName,
-      ]),
-      itemStyle: {
-        color: (params: any) => {
-          const conf = params.data?.[1] ?? 0
-          return conf >= 90 ? '#30d158' : conf >= 80 ? '#f5a623' : '#ee0000'
+    series: [
+      {
+        type: 'scatter' as const,
+        symbolSize: (data: number[]) => Math.max(12, (data[2] / maxReliability) * 48),
+        data: sourceData.value.map((s) => [Number(s.price), s.confidence, s.reliabilityLevel, s.sourceName]),
+        itemStyle: {
+          color: (params: any) => {
+            const conf = params.data?.[1] ?? 0;
+            return conf >= 90 ? '#30d158' : conf >= 80 ? '#f5a623' : '#ee0000';
+          },
+          opacity: 0.75,
         },
-        opacity: 0.75,
+        label: {
+          show: true,
+          formatter: (params: any) => params.data?.[3] ?? '',
+          position: 'right' as const,
+          fontSize: 11,
+          color: '#4d4d4d',
+        },
+        emphasis: {
+          scale: 1.5,
+          itemStyle: { opacity: 1 },
+        },
       },
-      label: {
-        show: true,
-        formatter: (params: any) => params.data?.[3] ?? '',
-        position: 'right' as const,
-        fontSize: 11,
-        color: '#4d4d4d',
-      },
-      emphasis: {
-        scale: 1.5,
-        itemStyle: { opacity: 1 },
-      },
-    }],
+    ],
     toolbox: { feature: { saveAsImage: { title: '保存' } }, right: 10 },
-  }
-})
+  };
+});
 </script>
 
 <template>
@@ -152,8 +156,7 @@ const bubbleOption = computed(() => {
       <el-select v-model="selectedLocationId" placeholder="选择地区" clearable size="default">
         <el-option v-for="loc in PRICE_LOCATION_OPTIONS" :key="loc.value" :label="loc.label" :value="loc.value" />
       </el-select>
-      <el-date-picker v-model="targetTime" type="datetime" placeholder="对比时间点" value-format="YYYY-MM-DDTHH:mm:ss"
-        size="default" />
+      <el-date-picker v-model="targetTime" type="datetime" placeholder="对比时间点" value-format="YYYY-MM-DDTHH:mm:ss" size="default" />
       <el-button type="primary" :loading="loading" @click="fetchSourceCompare" size="default">查询</el-button>
     </div>
 
@@ -166,9 +169,7 @@ const bubbleOption = computed(() => {
       </div>
     </div>
 
-    <div v-if="!selectedItem" class="empty-hint">
-      请先在「物品查询」中选择一个物品
-    </div>
+    <div v-if="!selectedItem" class="empty-hint">请先在「物品查询」中选择一个物品</div>
   </div>
 </template>
 
@@ -197,11 +198,11 @@ const bubbleOption = computed(() => {
 }
 
 .source-panel {
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border-soft);
-  border-radius: var(--theme-radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
   padding: 20px;
-  box-shadow: var(--theme-shadow-card);
+  box-shadow: var(--shadow-soft);
 }
 
 .source-chart {
@@ -217,7 +218,7 @@ const bubbleOption = computed(() => {
 
 .empty-hint {
   text-align: center;
-  color: var(--theme-text-muted);
+  color: var(--color-muted-foreground);
   font-size: 14px;
   padding: 48px 0;
 }

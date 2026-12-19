@@ -1,17 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": [
-    "src/**/*",
-    "auto-imports.d.ts",
-    "components.d.ts",
-    "../../packages/ui/src/**/*.ts",
-    "../../packages/ui/src/**/*.vue"
-  ],
+  "include": ["src/**/*", "auto-imports.d.ts", "components.d.ts"],
   "compilerOptions": {
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     }
   }
 }

@@ -131,12 +131,12 @@ onMounted(fetchList);
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1d2129;
+  color: var(--user-panel-text);
 }
 
 .gallery-manage-section__table-wrap {
   overflow-x: auto;
-  background: #fff;
+  background: var(--user-card-bg);
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }

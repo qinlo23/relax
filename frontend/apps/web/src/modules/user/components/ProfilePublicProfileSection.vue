@@ -1,34 +1,32 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import { updateAvatarApi } from '@/modules/user/api/profile'
-import type { UserInfoVO } from '@/shared/types'
+import { computed, reactive, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
+import { ElMessage } from 'element-plus';
+import { updateAvatarApi } from '@/modules/user/api/profile';
+import type { UserInfoVO } from '@/shared/types';
 
-import {
-  EXAMPLE_PUBLIC_PROFILE_EMAIL_OPTIONS,
-} from '@/modules/user/constants'
+import { EXAMPLE_PUBLIC_PROFILE_EMAIL_OPTIONS } from '@/modules/user/constants';
 
 const hints = {
   displayUserName: '你的姓名可能会显示在站点中你参与协作或被提及的位置，可随时修改或清空。',
   displayName: '你的昵称可能会显示在站点中你参与协作或被提及的位置，可随时修改或清空。',
   publicEmail: '你已将邮箱设为私密。要调整展示方式，请到「邮箱设置」中取消勾选「对外隐藏邮箱」。',
   bio: '可以记录一些个人简介信息，',
-}
+};
 
 const props = defineProps<{
-  profile: UserInfoVO
-}>()
+  profile: UserInfoVO;
+}>();
 
 const emit = defineEmits<{
-  save: [profile: UserInfoVO]
-  avatarUpdated: [avatarUrl: string]
-  'email-settings': []
-}>()
+  save: [profile: UserInfoVO];
+  avatarUpdated: [avatarUrl: string];
+  'email-settings': [];
+}>();
 
-const router = useRouter()
-const avatarUploading = ref(false)
-const avatarInput = ref<HTMLInputElement | null>(null)
+const router = useRouter();
+const avatarUploading = ref(false);
+const avatarInput = ref<HTMLInputElement | null>(null);
 
 const formState = reactive<UserInfoVO>({
   userName: '',
@@ -43,81 +41,81 @@ const formState = reactive<UserInfoVO>({
   id: 0,
   userCode: '',
   createTime: '',
-})
+});
 
-const emailOptionsBase = EXAMPLE_PUBLIC_PROFILE_EMAIL_OPTIONS
+const emailOptionsBase = EXAMPLE_PUBLIC_PROFILE_EMAIL_OPTIONS;
 
 const emailOptionsResolved = computed(() => {
-  const val = formState.email
-  const list = [...emailOptionsBase]
+  const val = formState.email;
+  const list = [...emailOptionsBase];
   if (val && !list.some((o) => o.value === val)) {
-    list.splice(1, 0, { value: val, label: val })
+    list.splice(1, 0, { value: val, label: val });
   }
-  return list
-})
+  return list;
+});
 
 const syncFormState = (profile: UserInfoVO) => {
-  formState.userName = profile.userName
-  formState.nickname = profile.nickname
-  formState.email = profile.email
-  formState.remark = profile.remark
-  formState.phone = profile.phone
-  formState.roles = profile.roles
-  formState.permissions = profile.permissions
-  formState.role = profile.role
-  formState.avatarUrl = profile.avatarUrl
-  formState.id = profile.id
-  formState.userCode = profile.userCode
-  formState.createTime = profile.createTime
-}
+  formState.userName = profile.userName;
+  formState.nickname = profile.nickname;
+  formState.email = profile.email;
+  formState.remark = profile.remark;
+  formState.phone = profile.phone;
+  formState.roles = profile.roles;
+  formState.permissions = profile.permissions;
+  formState.role = profile.role;
+  formState.avatarUrl = profile.avatarUrl;
+  formState.id = profile.id;
+  formState.userCode = profile.userCode;
+  formState.createTime = profile.createTime;
+};
 
 watch(
   () => props.profile,
   (profile) => {
-    syncFormState(profile)
+    syncFormState(profile);
   },
-  { immediate: true, deep: true },
-)
+  { immediate: true, deep: true }
+);
 
 const handleConfirmUpdate = () => {
-  emit('save', { ...formState })
-}
+  emit('save', { ...formState });
+};
 
 const handleAvatarChange = async (event: Event) => {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
 
-  const validTypes = ['image/jpeg', 'image/png', 'image/webp']
+  const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
   if (!validTypes.includes(file.type)) {
-    ElMessage.error('仅支持 jpeg/png/webp 图片')
-    input.value = ''
-    return
+    ElMessage.error('仅支持 jpeg/png/webp 图片');
+    input.value = '';
+    return;
   }
   if (file.size > 5 * 1024 * 1024) {
-    ElMessage.error('图片大小不能超过 5MB')
-    input.value = ''
-    return
+    ElMessage.error('图片大小不能超过 5MB');
+    input.value = '';
+    return;
   }
 
-  avatarUploading.value = true
+  avatarUploading.value = true;
   try {
-    const res = await updateAvatarApi(file)
-    const avatarUrl = res.data || formState.avatarUrl
-    formState.avatarUrl = avatarUrl
-    emit('avatarUpdated', avatarUrl)
-    ElMessage.success('头像已更新')
+    const res = await updateAvatarApi(file);
+    const avatarUrl = res.data || formState.avatarUrl;
+    formState.avatarUrl = avatarUrl;
+    emit('avatarUpdated', avatarUrl);
+    ElMessage.success('头像已更新');
   } catch (error) {
-    ElMessage.error((error as Error).message || '头像上传失败，请稍后重试')
+    ElMessage.error((error as Error).message || '头像上传失败，请稍后重试');
   } finally {
-    avatarUploading.value = false
-    input.value = ''
+    avatarUploading.value = false;
+    input.value = '';
   }
-}
+};
 
 const goPersonalProfile = () => {
-  router.push({ name: 'front-home' })
-}
+  router.push({ name: 'front-home' });
+};
 </script>
 
 <template>
@@ -142,8 +140,7 @@ const goPersonalProfile = () => {
 
         <el-form-item label="公开邮箱">
           <el-select v-model="formState.email" placeholder="选择已验证邮箱以展示" style="width: 100%">
-            <el-option v-for="opt in emailOptionsResolved" :key="`${opt.value}-${opt.label}`" :value="opt.value"
-              :label="opt.label" />
+            <el-option v-for="opt in emailOptionsResolved" :key="`${opt.value}-${opt.label}`" :value="opt.value" :label="opt.label" />
           </el-select>
           <div class="public-profile__hint">
             {{ hints.publicEmail }}
@@ -161,9 +158,7 @@ const goPersonalProfile = () => {
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" @click="handleConfirmUpdate">
-            确认更新
-          </el-button>
+          <el-button type="primary" @click="handleConfirmUpdate"> 确认更新 </el-button>
         </el-form-item>
       </el-form>
 
@@ -173,8 +168,13 @@ const goPersonalProfile = () => {
           <el-avatar :size="200" :src="formState.avatarUrl || undefined" class="public-profile__avatar">
             {{ formState.nickname?.trim().slice(0, 1) || formState.userName?.trim().slice(0, 1) || '用' }}
           </el-avatar>
-          <input ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp"
-            class="public-profile__avatar-input" @change="handleAvatarChange" />
+          <input
+            ref="avatarInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="public-profile__avatar-input"
+            @change="handleAvatarChange"
+          />
           <el-button class="public-profile__edit-avatar" :loading="avatarUploading" @click="avatarInput?.click()">
             {{ avatarUploading ? '上传中...' : '更换' }}
           </el-button>
@@ -210,7 +210,7 @@ const goPersonalProfile = () => {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text);
 }
 
 .public-profile__grid {
@@ -239,7 +239,7 @@ const goPersonalProfile = () => {
   margin-top: 8px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-muted-foreground);
 
   .el-button {
     padding: 0;
@@ -258,7 +258,7 @@ const goPersonalProfile = () => {
 .public-profile__aside-label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--el-text-color-primary);
+  color: var(--color-text);
 }
 
 .public-profile__avatar-wrap {

@@ -4,11 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    "./theme": "./src/theme/index.ts",
     "./styles/*": "./src/styles/*"
-  },
-  "scripts": {
-    "type-check": "vue-tsc --noEmit"
   },
   "peerDependencies": {
     "vue": "^3.5.47",

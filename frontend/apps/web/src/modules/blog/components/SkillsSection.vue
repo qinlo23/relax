@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { useBlogSettings } from '@/modules/blog/composables'
+import { computed, onMounted } from 'vue';
+import { useBlogSettings } from '@/modules/blog/composables';
 
-const { settings, fetchSettings } = useBlogSettings()
+const { settings, fetchSettings } = useBlogSettings();
 
-onMounted(fetchSettings)
+onMounted(fetchSettings);
 
 const skills = computed(() => {
-  return settings.value?.skills || []
-})
+  return settings.value?.skills || [];
+});
 
 const poem = computed(() => {
-  return settings.value?.about?.poem || ''
-})
+  return settings.value?.about?.poem || '';
+});
 </script>
 
 <template>
@@ -60,7 +60,7 @@ const poem = computed(() => {
     font-size: 20px;
     font-weight: 600;
     margin: 0;
-    color: var(--color-text-deep);
+    color: var(--color-text);
   }
 }
 
@@ -84,7 +84,7 @@ const poem = computed(() => {
 .category-name {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-text-deep);
+  color: var(--color-text);
   min-width: 100px;
   margin: 0;
 }
@@ -108,7 +108,7 @@ const poem = computed(() => {
 
   &:hover {
     border-color: rgba(0, 0, 0, 0.25);
-    color: var(--color-text-deep);
+    color: var(--color-text);
   }
 }
 
@@ -134,7 +134,6 @@ const poem = computed(() => {
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     opacity: 1;

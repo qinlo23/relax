@@ -27,10 +27,10 @@ body::-webkit-scrollbar {
 
 body {
   min-height: 100vh;
-  color: var(--color-text-deep);
-  background: var(--theme-canvas);
+  color: var(--color-text);
+  background: var(--color-background);
   background-attachment: fixed;
-  font-family: var(--theme-font-family);
+  font-family: var(--font-family-base);
   font-weight: var(--font-weight-normal);
   overflow-y: auto;
   scrollbar-width: none;

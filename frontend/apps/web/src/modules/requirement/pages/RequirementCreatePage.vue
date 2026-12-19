@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-import RequirementCreateForm from '@/modules/requirement/components/RequirementCreateForm.vue'
-const router = useRouter()
+import { useRouter } from 'vue-router';
+import RequirementCreateForm from '@/modules/requirement/components/RequirementCreateForm.vue';
+const router = useRouter();
 </script>
 <template>
   <section class="requirement-create-page">
@@ -17,7 +17,7 @@ const router = useRouter()
   margin: calc(var(--site-header-height) + 32px) auto 32px;
   padding: 24px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-ui);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
   p {

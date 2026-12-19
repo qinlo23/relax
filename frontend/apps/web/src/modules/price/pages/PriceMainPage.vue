@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { PRICE_TAB_COMPONENT_MAP } from '@/modules/price/constants'
-import { usePriceItemStore } from '@/modules/price/store'
-import PriceNavigator from '@/modules/price/components/PriceNavigator.vue'
+import { ref } from 'vue';
+import { PRICE_TAB_COMPONENT_MAP } from '@/modules/price/constants';
+import { usePriceItemStore } from '@/modules/price/store';
+import PriceNavigator from '@/modules/price/components/PriceNavigator.vue';
 
-const activeNav = ref('0')
-const handleNavigate = (index: string) => { activeNav.value = index }
+const activeNav = ref('0');
+const handleNavigate = (index: string) => {
+  activeNav.value = index;
+};
 
 // 确保 singleton composable 在父级初始化
-usePriceItemStore()
+usePriceItemStore();
 </script>
 
 <template>
@@ -28,19 +30,19 @@ usePriceItemStore()
 .price-main-layout {
   display: flex;
   height: 100vh;
-  background: var(--theme-canvas);
+  background: var(--color-background);
 }
 
 .price-sidebar {
   flex-shrink: 0;
   display: flex;
-  background: var(--theme-surface);
+  background: var(--color-surface);
 }
 
 .price-content {
   flex: 1;
   overflow-y: auto;
-  background: var(--theme-canvas);
+  background: var(--color-background);
 }
 
 @media (max-width: 760px) {
