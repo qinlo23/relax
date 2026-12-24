@@ -38,7 +38,7 @@ mysql -h 127.0.0.1 -u root -p < backend/.database/relax.sql
 
 ## 后续变更
 
-本次按明确要求重新整理初始化基线。后续数据库变更仍统一新增到 `version/YYYYMMDD_NN_description.sql`，不回写基线或已执行的版本脚本。已有库仅执行适用且尚未应用的版本。具体规则见 [AGENTS.md](AGENTS.md)。
+本次按明确要求重新整理初始化基线。后续数据库变更仍统一新增到 `version/YYYYMMDD_NN_description.sql`，不回写基线或已执行的版本脚本。已有库仅执行适用且尚未应用的版本。具体规则见 [AGENTS.md](../../AGENTS.md)。
 
 `.rubbish/` 保留本地归档，不参与初始化；[AUDIT.md](AUDIT.md) 是此前按模块维护时的历史核对记录。Docker 中独立维护的历史 SQL 副本未随本次合并更新。
 
