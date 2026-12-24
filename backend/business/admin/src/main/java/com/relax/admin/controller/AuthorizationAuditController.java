@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @PreAuthorize("hasRole('SUPER_ADMIN')")
 public class AuthorizationAuditController {
     private final AuthorizationAuditService audits;
+
     @GetMapping
     public Result<Page<AuthorizationAuditDO>> page(@ModelAttribute AuthorizationAuditQuery query) {
         return Result.success(audits.page(query));

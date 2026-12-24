@@ -26,6 +26,5 @@ public final class RoleConstants {
     /** 普通用户角色名 */
     public static final String USER = "USER";
 
-    private RoleConstants() {
-    }
+    private RoleConstants() {}
 }

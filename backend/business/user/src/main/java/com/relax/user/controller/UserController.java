@@ -1,21 +1,20 @@
 package com.relax.user.controller;
 
-
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
-import com.relax.common.result.ResultStatus;
 import com.relax.common.result.Result;
+import com.relax.common.result.ResultStatus;
+import com.relax.common.security.CurrentUserContext;
 import com.relax.user.domain.dto.EmailBindDTO;
 import com.relax.user.domain.dto.PasswordUpdateDTO;
 // [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.UserInfoDTO;
 import com.relax.user.domain.dto.UserInfoUpdateDTO;
 import com.relax.user.domain.vo.UserInfoVO;
 import com.relax.user.service.UserService;
-import com.relax.common.security.CurrentUserContext;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 用户相关的控制器方法,
@@ -24,7 +23,6 @@ import com.relax.common.security.CurrentUserContext;
  * @author slnt23
  * @since 2025/11/13
  */
-
 @Slf4j
 @RestController
 @RequestMapping("/api/user")
@@ -47,7 +45,6 @@ public class UserController {
     public Result<UserInfoVO> getUserInfo() {
         return Result.success(userService.getUserInfoByCode());
     }
-
 
     // [TO_BE_DELETED] 旧资料更新接口，请使用 PUT /user/info。
     // @PutMapping("/userInfo")
@@ -91,7 +88,7 @@ public class UserController {
     @Operation(summary = "用户头像更新")
     public Result<String> updateAvatar(@RequestParam("file") MultipartFile file) {
         String userCode = CurrentUserContext.getUserCode();
-//        检查用户是否登录
+        //        检查用户是否登录
         if (userCode == null) {
             return Result.fail(ResultStatus.UNAUTHORIZED);
         }
@@ -135,5 +132,4 @@ public class UserController {
         }
         return Result.fail();
     }
-
 }

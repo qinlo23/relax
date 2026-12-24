@@ -2,17 +2,17 @@ package com.relax.price.service.impl;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.price.constant.CacheConstant;
 import com.relax.price.domain.dto.ItemIntroDTO;
+import com.relax.price.domain.entity.ItemDO;
 import com.relax.price.domain.vo.PriceItemVO;
 import com.relax.price.mapper.ItemMapper;
 import com.relax.price.service.ItemService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import com.relax.price.domain.entity.ItemDO;
 
 /**
  * <p>
@@ -30,7 +30,8 @@ public class ItemServiceImpl extends ServiceImpl<ItemMapper, ItemDO> implements 
 
     @Override
     @OperationLog(module = "price", action = "模糊分页搜索物品Item")
-    @Cacheable(value = CacheConstant.ITEM_PAGE,
+    @Cacheable(
+            value = CacheConstant.ITEM_PAGE,
             key = "'page:' + #itemIntroDTO.pageNum + ':' + #itemIntroDTO.pageSize + ':' + #itemIntroDTO.itemName",
             sync = true)
     public IPage<PriceItemVO> getItemIntroList(ItemIntroDTO itemIntroDTO) {

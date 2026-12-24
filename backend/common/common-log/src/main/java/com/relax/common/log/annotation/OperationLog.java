@@ -1,7 +1,6 @@
 package com.relax.common.log.annotation;
 
 import com.relax.common.log.constant.LogType;
-
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -19,6 +18,4 @@ public @interface OperationLog {
     String module();
 
     String action();
-
-
 }

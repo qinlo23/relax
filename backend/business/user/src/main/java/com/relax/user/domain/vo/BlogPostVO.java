@@ -1,10 +1,9 @@
 package com.relax.user.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.Data;
 
 @Data
 @Schema(name = "博客文章 VO")

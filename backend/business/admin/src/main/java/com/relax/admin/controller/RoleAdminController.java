@@ -1,19 +1,17 @@
 package com.relax.admin.controller;
 
-
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.admin.domain.dto.RoleCreateDTO;
 import com.relax.admin.domain.dto.RoleUpdateDTO;
 import com.relax.admin.domain.vo.RoleVO;
 import com.relax.admin.service.RoleAdminService;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultStatus;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 后台角色管理：列表、详情、新增、更新、删除、启停。
@@ -47,7 +45,8 @@ public class RoleAdminController {
         return Result.success();
     }
 
-    public record PermissionAssignment(@jakarta.validation.constraints.NotNull
+    public record PermissionAssignment(
+            @jakarta.validation.constraints.NotNull
             java.util.List<@jakarta.validation.constraints.NotBlank String> permissions) {}
 
     @GetMapping
@@ -70,8 +69,7 @@ public class RoleAdminController {
 
     @PutMapping("/{id}")
     @Operation(summary = "更新角色")
-    public Result<ResultStatus> update(@PathVariable Long id,
-                                       @Valid @RequestBody RoleUpdateDTO updateDTO) {
+    public Result<ResultStatus> update(@PathVariable Long id, @Valid @RequestBody RoleUpdateDTO updateDTO) {
         if (roleAdminService.update(id, updateDTO)) {
             return Result.success();
         }
@@ -89,12 +87,10 @@ public class RoleAdminController {
 
     @PutMapping("/{id}/enabled")
     @Operation(summary = "启用/禁用角色")
-    public Result<ResultStatus> updateEnabled(@PathVariable Long id,
-                                              @RequestParam Boolean enabled) {
+    public Result<ResultStatus> updateEnabled(@PathVariable Long id, @RequestParam Boolean enabled) {
         if (roleAdminService.updateEnabled(id, enabled)) {
             return Result.success();
         }
         return Result.fail();
     }
-
 }

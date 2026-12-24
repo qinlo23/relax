@@ -1,10 +1,9 @@
 package com.relax.common.web.config;
 
-
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 /**
  * Boot 4 默认提供 Jackson 3 的 ObjectMapper，旧业务代码仍使用 Jackson 2 API，

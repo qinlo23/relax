@@ -25,6 +25,7 @@ public class LoginUser {
 
     /** 首个有效角色编码，仅兼容展示；授权使用 roles 和 permissions。 */
     private String roleName;
+
     private java.util.List<String> roles = java.util.List.of();
     private java.util.List<String> permissions = java.util.List.of();
 }

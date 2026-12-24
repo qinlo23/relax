@@ -1,12 +1,11 @@
 package com.relax.admin.convert;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.admin.domain.dto.HeroVideoDTO;
 import com.relax.admin.domain.entity.HeroVideoDO;
 import com.relax.admin.domain.vo.HeroVideoVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * Hero 视频 DO / DTO / VO 转换器。

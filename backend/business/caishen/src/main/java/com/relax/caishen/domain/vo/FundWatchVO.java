@@ -1,11 +1,10 @@
 package com.relax.caishen.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 我的关注出参（含基金名称、最新净值、提醒规则数）。

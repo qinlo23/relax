@@ -1,9 +1,8 @@
 package com.relax.caishen.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 基金档案出参。

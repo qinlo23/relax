@@ -1,8 +1,6 @@
 package com.relax.price.service.impl;
 
-import com.relax.price.domain.vo.*;
-import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.Cacheable;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.price.constant.CacheConstant;
 import com.relax.price.domain.dto.PriceCompareLocationDTO;
@@ -13,10 +11,10 @@ import com.relax.price.domain.entity.RecordDO;
 import com.relax.price.domain.vo.*;
 import com.relax.price.mapper.RecordMapper;
 import com.relax.price.service.RecordService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
 
 /**
  * <p>
@@ -30,7 +28,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RecordServiceImpl extends ServiceImpl<RecordMapper, RecordDO> implements RecordService {
 
-    final private RecordMapper recordMapper;
+    private final RecordMapper recordMapper;
 
     @Override
     @OperationLog(module = "Record", action = "查询最新价格信息")
@@ -55,10 +53,8 @@ public class RecordServiceImpl extends ServiceImpl<RecordMapper, RecordDO> imple
         PriceItemVO item = recordMapper.selectItemByIdOrCode(dto.getItemId(), dto.getItemCode());
 
         // 查询指定时间的各地区价格
-        List<LocationPriceVO> prices = recordMapper.selectLocationPrices(
-                dto.getItemId(),
-                dto.getLocationId(),
-                dto.getTargetTime());
+        List<LocationPriceVO> prices =
+                recordMapper.selectLocationPrices(dto.getItemId(), dto.getLocationId(), dto.getTargetTime());
 
         PriceCompareVO vo = new PriceCompareVO();
         vo.setItem(item);

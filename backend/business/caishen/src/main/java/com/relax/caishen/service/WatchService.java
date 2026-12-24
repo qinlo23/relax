@@ -3,7 +3,6 @@ package com.relax.caishen.service;
 import com.relax.caishen.domain.dto.FundWatchCreateDTO;
 import com.relax.caishen.domain.dto.FundWatchUpdateDTO;
 import com.relax.caishen.domain.vo.FundWatchVO;
-
 import java.util.List;
 
 /**

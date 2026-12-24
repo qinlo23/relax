@@ -1,12 +1,11 @@
 package com.relax.user.mapstruct;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.user.domain.dto.GalleryDTO;
 import com.relax.user.domain.entity.GalleryDO;
 import com.relax.user.domain.vo.GalleryVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * Gallery MapStruct 转换器

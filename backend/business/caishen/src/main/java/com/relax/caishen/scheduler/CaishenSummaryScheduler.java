@@ -1,12 +1,12 @@
 package com.relax.caishen.scheduler;
 
+import com.relax.caishen.constant.PeriodType;
+import com.relax.caishen.service.SummaryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import com.relax.caishen.constant.PeriodType;
-import com.relax.caishen.service.SummaryService;
 
 /**
  * 定时生成日/周总结 + 发总结邮件。

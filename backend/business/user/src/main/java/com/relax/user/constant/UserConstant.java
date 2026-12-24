@@ -1,13 +1,11 @@
 package com.relax.user.constant;
 
-
 /**
  * 用户信息默认值
  *
  * @author slnt23
  * @since 2026/4/10
  */
-
 public class UserConstant {
 
     /**
@@ -38,5 +36,4 @@ public class UserConstant {
 
     public static final String DEFAULT_NICK_NAME = "默认昵称";
     public static final String DEFAULT_REMARK = "备注，写点什么好呢？";
-
 }

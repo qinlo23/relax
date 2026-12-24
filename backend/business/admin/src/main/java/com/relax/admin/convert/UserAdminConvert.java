@@ -1,11 +1,9 @@
 package com.relax.admin.convert;
 
-
-import org.mapstruct.Mapper;
 import com.relax.admin.domain.entity.UserDO;
 import com.relax.admin.domain.vo.AdminUserVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
 
 /**
  * 后台用户管理 MapStruct

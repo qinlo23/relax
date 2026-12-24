@@ -1,10 +1,9 @@
 package com.relax.ai.config;
 
-
+import com.relax.ai.constant.ChatClientProperties;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.relax.ai.constant.ChatClientProperties;
 
 /**
  * 有关AI的
@@ -12,15 +11,11 @@ import com.relax.ai.constant.ChatClientProperties;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @Configuration
 public class AiConfig {
 
     @Bean
     public ChatClient chatClient(ChatClient.Builder builder, ChatClientProperties properties) {
-        return builder
-                .defaultSystem(properties.getDefaultSystem())
-                .build();
+        return builder.defaultSystem(properties.getDefaultSystem()).build();
     }
-
 }

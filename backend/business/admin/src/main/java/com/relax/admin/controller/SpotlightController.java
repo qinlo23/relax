@@ -1,18 +1,17 @@
 package com.relax.admin.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.admin.domain.dto.SpotlightDTO;
 import com.relax.admin.domain.vo.SpotlightVO;
 import com.relax.admin.service.SpotlightService;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -25,7 +24,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/admin/spotlight")
 @RequiredArgsConstructor
-@Tag(name= "焦点项目管理")
+@Tag(name = "焦点项目管理")
 public class SpotlightController {
 
     private final SpotlightService spotlightService;
@@ -34,7 +33,7 @@ public class SpotlightController {
      * 获取前台焦点项目，按 sort_order 升序排列
      * 这个是为前端展示使用的，只要4个 */
     @GetMapping
-    @Operation(summary = "获取前台焦点特性",description = "这里只获取4个")
+    @Operation(summary = "获取前台焦点特性", description = "这里只获取4个")
     @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
     public Result<List<SpotlightVO>> list() {
         List<SpotlightVO> list = spotlightService.listByOrder();
@@ -48,8 +47,7 @@ public class SpotlightController {
     @Operation(summary = "分页获取全部焦点")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('spotlight:read')")
     public Result<ResultPage<SpotlightVO>> page(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         return Result.success(spotlightService.page(pageNum, pageSize));
     }
 
@@ -67,7 +65,7 @@ public class SpotlightController {
     @Operation(summary = "新增焦点")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('spotlight:create')")
     public Result<Integer> create(@Valid @ModelAttribute SpotlightDTO dto) {
-        int result= spotlightService.create(dto);
+        int result = spotlightService.create(dto);
         return Result.success(result);
     }
 
@@ -75,14 +73,12 @@ public class SpotlightController {
     @PutMapping(value = "/{id}", consumes = "multipart/form-data")
     @Operation(summary = "更新焦点")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('spotlight:update')")
-    public Result<ResultStatus> update(
-            @PathVariable Long id,
-            @Valid @ModelAttribute SpotlightDTO dto) {
+    public Result<ResultStatus> update(@PathVariable Long id, @Valid @ModelAttribute SpotlightDTO dto) {
         dto.setId(id);
         Boolean result = spotlightService.update(dto);
-        if(result){
+        if (result) {
             return Result.success();
-        }else {
+        } else {
             return Result.fail();
         }
     }
@@ -93,9 +89,9 @@ public class SpotlightController {
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('spotlight:delete')")
     public Result<Void> delete(@PathVariable Long id) {
         Boolean result = spotlightService.deleteById(id);
-        if(result){
+        if (result) {
             return Result.success();
-        }else {
+        } else {
             return Result.fail();
         }
     }

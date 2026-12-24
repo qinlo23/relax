@@ -3,7 +3,6 @@ package com.relax.admin.service;
 import com.relax.admin.domain.dto.RoleCreateDTO;
 import com.relax.admin.domain.dto.RoleUpdateDTO;
 import com.relax.admin.domain.vo.RoleVO;
-
 import java.util.List;
 
 /**
@@ -27,5 +26,4 @@ public interface RoleAdminService {
     Boolean deleteById(Long id);
 
     Boolean updateEnabled(Long id, Boolean enabled);
-
 }

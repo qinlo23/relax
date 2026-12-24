@@ -1,13 +1,11 @@
 package com.relax.price.domain.dto;
 
-
+import com.relax.price.constant.TimeGranularity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import java.time.LocalDateTime;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import com.relax.price.constant.TimeGranularity;
-
-import java.time.LocalDateTime;
 
 /**
  * 趋势查询DTO
@@ -15,7 +13,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Schema(name = "价格趋势查询DTO")
@@ -33,12 +30,8 @@ public class PriceTrendQueryDTO extends BasePriceQueryDTO {
     @NotNull
     private TimeGranularity granularity;
 
-
     @Override
     public String cacheKey() {
-        return super.cacheKey()
-                + "|st:" + startTime
-                + "|et:" + endTime
-                + "|g:" + granularity;
+        return super.cacheKey() + "|st:" + startTime + "|et:" + endTime + "|g:" + granularity;
     }
 }

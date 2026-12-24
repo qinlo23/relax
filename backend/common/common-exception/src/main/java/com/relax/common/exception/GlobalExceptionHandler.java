@@ -1,11 +1,13 @@
 package com.relax.common.exception;
 
-
+import com.relax.common.result.Result;
+import com.relax.common.result.ResultStatus;
+import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import org.springframework.http.HttpStatus;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -13,13 +15,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
-import com.relax.common.result.Result;
-import com.relax.common.result.ResultStatus;
-
-import java.util.stream.Collectors;
 
 /**
  * 全局异常处理器，
@@ -28,12 +26,10 @@ import java.util.stream.Collectors;
  * @author slnt23
  * @since 2025/11/19
  */
-
 @Slf4j
 @RestControllerAdvice
 @Order(value = Ordered.HIGHEST_PRECEDENCE)
 public class GlobalExceptionHandler {
-
 
     /**
      * 自定义业务异常1
@@ -42,7 +38,7 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(value = BizException.class)
     public Result<?> handleBiz(BizException e) {
-        log.warn("业务异常{}",e.getMessage(), e);
+        log.warn("业务异常{}", e.getMessage(), e);
         // 回传具体的业务码与提示：否则前端只能看到「业务异常」，
         // 分不清是旧密码错误、邮箱已被占用还是文件超限
         return Result.fail(e.getCode(), e.getMessage());
@@ -103,9 +99,7 @@ public class GlobalExceptionHandler {
         // 这里用 instanceof 兜底，取不到字段信息时再退回枚举默认文案
         String msg = "";
         if (e instanceof BindException bindException) {
-            msg = bindException.getBindingResult()
-                    .getFieldErrors()
-                    .stream()
+            msg = bindException.getBindingResult().getFieldErrors().stream()
                     .map(FieldError::getDefaultMessage)
                     .filter(message -> message != null && !message.isBlank())
                     .collect(Collectors.joining("；"));
@@ -114,7 +108,7 @@ public class GlobalExceptionHandler {
             msg = ResultStatus.PARAMS_INVALID.getMessage();
         }
 
-        log.warn("参数校验失败：{}",msg,e);
+        log.warn("参数校验失败：{}", msg, e);
         // 回传具体字段提示，否则前端只能看到笼统的「参数校验失败」
         return Result.fail(ResultStatus.PARAMS_INVALID.getCode(), msg);
     }
@@ -128,7 +122,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public Result<?> handleMethodNotSupported(HttpRequestMethodNotSupportedException e) {
 
-        log.warn("请求不支持：{}",e.getMessage(),e);
+        log.warn("请求不支持：{}", e.getMessage(), e);
         return Result.fail(ResultStatus.METHOD_NOT_ALLOWED);
     }
 
@@ -144,6 +138,4 @@ public class GlobalExceptionHandler {
         log.warn("资源不存在：{}", e.getMessage());
         return Result.fail(ResultStatus.NOT_FOUND);
     }
-
-
 }

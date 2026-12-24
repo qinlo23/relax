@@ -1,11 +1,8 @@
 package com.relax.caishen.client.mock;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
 import com.relax.caishen.client.FundNavData;
 import com.relax.caishen.client.MarketDataClient;
 import com.relax.caishen.config.CaishenConfig;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -13,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Component;
 
 /**
  * 开发期 Mock 行情源。按配置返回演示净值：单位净值随机游走、
@@ -54,8 +53,7 @@ public class MockMarketDataClient implements MarketDataClient {
                 .setScale(4, RoundingMode.HALF_UP);
         navState.put(fundCode, newNav);
 
-        BigDecimal dailyReturn = signedRandom(mock.getDailyReturnRateStep())
-                .setScale(4, RoundingMode.HALF_UP);
+        BigDecimal dailyReturn = signedRandom(mock.getDailyReturnRateStep()).setScale(4, RoundingMode.HALF_UP);
 
         return FundNavData.builder()
                 .fundCode(fundCode)
@@ -70,8 +68,8 @@ public class MockMarketDataClient implements MarketDataClient {
         return config.getMarket().getMock().getFunds().stream()
                 .filter(f -> fundCode.equals(f.getFundCode()))
                 .findFirst()
-                .orElseGet(() -> new CaishenConfig.MockFund(
-                        fundCode, null, null, DEFAULT_NAV, DEFAULT_NAV, BigDecimal.ZERO));
+                .orElseGet(() ->
+                        new CaishenConfig.MockFund(fundCode, null, null, DEFAULT_NAV, DEFAULT_NAV, BigDecimal.ZERO));
     }
 
     /** 返回 [-step, +step] 内的随机值 */

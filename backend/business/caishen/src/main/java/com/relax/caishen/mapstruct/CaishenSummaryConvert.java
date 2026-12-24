@@ -1,10 +1,9 @@
 package com.relax.caishen.mapstruct;
 
-import org.mapstruct.Mapper;
 import com.relax.caishen.domain.entity.CaishenSummaryDO;
 import com.relax.caishen.domain.vo.SummaryVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
 
 /**
  * 总结记录与 VO 转换。

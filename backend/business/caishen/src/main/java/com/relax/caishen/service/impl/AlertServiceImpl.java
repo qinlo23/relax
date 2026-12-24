@@ -2,11 +2,6 @@ package com.relax.caishen.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.relax.caishen.constant.AlertStatus;
 import com.relax.caishen.constant.AlertType;
 import com.relax.caishen.domain.dto.FundAlertCreateDTO;
@@ -26,16 +21,20 @@ import com.relax.caishen.mapstruct.CaishenFundAlertConvert;
 import com.relax.caishen.service.AlertService;
 import com.relax.caishen.service.impl.AlertThresholdEvaluator.EvalResult;
 import com.relax.common.exception.BizException;
+import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.mail.MailMessage;
 import com.relax.common.mail.MailService;
 import com.relax.common.result.ResultStatus;
 import com.relax.common.security.CurrentUserContext;
-import com.relax.common.log.annotation.OperationLog;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 提醒规则 CRUD + 阈值检查 + 邮件触发实现。
@@ -67,10 +66,9 @@ public class AlertServiceImpl implements AlertService {
     public List<FundAlertVO> listByWatch(Long watchId) {
         Long userId = requireUserId();
         CaishenFundWatchDO watch = requireOwnedWatch(watchId, userId);
-        List<CaishenFundAlertDO> alerts = caishenFundAlertMapper.selectList(
-                Wrappers.<CaishenFundAlertDO>lambdaQuery()
-                        .eq(CaishenFundAlertDO::getWatchId, watchId)
-                        .orderByDesc(CaishenFundAlertDO::getCreateTime));
+        List<CaishenFundAlertDO> alerts = caishenFundAlertMapper.selectList(Wrappers.<CaishenFundAlertDO>lambdaQuery()
+                .eq(CaishenFundAlertDO::getWatchId, watchId)
+                .orderByDesc(CaishenFundAlertDO::getCreateTime));
         List<FundAlertVO> vos = caishenFundAlertConvert.toVOList(alerts);
         String fundName = fundName(watch.getFundCode());
         for (FundAlertVO vo : vos) {
@@ -120,8 +118,8 @@ public class AlertServiceImpl implements AlertService {
         OwnedAlert owned = requireOwnedAlert(id);
         CaishenFundAlertDO alert = owned.alert();
 
-        LambdaUpdateWrapper<CaishenFundAlertDO> wrapper = Wrappers.<CaishenFundAlertDO>lambdaUpdate()
-                .eq(CaishenFundAlertDO::getId, id);
+        LambdaUpdateWrapper<CaishenFundAlertDO> wrapper =
+                Wrappers.<CaishenFundAlertDO>lambdaUpdate().eq(CaishenFundAlertDO::getId, id);
         boolean changed = false;
 
         if (dto.getAlertType() != null) {
@@ -135,7 +133,8 @@ public class AlertServiceImpl implements AlertService {
         }
         if (dto.getStatus() != null) {
             String status = dto.getStatus().toUpperCase();
-            if (!AlertStatus.ACTIVE.name().equals(status) && !AlertStatus.PAUSED.name().equals(status)) {
+            if (!AlertStatus.ACTIVE.name().equals(status)
+                    && !AlertStatus.PAUSED.name().equals(status)) {
                 throw new BizException(ResultStatus.PARAMS_INVALID);
             }
             wrapper.set(CaishenFundAlertDO::getStatus, status);
@@ -155,10 +154,8 @@ public class AlertServiceImpl implements AlertService {
         }
 
         // 兜底校验：更新后仍须至少一个阈值
-        BigDecimal finalValue = valueCleared ? null
-                : (percentCleared ? null : alert.getThresholdValue());
-        BigDecimal finalPercent = percentCleared ? null
-                : (valueCleared ? null : alert.getThresholdPercent());
+        BigDecimal finalValue = valueCleared ? null : (percentCleared ? null : alert.getThresholdValue());
+        BigDecimal finalPercent = percentCleared ? null : (valueCleared ? null : alert.getThresholdPercent());
         if (finalValue == null && finalPercent == null) {
             throw new BizException(ResultStatus.PARAMS_INVALID);
         }
@@ -183,17 +180,19 @@ public class AlertServiceImpl implements AlertService {
     public void reset(Long id) {
         requireOwnedAlert(id);
         // 清空 last_triggered_at，允许同日重新武装
-        caishenFundAlertMapper.update(null, Wrappers.<CaishenFundAlertDO>lambdaUpdate()
-                .eq(CaishenFundAlertDO::getId, id)
-                .set(CaishenFundAlertDO::getStatus, AlertStatus.ACTIVE.name())
-                .set(CaishenFundAlertDO::getLastTriggeredAt, null)
-                .set(CaishenFundAlertDO::getUpdateTime, LocalDateTime.now()));
+        caishenFundAlertMapper.update(
+                null,
+                Wrappers.<CaishenFundAlertDO>lambdaUpdate()
+                        .eq(CaishenFundAlertDO::getId, id)
+                        .set(CaishenFundAlertDO::getStatus, AlertStatus.ACTIVE.name())
+                        .set(CaishenFundAlertDO::getLastTriggeredAt, null)
+                        .set(CaishenFundAlertDO::getUpdateTime, LocalDateTime.now()));
     }
 
     @Override
     public void checkAndTrigger(LocalDate today) {
-        List<CaishenFundAlertDO> activeAlerts = caishenFundAlertMapper.selectList(
-                Wrappers.<CaishenFundAlertDO>lambdaQuery()
+        List<CaishenFundAlertDO> activeAlerts =
+                caishenFundAlertMapper.selectList(Wrappers.<CaishenFundAlertDO>lambdaQuery()
                         .eq(CaishenFundAlertDO::getStatus, AlertStatus.ACTIVE.name()));
         for (CaishenFundAlertDO alert : activeAlerts) {
             try {
@@ -210,18 +209,19 @@ public class AlertServiceImpl implements AlertService {
         if (watch == null) {
             return;
         }
-        CaishenFundNavDO latestNav = caishenFundNavMapper.selectOne(
-                Wrappers.<CaishenFundNavDO>lambdaQuery()
-                        .eq(CaishenFundNavDO::getFundCode, watch.getFundCode())
-                        .orderByDesc(CaishenFundNavDO::getNavDate)
-                        .last("LIMIT 1"));
+        CaishenFundNavDO latestNav = caishenFundNavMapper.selectOne(Wrappers.<CaishenFundNavDO>lambdaQuery()
+                .eq(CaishenFundNavDO::getFundCode, watch.getFundCode())
+                .orderByDesc(CaishenFundNavDO::getNavDate)
+                .last("LIMIT 1"));
         if (alertThresholdEvaluator.evaluate(alert, latestNav, today) != EvalResult.TRIGGER) {
             return;
         }
 
         String fundName = fundName(watch.getFundCode());
         CaishenUserEmailDO userEmail = caishenUserEmailMapper.selectById(watch.getUserId());
-        if (userEmail == null || userEmail.getEmail() == null || userEmail.getEmail().isBlank()) {
+        if (userEmail == null
+                || userEmail.getEmail() == null
+                || userEmail.getEmail().isBlank()) {
             // 无邮箱无法送达，标记已触发避免每日重复判定，并记录告警
             log.warn("[caishen] 用户 {} 无邮箱，提醒规则 {} 标记已触发", watch.getUserId(), alert.getId());
             markTriggered(alert);
@@ -229,9 +229,8 @@ public class AlertServiceImpl implements AlertService {
         }
 
         // String subject = "【relax 理财提醒】基金 " + watch.getFundCode() + "（" + safe(fundName) + "）净值触及阈值";
-        String subject = alertSubjectTemplate
-                .replace("{fundCode}", watch.getFundCode())
-                .replace("{fundName}", safe(fundName));
+        String subject =
+                alertSubjectTemplate.replace("{fundCode}", watch.getFundCode()).replace("{fundName}", safe(fundName));
         String body = buildAlertBody(watch, latestNav, alert, fundName);
         mailService.send(MailMessage.builder()
                 .to(userEmail.getEmail())
@@ -244,15 +243,17 @@ public class AlertServiceImpl implements AlertService {
     }
 
     private void markTriggered(CaishenFundAlertDO alert) {
-        caishenFundAlertMapper.update(null, Wrappers.<CaishenFundAlertDO>lambdaUpdate()
-                .eq(CaishenFundAlertDO::getId, alert.getId())
-                .set(CaishenFundAlertDO::getStatus, AlertStatus.TRIGGERED.name())
-                .set(CaishenFundAlertDO::getLastTriggeredAt, LocalDateTime.now())
-                .set(CaishenFundAlertDO::getUpdateTime, LocalDateTime.now()));
+        caishenFundAlertMapper.update(
+                null,
+                Wrappers.<CaishenFundAlertDO>lambdaUpdate()
+                        .eq(CaishenFundAlertDO::getId, alert.getId())
+                        .set(CaishenFundAlertDO::getStatus, AlertStatus.TRIGGERED.name())
+                        .set(CaishenFundAlertDO::getLastTriggeredAt, LocalDateTime.now())
+                        .set(CaishenFundAlertDO::getUpdateTime, LocalDateTime.now()));
     }
 
-    private String buildAlertBody(CaishenFundWatchDO watch, CaishenFundNavDO nav,
-                                  CaishenFundAlertDO alert, String fundName) {
+    private String buildAlertBody(
+            CaishenFundWatchDO watch, CaishenFundNavDO nav, CaishenFundAlertDO alert, String fundName) {
         String typeLabel = AlertType.RISE_ABOVE.name().equals(alert.getAlertType()) ? "涨到" : "跌到";
         String thresholdText = alert.getThresholdValue() != null
                 ? alert.getThresholdValue().toPlainString()
@@ -270,9 +271,15 @@ public class AlertServiceImpl implements AlertService {
                 .replace("{fundCode}", watch.getFundCode())
                 .replace("{typeLabel}", typeLabel)
                 .replace("{thresholdText}", thresholdText)
-                .replace("{unitNav}", nav.getUnitNav() != null ? nav.getUnitNav().toPlainString() : "-")
-                .replace("{navDate}", nav.getNavDate() != null ? nav.getNavDate().toString() : "-")
-                .replace("{dailyReturnRate}", nav.getDailyReturnRate() != null ? nav.getDailyReturnRate().toPlainString() : "-");
+                .replace(
+                        "{unitNav}", nav.getUnitNav() != null ? nav.getUnitNav().toPlainString() : "-")
+                .replace(
+                        "{navDate}", nav.getNavDate() != null ? nav.getNavDate().toString() : "-")
+                .replace(
+                        "{dailyReturnRate}",
+                        nav.getDailyReturnRate() != null
+                                ? nav.getDailyReturnRate().toPlainString()
+                                : "-");
     }
 
     private String fundName(String fundCode) {
@@ -290,10 +297,9 @@ public class AlertServiceImpl implements AlertService {
     }
 
     private CaishenFundWatchDO requireOwnedWatch(Long watchId, Long userId) {
-        CaishenFundWatchDO watch = caishenFundWatchMapper.selectOne(
-                Wrappers.<CaishenFundWatchDO>lambdaQuery()
-                        .eq(CaishenFundWatchDO::getId, watchId)
-                        .eq(CaishenFundWatchDO::getUserId, userId));
+        CaishenFundWatchDO watch = caishenFundWatchMapper.selectOne(Wrappers.<CaishenFundWatchDO>lambdaQuery()
+                .eq(CaishenFundWatchDO::getId, watchId)
+                .eq(CaishenFundWatchDO::getUserId, userId));
         if (watch == null) {
             throw new BizException(ResultStatus.NOT_FOUND);
         }
@@ -318,6 +324,5 @@ public class AlertServiceImpl implements AlertService {
     }
 
     /** 提醒规则及其归属关注 */
-    private record OwnedAlert(CaishenFundAlertDO alert, CaishenFundWatchDO watch) {
-    }
+    private record OwnedAlert(CaishenFundAlertDO alert, CaishenFundWatchDO watch) {}
 }

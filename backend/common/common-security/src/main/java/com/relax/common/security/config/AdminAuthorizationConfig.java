@@ -16,17 +16,21 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class AdminAuthorizationConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new HandlerInterceptor() {
-            public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-                String path = request.getRequestURI().substring(request.getContextPath().length());
-                if ("GET".equals(request.getMethod())
-                        && (path.equals("/api/admin/spotlight") || path.equals("/api/admin/feature"))) return true;
-                if (!(handler instanceof HandlerMethod method)
-                        || (!AnnotatedElementUtils.hasAnnotation(method.getMethod(), PreAuthorize.class)
-                        && !AnnotatedElementUtils.hasAnnotation(method.getBeanType(), PreAuthorize.class))) {
-                    throw new AccessDeniedException("Admin endpoint has no authorization policy");
-                }
-                return true;
-            }
-        }).addPathPatterns("/api/admin/**");
+                    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+                        String path = request.getRequestURI()
+                                .substring(request.getContextPath().length());
+                        if ("GET".equals(request.getMethod())
+                                && (path.equals("/api/admin/spotlight") || path.equals("/api/admin/feature")))
+                            return true;
+                        if (!(handler instanceof HandlerMethod method)
+                                || (!AnnotatedElementUtils.hasAnnotation(method.getMethod(), PreAuthorize.class)
+                                        && !AnnotatedElementUtils.hasAnnotation(
+                                                method.getBeanType(), PreAuthorize.class))) {
+                            throw new AccessDeniedException("Admin endpoint has no authorization policy");
+                        }
+                        return true;
+                    }
+                })
+                .addPathPatterns("/api/admin/**");
     }
 }

@@ -1,10 +1,8 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
+import lombok.Data;
 
 /**
  * 多地区比较VO
@@ -12,7 +10,6 @@ import java.math.BigDecimal;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "地区价格VO")
 public class LocationPriceVO {
@@ -21,5 +18,4 @@ public class LocationPriceVO {
 
     @Schema(description = "该地区的价格金额")
     private BigDecimal price;
-
 }

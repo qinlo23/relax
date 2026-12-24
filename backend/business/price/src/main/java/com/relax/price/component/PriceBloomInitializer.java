@@ -1,15 +1,14 @@
 package com.relax.price.component;
 
-import jakarta.annotation.PostConstruct;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import static com.relax.price.constant.CacheConstant.BLOOM_ITEM_PREFIX;
+
 import com.relax.price.bloom.service.BloomFilterService;
 import com.relax.price.domain.entity.ItemDO;
 import com.relax.price.service.ItemService;
-
+import jakarta.annotation.PostConstruct;
 import java.util.List;
-
-import static com.relax.price.constant.CacheConstant.BLOOM_ITEM_PREFIX;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 /**
  * price 模块布隆过滤器初始化
@@ -18,7 +17,6 @@ import static com.relax.price.constant.CacheConstant.BLOOM_ITEM_PREFIX;
  * @author slnt23
  * @since 2026/5/30
  */
-
 @Component
 @RequiredArgsConstructor
 public class PriceBloomInitializer {

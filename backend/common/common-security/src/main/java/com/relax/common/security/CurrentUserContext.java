@@ -16,8 +16,7 @@ public final class CurrentUserContext {
 
     private static final ThreadLocal<LoginUser> LOGIN_USER = new ThreadLocal<>();
 
-    private CurrentUserContext() {
-    }
+    private CurrentUserContext() {}
 
     /**
      * 将当前登录用户写入当前线程的上下文。

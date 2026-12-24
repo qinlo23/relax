@@ -1,10 +1,8 @@
 package com.relax.common.mail;
 
-
+import java.util.List;
 import lombok.Builder;
 import lombok.Data;
-
-import java.util.List;
 
 /**
  * 通用邮件消息，支持发件人显示名称、回复地址、HTML 正文、抄送和密送。

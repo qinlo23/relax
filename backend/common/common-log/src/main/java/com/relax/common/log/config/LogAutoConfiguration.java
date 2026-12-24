@@ -3,12 +3,11 @@ package com.relax.common.log.config;
 import com.relax.common.log.aspect.OperationLogAspect;
 import com.relax.common.log.filter.TraceIdFilter;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.context.annotation.Import;
 
 /** Standalone logging configuration; no security or middleware beans are required. */
 @Configuration
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 @Import({OperationLogAspect.class, TraceIdFilter.class})
-public class LogAutoConfiguration {
-}
+public class LogAutoConfiguration {}

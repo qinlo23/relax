@@ -15,6 +15,4 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/location")
 @Tag(name = "地区管理")
-public class GeolocationController {
-}
-
+public class GeolocationController {}

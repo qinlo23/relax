@@ -1,11 +1,5 @@
 package com.relax.user.controller;
 
-
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
 import com.relax.common.result.Result;
 // [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.EmailLoginOrRegisterDTO;
 import com.relax.user.domain.dto.EmailLoginDTO;
@@ -13,6 +7,11 @@ import com.relax.user.domain.dto.PasswordLoginDTO;
 import com.relax.user.domain.dto.ResetPasswordDTO;
 import com.relax.user.domain.dto.SendCodeDTO;
 import com.relax.user.service.LoginService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 登录相关
@@ -21,11 +20,10 @@ import com.relax.user.service.LoginService;
  * @author slnt23
  * @since 2026/4/9
  */
-
 @Slf4j
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "登陆管理",description = "有关登陆，注册")
+@Tag(name = "登陆管理", description = "有关登陆，注册")
 public class LoginController {
 
     LoginService loginService;
@@ -62,7 +60,7 @@ public class LoginController {
      * [UPGRADE] 邮箱验证码登录；未注册邮箱自动创建账号，role 入参已移除。
      */
     @PostMapping("/login-email")
-    @Operation(summary = "登陆注册-验证码",description = "邮箱验证码登录自动注册")
+    @Operation(summary = "登陆注册-验证码", description = "邮箱验证码登录自动注册")
     public Result<String> loginVerifyEmail(@RequestBody @Validated EmailLoginDTO user) {
         return Result.success(loginService.login(user));
     }
@@ -71,7 +69,7 @@ public class LoginController {
      * [UPGRADE] 密码登录，role 入参已废弃，从数据库读取。
      */
     @PostMapping("/login-password")
-    @Operation(summary = "登陆-密码",description = "通过密码登陆")
+    @Operation(summary = "登陆-密码", description = "通过密码登陆")
     public Result<String> loginVerifyPassword(@RequestBody @Validated PasswordLoginDTO user) {
         return Result.success(loginService.login(user));
     }
@@ -80,7 +78,7 @@ public class LoginController {
      * [UPGRADE] 新验证码发送接口。
      */
     @PostMapping("/send-code")
-    @Operation(summary = "验证码发送",description = "验证码发送接口")
+    @Operation(summary = "验证码发送", description = "验证码发送接口")
     public Result<String> sendCode(@RequestBody @Validated SendCodeDTO codeDTO) {
         return loginService.sendVerificationCode(codeDTO);
     }
@@ -89,7 +87,7 @@ public class LoginController {
      * [UPGRADE] 忘记密码重置。
      */
     @PostMapping("/password/reset")
-    @Operation(summary = "重置密码",description = "通过邮箱验证码重置密码")
+    @Operation(summary = "重置密码", description = "通过邮箱验证码重置密码")
     public Result<String> resetPassword(@RequestBody @Validated ResetPasswordDTO resetPasswordDTO) {
         loginService.resetPassword(resetPasswordDTO);
         return Result.success();
@@ -99,12 +97,11 @@ public class LoginController {
      * [UPGRADE] 登出，使当前 token 失效。
      */
     @PostMapping("/logout")
-    @Operation(summary = "登出",description = "当前 token 加入黑名单")
+    @Operation(summary = "登出", description = "当前 token 加入黑名单")
     public Result<String> logout(@RequestHeader(value = "Authorization", required = false) String authorization) {
         if (authorization != null && authorization.startsWith("Bearer ")) {
             loginService.logout(authorization.substring(7));
         }
         return Result.success();
     }
-
 }

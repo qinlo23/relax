@@ -1,10 +1,9 @@
 package com.relax.common.result;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.List;
 
 /**
  * 分页统一包装类，
@@ -12,7 +11,6 @@ import java.util.List;
  * @author slnt23
  * @since 2025/11/18
  */
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -27,5 +25,4 @@ public class ResultPage<T> {
     private Long totalPage;
 
     private List<T> records;
-
 }

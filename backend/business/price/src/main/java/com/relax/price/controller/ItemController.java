@@ -1,14 +1,14 @@
 package com.relax.price.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.price.domain.dto.ItemIntroDTO;
 import com.relax.price.domain.vo.PriceItemVO;
 import com.relax.price.service.ItemService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -26,15 +26,15 @@ public class ItemController {
 
     private final ItemService itemService;
 
-//     分页查询
+    //     分页查询
     @PostMapping("/page")
     @Operation(summary = "所查物品列表")
-    public Result<ResultPage<PriceItemVO>> page(@RequestBody ItemIntroDTO dto){
-        return Result.success(com.relax.common.mybatis.MybatisPageConverter.toResultPage(itemService.getItemIntroList(dto)));
+    public Result<ResultPage<PriceItemVO>> page(@RequestBody ItemIntroDTO dto) {
+        return Result.success(
+                com.relax.common.mybatis.MybatisPageConverter.toResultPage(itemService.getItemIntroList(dto)));
     }
 
     // 删除
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id){
-    }
+    public void delete(@PathVariable Long id) {}
 }

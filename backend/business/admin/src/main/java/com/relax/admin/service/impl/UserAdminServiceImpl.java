@@ -6,9 +6,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 import com.relax.admin.convert.UserAdminConvert;
 import com.relax.admin.domain.dto.UserCreateDTO;
 import com.relax.admin.domain.dto.UserPasswordResetDTO;
@@ -18,16 +15,18 @@ import com.relax.admin.domain.vo.AdminUserVO;
 import com.relax.admin.mapper.UserAdminMapper;
 import com.relax.admin.service.UserAdminService;
 import com.relax.common.exception.BizException;
+import com.relax.common.log.annotation.OperationLog;
+import com.relax.common.log.constant.LogType;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
 import com.relax.common.security.TokenRevocationService;
 import com.relax.common.utils.regex.RegexUtil;
-import com.relax.common.log.annotation.OperationLog;
-import com.relax.common.log.constant.LogType;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 /**
  * <p>
@@ -65,9 +64,12 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
         if (keyword != null && !keyword.isBlank()) {
             String like = keyword.trim();
             wrapper.and(w -> w.like(UserDO::getUsername, like)
-                    .or().like(UserDO::getNickname, like)
-                    .or().like(UserDO::getPhone, like)
-                    .or().like(UserDO::getEmail, like));
+                    .or()
+                    .like(UserDO::getNickname, like)
+                    .or()
+                    .like(UserDO::getPhone, like)
+                    .or()
+                    .like(UserDO::getEmail, like));
         }
         if (status != null) {
             wrapper.eq(UserDO::getStatus, status);
@@ -119,7 +121,8 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
         }
         authorization.lock();
         boolean superAdmin = com.relax.common.security.PermissionChecks.has("ROLE_SUPER_ADMIN");
-        if (createDTO.getRoleIds() != null && !superAdmin) throw new org.springframework.security.access.AccessDeniedException("Only SUPER_ADMIN may assign roles");
+        if (createDTO.getRoleIds() != null && !superAdmin)
+            throw new org.springframework.security.access.AccessDeniedException("Only SUPER_ADMIN may assign roles");
         validateStatus(createDTO.getStatus());
 
         UserDO userDO = new UserDO();
@@ -128,9 +131,10 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
         userDO.setPassword(passwordEncoder.encode(createDTO.getPassword()));
         userDO.setEmail(email);
         userDO.setPhone(phone);
-        userDO.setNickname(createDTO.getNickname() == null || createDTO.getNickname().isBlank()
-                ? username
-                : createDTO.getNickname().trim());
+        userDO.setNickname(
+                createDTO.getNickname() == null || createDTO.getNickname().isBlank()
+                        ? username
+                        : createDTO.getNickname().trim());
         userDO.setAuthVersion(0L);
         userDO.setStatus(createDTO.getStatus() == null ? 0 : createDTO.getStatus());
         userDO.setRemark(createDTO.getRemark());
@@ -239,8 +243,7 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
         validatePassword(resetDTO.getNewPassword());
 
         LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(UserDO::getId, id)
-                .set(UserDO::getPassword, passwordEncoder.encode(resetDTO.getNewPassword()));
+        wrapper.eq(UserDO::getId, id).set(UserDO::getPassword, passwordEncoder.encode(resetDTO.getNewPassword()));
         boolean updated = userAdminMapper.update(null, wrapper) > 0;
         if (updated) {
             tokenRevocationService.bumpVersion(id);
@@ -258,12 +261,14 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
 
     private void populateRoles(AdminUserVO user) {
         user.setManageable(authorization.canManageAccount(user.getId()));
-        user.setRoles(authorization.roles(user.getId()).stream().map(role -> {
-            var info = new com.relax.user.domain.vo.RoleInfo();
-            org.springframework.beans.BeanUtils.copyProperties(role, info);
-            info.setPermissionsEditable(com.relax.user.service.AuthorizationService.permissionsEditable(role));
-            return info;
-        }).toList());
+        user.setRoles(authorization.roles(user.getId()).stream()
+                .map(role -> {
+                    var info = new com.relax.user.domain.vo.RoleInfo();
+                    org.springframework.beans.BeanUtils.copyProperties(role, info);
+                    info.setPermissionsEditable(com.relax.user.service.AuthorizationService.permissionsEditable(role));
+                    return info;
+                })
+                .toList());
     }
 
     private boolean existsByUsername(String username, Long excludeId) {
@@ -327,5 +332,4 @@ public class UserAdminServiceImpl extends ServiceImpl<UserAdminMapper, UserDO> i
             throw new BizException(ResultStatus.PARAMS_INVALID);
         }
     }
-
 }

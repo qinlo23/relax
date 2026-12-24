@@ -1,7 +1,15 @@
 package com.relax.common.security.config;
 
+import com.relax.common.security.AuthorizationProvider;
+import com.relax.common.security.JwtTokenProvider;
+import com.relax.common.security.TokenRevocationService;
+import com.relax.common.security.filter.JwtAuthenticationFilter;
+import com.relax.common.security.handler.RestAccessDeniedHandler;
+import com.relax.common.security.handler.RestAuthenticationEntryPoint;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -12,14 +20,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.http.HttpMethod;
-import com.relax.common.security.filter.JwtAuthenticationFilter;
-import com.relax.common.security.JwtTokenProvider;
-import com.relax.common.security.AuthorizationProvider;
-import com.relax.common.security.TokenRevocationService;
-import com.relax.common.security.handler.RestAccessDeniedHandler;
-import com.relax.common.security.handler.RestAuthenticationEntryPoint;
 
 /**
  * Spring Security 安全配置。
@@ -62,11 +62,12 @@ public class SecurityConfig {
      * @param jwtTokenProvider             JWT 生成与解析组件
      * @param tokenRevocationServiceProvider 可选的 Token 撤销服务提供者
      */
-    public SecurityConfig(RestAuthenticationEntryPoint restAuthenticationEntryPoint,
-                          RestAccessDeniedHandler restAccessDeniedHandler,
-                          JwtTokenProvider jwtTokenProvider,
-                          ObjectProvider<TokenRevocationService> tokenRevocationServiceProvider,
-                          AuthorizationProvider authorizationProvider) {
+    public SecurityConfig(
+            RestAuthenticationEntryPoint restAuthenticationEntryPoint,
+            RestAccessDeniedHandler restAccessDeniedHandler,
+            JwtTokenProvider jwtTokenProvider,
+            ObjectProvider<TokenRevocationService> tokenRevocationServiceProvider,
+            AuthorizationProvider authorizationProvider) {
         this.restAuthenticationEntryPoint = restAuthenticationEntryPoint;
         this.restAccessDeniedHandler = restAccessDeniedHandler;
         this.jwtTokenProvider = jwtTokenProvider;
@@ -87,12 +88,10 @@ public class SecurityConfig {
      */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
+        return http.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
+                .authorizeHttpRequests(auth -> auth.requestMatchers(
                                 // [UPGRADE] public auth endpoints only; logout stays authenticated
                                 "/api/auth/send-code",
                                 "/api/auth/login-email",
@@ -108,20 +107,26 @@ public class SecurityConfig {
                                 "/swagger-resources/**",
                                 "/v3/api-docs/**",
                                 "/error",
-                                "/favicon.ico"
-                        ).permitAll()
+                                "/favicon.ico")
+                        .permitAll()
                         // 首页展示读接口：仅 GET 免登录，同前缀下的新增/修改/删除会落到下方
                         // /api/admin/** 规则要求后台入口权限及明确的操作授权。注意顺序——permitAll 必须排在 操作规则之前才能生效，
                         // 但也仅限 GET，不能整段放开，否则写接口会对所有人开放。
-                        .requestMatchers(HttpMethod.GET, "/api/admin/spotlight", "/api/admin/feature").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/admin/spotlight", "/api/admin/feature")
+                        .permitAll()
                         // [mango] 博客公开读接口：GET 免登录，写接口保持默认要求登录
-                        .requestMatchers(HttpMethod.GET, "/api/blog/**").permitAll()
-                        .requestMatchers("/api/admin/**").hasAuthority("admin:access")
-                        .anyRequest().authenticated())
-                .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(restAuthenticationEntryPoint)
+                        .requestMatchers(HttpMethod.GET, "/api/blog/**")
+                        .permitAll()
+                        .requestMatchers("/api/admin/**")
+                        .hasAuthority("admin:access")
+                        .anyRequest()
+                        .authenticated())
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(restAuthenticationEntryPoint)
                         .accessDeniedHandler(restAccessDeniedHandler))
-                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, tokenRevocationServiceProvider, authorizationProvider), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(
+                        new JwtAuthenticationFilter(
+                                jwtTokenProvider, tokenRevocationServiceProvider, authorizationProvider),
+                        UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 

@@ -2,11 +2,10 @@ package com.relax.price.bloom.service.Impl;
 
 import com.google.common.hash.BloomFilter;
 import com.google.common.hash.Funnels;
-import jakarta.annotation.PostConstruct;
-import org.springframework.stereotype.Service;
 import com.relax.price.bloom.service.BloomFilterService;
-
+import jakarta.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
+import org.springframework.stereotype.Service;
 
 /**
  * 实现基于 Guava 的内存布隆过滤器
@@ -17,7 +16,6 @@ import java.nio.charset.StandardCharsets;
  * @author slnt23
  * @since 2026/5/30
  */
-
 @Service
 public class GuavaBloomFilterServiceImpl implements BloomFilterService {
 
@@ -28,10 +26,7 @@ public class GuavaBloomFilterServiceImpl implements BloomFilterService {
 
     @PostConstruct
     public void init() {
-        filter = BloomFilter.create(
-                Funnels.stringFunnel(StandardCharsets.UTF_8),
-                EXPECTED_INSERTIONS,
-                FPP);
+        filter = BloomFilter.create(Funnels.stringFunnel(StandardCharsets.UTF_8), EXPECTED_INSERTIONS, FPP);
     }
 
     @Override

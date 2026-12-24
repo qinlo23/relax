@@ -1,8 +1,16 @@
 package com.relax.user.controller;
 
+import com.relax.common.result.Result;
+import com.relax.common.result.ResultPage;
+import com.relax.common.security.CurrentUserContext;
+import com.relax.user.domain.dto.BlogPostCreateDTO;
+import com.relax.user.domain.dto.BlogPostUpdateDTO;
+import com.relax.user.domain.vo.BlogPostVO;
+import com.relax.user.service.BlogPostService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,15 +21,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import com.relax.common.result.Result;
-import com.relax.common.result.ResultPage;
-import com.relax.common.security.CurrentUserContext;
-import com.relax.user.domain.dto.BlogPostCreateDTO;
-import com.relax.user.domain.dto.BlogPostUpdateDTO;
-import com.relax.user.domain.vo.BlogPostVO;
-import com.relax.user.service.BlogPostService;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/blog")
@@ -41,8 +40,7 @@ public class BlogPostController {
     @GetMapping("/page")
     @Operation(summary = "分页获取我的博客列表")
     public Result<ResultPage<BlogPostVO>> page(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         Long userId = CurrentUserContext.getUserId();
         return Result.success(blogPostService.pageByUserId(userId, pageNum, pageSize));
     }
@@ -50,8 +48,7 @@ public class BlogPostController {
     @GetMapping("/all/page")
     @Operation(summary = "分页获取全部博客列表（公开）")
     public Result<ResultPage<BlogPostVO>> pageAll(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         return Result.success(blogPostService.pageAll(pageNum, pageSize));
     }
 

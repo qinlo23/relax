@@ -1,10 +1,8 @@
 package com.relax.ai.service;
 
-
 import com.relax.ai.domain.dto.CreateConversationDTO;
 import com.relax.ai.domain.vo.ConversationVO;
 import com.relax.ai.domain.vo.MessageVO;
-
 import java.util.List;
 
 /**
@@ -13,7 +11,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/12
  */
-
 public interface ConversationService {
 
     /**

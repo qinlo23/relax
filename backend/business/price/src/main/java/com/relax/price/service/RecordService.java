@@ -1,16 +1,15 @@
 package com.relax.price.service;
 
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.relax.price.domain.dto.PriceCompareLocationDTO;
 import com.relax.price.domain.dto.PriceCompareSourceDTO;
 import com.relax.price.domain.dto.PriceLatestQueryDTO;
 import com.relax.price.domain.dto.PriceTrendQueryDTO;
 import com.relax.price.domain.entity.RecordDO;
-import com.baomidou.mybatisplus.spring.service.IService;
 import com.relax.price.domain.vo.PriceCompareVO;
 import com.relax.price.domain.vo.PriceLatestVO;
 import com.relax.price.domain.vo.PriceTrendVO;
 import com.relax.price.domain.vo.SourceCompareVO;
-
 import java.util.List;
 
 /**

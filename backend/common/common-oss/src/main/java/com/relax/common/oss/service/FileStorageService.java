@@ -1,6 +1,5 @@
 package com.relax.common.oss.service;
 
-
 import org.springframework.web.multipart.MultipartFile;
 
 /**
@@ -9,9 +8,8 @@ import org.springframework.web.multipart.MultipartFile;
  * @author slnt23
  * @since 2026/4/19
  */
-
 public interface FileStorageService {
-    String upload(MultipartFile file, String bucketName);     
+    String upload(MultipartFile file, String bucketName);
 
     String getUrl(String bucketName, String objectName);
     /**

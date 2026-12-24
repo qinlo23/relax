@@ -1,9 +1,9 @@
 package com.relax.user.domain.dto;
 
+import com.relax.common.domain.dto.PageDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import com.relax.common.domain.dto.PageDTO;
 
 @Data
 @EqualsAndHashCode(callSuper = true)

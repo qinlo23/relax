@@ -1,7 +1,7 @@
 package com.relax.price.mapper;
 
-import com.relax.price.domain.entity.SourceDO;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.relax.price.domain.entity.SourceDO;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
@@ -13,6 +13,4 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2026-04-12 20:43:32
  */
 @Mapper
-public interface SourceMapper extends BaseMapper<SourceDO> {
-
-}
+public interface SourceMapper extends BaseMapper<SourceDO> {}

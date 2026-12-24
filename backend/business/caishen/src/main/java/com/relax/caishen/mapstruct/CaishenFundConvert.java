@@ -1,12 +1,11 @@
 package com.relax.caishen.mapstruct;
 
-import org.mapstruct.Mapper;
 import com.relax.caishen.domain.entity.CaishenFundDO;
 import com.relax.caishen.domain.entity.CaishenFundNavDO;
 import com.relax.caishen.domain.vo.FundNavVO;
 import com.relax.caishen.domain.vo.FundVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
 
 /**
  * 基金档案 / 净值 与 VO 转换。

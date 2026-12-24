@@ -1,6 +1,5 @@
 package com.relax.admin.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
@@ -32,7 +31,6 @@ public class UserUpdateDTO {
     @Schema(description = "昵称", example = "管理员")
     @Size(max = 50, message = "昵称长度不能超过50")
     private String nickname;
-
 
     @Schema(description = "状态：0=正常，1=封禁", example = "0")
     private Byte status;

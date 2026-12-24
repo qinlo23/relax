@@ -1,10 +1,8 @@
 package com.relax.user.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 用户个人信息VO
@@ -12,7 +10,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/5/6
  */
-
 @Data
 @Schema(name = "用户信息VO")
 public class UserInfoVO {
@@ -23,10 +20,10 @@ public class UserInfoVO {
     @Schema(description = "账号编号")
     private String userCode;
 
-    @Schema(description= "用户名",example = "秦明")
+    @Schema(description = "用户名", example = "秦明")
     private String userName;
 
-    @Schema(description = "昵称",example = "小明")
+    @Schema(description = "昵称", example = "小明")
     private String nickname;
 
     // [TO_BE_DELETED] 旧字段，使用 nickname。
@@ -34,13 +31,13 @@ public class UserInfoVO {
     // @Schema(description = "昵称-旧字段", example = "小明")
     // private String nickName;
 
-    @Schema(description= "邮箱",example = "qq.com")
+    @Schema(description = "邮箱", example = "qq.com")
     private String email;
 
-    @Schema(description = "手机号" ,example = "110")
+    @Schema(description = "手机号", example = "110")
     private String phone;
 
-    @Schema(description= "备注",example = "备注")
+    @Schema(description = "备注", example = "备注")
     private String remark;
 
     // [TO_BE_DELETED] 冗余字段。
@@ -48,8 +45,9 @@ public class UserInfoVO {
     // @Schema(description = "原手机号-冗余字段", example = "119")
     // private String rawPhone;
 
-    @Schema(description = "角色",example = "user")
+    @Schema(description = "角色", example = "user")
     private String role;
+
     private java.util.List<String> roles;
     private java.util.List<String> permissions;
 
@@ -58,5 +56,4 @@ public class UserInfoVO {
 
     @Schema(description = "创建时间")
     private LocalDateTime createTime;
-
 }

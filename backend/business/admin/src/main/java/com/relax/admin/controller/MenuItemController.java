@@ -1,16 +1,16 @@
 package com.relax.admin.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.admin.domain.dto.MenuItemDTO;
 import com.relax.admin.domain.vo.MenuItemVO;
 import com.relax.admin.service.MenuItemService;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 后台菜单项管理：列表、详情、新增、更新、删除、启停。
@@ -33,8 +33,7 @@ public class MenuItemController {
     @Operation(summary = "分页获取菜单项")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('menu-item:read')")
     public Result<ResultPage<MenuItemVO>> page(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         return Result.success(menuItemService.page(pageNum, pageSize));
     }
 
@@ -55,8 +54,7 @@ public class MenuItemController {
     @PutMapping(value = "/{id}", consumes = "multipart/form-data")
     @Operation(summary = "更新菜单项", description = "不传 image 字段表示保留原配图")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('menu-item:update')")
-    public Result<ResultStatus> update(@PathVariable Long id,
-                                       @Valid @ModelAttribute MenuItemDTO dto) {
+    public Result<ResultStatus> update(@PathVariable Long id, @Valid @ModelAttribute MenuItemDTO dto) {
         dto.setId(id);
         if (menuItemService.update(dto)) {
             return Result.success();
@@ -77,8 +75,7 @@ public class MenuItemController {
     @PutMapping("/{id}/status")
     @Operation(summary = "启用/禁用菜单项")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('menu-item:status')")
-    public Result<ResultStatus> updateStatus(@PathVariable Long id,
-                                             @RequestParam Integer status) {
+    public Result<ResultStatus> updateStatus(@PathVariable Long id, @RequestParam Integer status) {
         if (menuItemService.updateStatus(id, status)) {
             return Result.success();
         }

@@ -1,18 +1,17 @@
 package com.relax.ai.controller;
 
-
+import com.relax.ai.domain.dto.ChatRequestDTO;
+import com.relax.ai.service.AiChatService;
+import com.relax.common.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.relax.ai.domain.dto.ChatRequestDTO;
-import com.relax.ai.service.AiChatService;
-import com.relax.common.result.Result;
-import org.springframework.http.MediaType;
 import reactor.core.publisher.Flux;
 
 /**
@@ -21,7 +20,6 @@ import reactor.core.publisher.Flux;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @RestController
 @RequestMapping("/api/ai")
 @RequiredArgsConstructor
@@ -39,15 +37,9 @@ public class AiChatController {
 
     //    流式输出回复，
     @Operation(summary = "流式聊天")
-    @PostMapping(
-            value = "/chat/stream",
-            produces = MediaType.TEXT_EVENT_STREAM_VALUE
-    )
-    public Flux<String> chatStream(
-            @RequestBody @Valid ChatRequestDTO dto) {
+    @PostMapping(value = "/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> chatStream(@RequestBody @Valid ChatRequestDTO dto) {
 
         return aiChatService.chatStream(dto);
     }
-
-
 }

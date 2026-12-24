@@ -1,11 +1,10 @@
 package com.relax.user.service;
 
-import com.relax.user.domain.entity.UserAddressDO;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.relax.user.domain.dto.AddressCreateDTO;
 import com.relax.user.domain.dto.AddressUpdateDTO;
+import com.relax.user.domain.entity.UserAddressDO;
 import com.relax.user.domain.vo.AddressVO;
-import com.baomidou.mybatisplus.spring.service.IService;
-
 import java.util.List;
 
 /**
@@ -52,5 +51,4 @@ public interface UserAddressService extends IService<UserAddressDO> {
      * [UPGRADE] 设为默认地址。
      */
     Boolean setDefaultAddress(Long id);
-
 }

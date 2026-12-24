@@ -1,10 +1,9 @@
 package com.relax.user.mapstruct;
 
-import org.mapstruct.Mapper;
 import com.relax.user.domain.entity.UserAddressDO;
 import com.relax.user.domain.vo.AddressVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
 
 /**
  * [UPGRADE] 地址实体转换器。

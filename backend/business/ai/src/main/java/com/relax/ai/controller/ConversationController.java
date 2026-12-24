@@ -1,17 +1,15 @@
 package com.relax.ai.controller;
 
-
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.ai.domain.dto.CreateConversationDTO;
-import com.relax.ai.service.ConversationService;
 import com.relax.ai.domain.vo.ConversationVO;
 import com.relax.ai.domain.vo.MessageVO;
+import com.relax.ai.service.ConversationService;
 import com.relax.common.result.Result;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 会话管理
@@ -19,7 +17,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @RestController
 @RequestMapping("/api/ai/conversation")
 @RequiredArgsConstructor

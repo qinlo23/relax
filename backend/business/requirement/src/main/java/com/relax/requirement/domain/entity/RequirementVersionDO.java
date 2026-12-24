@@ -1,10 +1,8 @@
 package com.relax.requirement.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
-import lombok.Data;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.math.BigDecimal;
+import lombok.Data;
 
 /** RequirementVersion 持久化记录。 */
 @Data
@@ -12,6 +10,7 @@ import java.math.BigDecimal;
 public class RequirementVersionDO {
     @TableId(type = IdType.AUTO)
     private Long id;
+
     private Long requirementId;
     private Integer versionNumber;
     private String title;

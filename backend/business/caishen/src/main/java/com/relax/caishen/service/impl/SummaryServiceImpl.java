@@ -7,10 +7,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
 import com.relax.caishen.client.AssetAnalysisClient;
 import com.relax.caishen.constant.PeriodType;
 import com.relax.caishen.constant.PeriodType.Range;
@@ -35,7 +31,6 @@ import com.relax.common.mail.MailService;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
 import com.relax.common.security.CurrentUserContext;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -46,6 +41,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 /**
  * 总结生成与查询实现。
@@ -91,10 +90,11 @@ public class SummaryServiceImpl implements SummaryService {
         Long userId = requireUserId();
         int pageNum = query.getPageNum() == null || query.getPageNum() <= 0 ? 1 : query.getPageNum();
         int pageSize = query.getPageSize() == null || query.getPageSize() <= 0
-                ? 10 : Math.min(query.getPageSize(), MAX_PAGE_SIZE);
+                ? 10
+                : Math.min(query.getPageSize(), MAX_PAGE_SIZE);
 
-        LambdaQueryWrapper<CaishenSummaryDO> wrapper = Wrappers.<CaishenSummaryDO>lambdaQuery()
-                .eq(CaishenSummaryDO::getUserId, userId);
+        LambdaQueryWrapper<CaishenSummaryDO> wrapper =
+                Wrappers.<CaishenSummaryDO>lambdaQuery().eq(CaishenSummaryDO::getUserId, userId);
         if (query.getPeriodType() != null && !query.getPeriodType().isBlank()) {
             wrapper.eq(CaishenSummaryDO::getPeriodType, query.getPeriodType().trim());
         }
@@ -163,9 +163,7 @@ public class SummaryServiceImpl implements SummaryService {
     @Override
     public void generateForAllUsers(PeriodType periodType) {
         List<CaishenFundWatchDO> watches = caishenFundWatchMapper.selectList(null);
-        Set<Long> userIds = watches.stream()
-                .map(CaishenFundWatchDO::getUserId)
-                .collect(Collectors.toSet());
+        Set<Long> userIds = watches.stream().map(CaishenFundWatchDO::getUserId).collect(Collectors.toSet());
         for (Long userId : userIds) {
             try {
                 generateForUser(userId, periodType);
@@ -183,11 +181,10 @@ public class SummaryServiceImpl implements SummaryService {
     private List<Map<String, Object>> buildFundMetrics(List<CaishenFundWatchDO> watches, Range range) {
         List<Map<String, Object>> fundList = new ArrayList<>();
         for (CaishenFundWatchDO watch : watches) {
-            List<CaishenFundNavDO> navs = caishenFundNavMapper.selectList(
-                    Wrappers.<CaishenFundNavDO>lambdaQuery()
-                            .eq(CaishenFundNavDO::getFundCode, watch.getFundCode())
-                            .between(CaishenFundNavDO::getNavDate, range.startDate(), range.endDate())
-                            .orderByAsc(CaishenFundNavDO::getNavDate));
+            List<CaishenFundNavDO> navs = caishenFundNavMapper.selectList(Wrappers.<CaishenFundNavDO>lambdaQuery()
+                    .eq(CaishenFundNavDO::getFundCode, watch.getFundCode())
+                    .between(CaishenFundNavDO::getNavDate, range.startDate(), range.endDate())
+                    .orderByAsc(CaishenFundNavDO::getNavDate));
             Map<String, Object> item = new LinkedHashMap<>();
             item.put("code", watch.getFundCode());
             item.put("name", fundName(watch.getFundCode()));
@@ -214,11 +211,13 @@ public class SummaryServiceImpl implements SummaryService {
     }
 
     private BigDecimal periodChangePercent(CaishenFundNavDO first, CaishenFundNavDO last) {
-        if (first.getUnitNav() == null || last.getUnitNav() == null
+        if (first.getUnitNav() == null
+                || last.getUnitNav() == null
                 || first.getUnitNav().compareTo(BigDecimal.ZERO) == 0) {
             return null;
         }
-        return last.getUnitNav().subtract(first.getUnitNav())
+        return last.getUnitNav()
+                .subtract(first.getUnitNav())
                 .multiply(ONE_HUNDRED)
                 .divide(first.getUnitNav(), 4, RoundingMode.HALF_UP);
     }
@@ -234,10 +233,15 @@ public class SummaryServiceImpl implements SummaryService {
         caishenSummaryMapper.update(null, wrapper);
     }
 
-    private void sendSummaryEmail(CaishenSummaryDO summary, PeriodType periodType,
-                                  List<Map<String, Object>> fundMetrics, String summaryText) {
+    private void sendSummaryEmail(
+            CaishenSummaryDO summary,
+            PeriodType periodType,
+            List<Map<String, Object>> fundMetrics,
+            String summaryText) {
         CaishenUserEmailDO userEmail = caishenUserEmailMapper.selectById(summary.getUserId());
-        if (userEmail == null || userEmail.getEmail() == null || userEmail.getEmail().isBlank()) {
+        if (userEmail == null
+                || userEmail.getEmail() == null
+                || userEmail.getEmail().isBlank()) {
             log.warn("[caishen] 用户 {} 无邮箱，跳过总结邮件", summary.getUserId());
             return;
         }
@@ -257,8 +261,8 @@ public class SummaryServiceImpl implements SummaryService {
         }
     }
 
-    private String buildSummaryBody(CaishenSummaryDO summary,
-                                    List<Map<String, Object>> fundMetrics, String summaryText) {
+    private String buildSummaryBody(
+            CaishenSummaryDO summary, List<Map<String, Object>> fundMetrics, String summaryText) {
         // StringBuilder sb = new StringBuilder();
         // sb.append("<p>您关注的 ").append(fundMetrics.size()).append(" 只基金本周期（")
         //         .append(summary.getStartDate()).append(" ~ ").append(summary.getEndDate())
@@ -275,8 +279,12 @@ public class SummaryServiceImpl implements SummaryService {
         StringBuilder sb = new StringBuilder();
         sb.append(summaryBodyHeader
                 .replace("{count}", String.valueOf(fundMetrics.size()))
-                .replace("{startDate}", summary.getStartDate() != null ? summary.getStartDate().toString() : "-")
-                .replace("{endDate}", summary.getEndDate() != null ? summary.getEndDate().toString() : "-"));
+                .replace(
+                        "{startDate}",
+                        summary.getStartDate() != null ? summary.getStartDate().toString() : "-")
+                .replace(
+                        "{endDate}",
+                        summary.getEndDate() != null ? summary.getEndDate().toString() : "-"));
         for (Map<String, Object> item : fundMetrics) {
             Object change = item.get("periodChange");
             sb.append(summaryBodyItem

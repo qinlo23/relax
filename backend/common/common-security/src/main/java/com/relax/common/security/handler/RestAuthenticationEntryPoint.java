@@ -1,19 +1,18 @@
 package com.relax.common.security.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Qualifier;
+import com.relax.common.result.Result;
+import com.relax.common.result.ResultStatus;
+import com.relax.common.security.filter.JwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
-import com.relax.common.result.Result;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.security.filter.JwtAuthenticationFilter;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 /**
  * 未认证 / Token 无效时的 JSON 401 处理器。
@@ -58,9 +57,9 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
      * @throws IOException 写入响应失败时抛出
      */
     @Override
-    public void commence(HttpServletRequest request,
-                         HttpServletResponse response,
-                         AuthenticationException authException) throws IOException {
+    public void commence(
+            HttpServletRequest request, HttpServletResponse response, AuthenticationException authException)
+            throws IOException {
 
         Object error = request.getAttribute(JwtAuthenticationFilter.JWT_ERROR_STATUS_ATTRIBUTE);
         ResultStatus status = error instanceof ResultStatus resultStatus ? resultStatus : ResultStatus.UNAUTHORIZED;

@@ -1,9 +1,8 @@
 package com.relax.caishen.domain.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
+import lombok.Data;
 
 /**
  * 更新提醒规则入参（部分更新，字段非空即更新）。

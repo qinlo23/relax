@@ -1,14 +1,12 @@
 package com.relax.ai.service.impl;
 
-
+import com.relax.ai.domain.pojo.SkillMetadata;
+import com.relax.ai.service.SkillRegistryService;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
-import com.relax.ai.domain.pojo.SkillMetadata;
-import com.relax.ai.service.SkillRegistryService;
-
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * skill
@@ -16,7 +14,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author slnt23
  * @since 2026/4/26
  */
-
 @Service
 @RequiredArgsConstructor
 public class SkillExecutorService {
@@ -33,7 +30,7 @@ public class SkillExecutorService {
      * @param input 参数映射
      * @return AI 执行结果
      */
-    public String execute(String skillName, Map<String,Object> input) {
+    public String execute(String skillName, Map<String, Object> input) {
         SkillMetadata skill = getSkill(skillName);
         if (skill == null) {
             throw new IllegalArgumentException("Skill not found: " + skillName);
@@ -64,11 +61,12 @@ public class SkillExecutorService {
         return null;
     }
 
-    private String fillTemplate(String template, Map<String,Object> input) {
+    private String fillTemplate(String template, Map<String, Object> input) {
         // 简单占位符替换，支持 {{key}} 格式
         String result = template;
-        for (Map.Entry<String,Object> entry : input.entrySet()) {
-            result = result.replace("{{" + entry.getKey() + "}}", entry.getValue().toString());
+        for (Map.Entry<String, Object> entry : input.entrySet()) {
+            result = result.replace(
+                    "{{" + entry.getKey() + "}}", entry.getValue().toString());
         }
         return result;
     }
@@ -81,4 +79,3 @@ public class SkillExecutorService {
         return null;
     }
 }
-

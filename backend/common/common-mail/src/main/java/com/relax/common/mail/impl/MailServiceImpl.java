@@ -1,17 +1,16 @@
 package com.relax.common.mail.impl;
 
+import com.relax.common.mail.MailMessage;
+import com.relax.common.mail.MailService;
 import jakarta.annotation.Resource;
 import jakarta.mail.internet.InternetAddress;
+import java.nio.charset.StandardCharsets;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Component;
-import com.relax.common.mail.MailMessage;
-import com.relax.common.mail.MailService;
-
-import java.nio.charset.StandardCharsets;
 
 /**
  * 基于 Spring JavaMailSender 的邮件发送实现。
@@ -40,11 +39,7 @@ public class MailServiceImpl implements MailService {
      */
     @Override
     public void send(String to, String subject, String body) {
-        send(MailMessage.builder()
-                .to(to)
-                .subject(subject)
-                .body(body)
-                .build());
+        send(MailMessage.builder().to(to).subject(subject).body(body).build());
     }
 
     /**
@@ -54,12 +49,12 @@ public class MailServiceImpl implements MailService {
     @SneakyThrows
     public void send(MailMessage message) {
         jakarta.mail.internet.MimeMessage mimeMessage = mailSender.createMimeMessage();
-        MimeMessageHelper helper = new MimeMessageHelper(
-                mimeMessage, true, StandardCharsets.UTF_8.name());
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, StandardCharsets.UTF_8.name());
 
-        String senderName = message.getSenderName() == null || message.getSenderName().isBlank()
-                ? defaultSenderName
-                : message.getSenderName();
+        String senderName =
+                message.getSenderName() == null || message.getSenderName().isBlank()
+                        ? defaultSenderName
+                        : message.getSenderName();
         helper.setFrom(new InternetAddress(from, senderName));
         helper.setTo(message.getTo());
         helper.setSubject(message.getSubject());

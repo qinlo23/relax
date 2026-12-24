@@ -1,16 +1,15 @@
 package com.relax.admin.controller;
 
+import com.relax.admin.domain.vo.MenuItemVO;
+import com.relax.admin.service.MenuItemService;
+import com.relax.common.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.relax.admin.domain.vo.MenuItemVO;
-import com.relax.admin.service.MenuItemService;
-import com.relax.common.result.Result;
-
-import java.util.List;
 
 /**
  * 前台菜单公开读接口，免登录访问。
@@ -30,8 +29,7 @@ public class PublicMenuItemController {
     private final MenuItemService menuItemService;
 
     @GetMapping("/list")
-    @Operation(summary = "获取启用的菜单项列表",
-            description = "按 sort_order 升序返回所有启用中的菜单项，无数据时返回空列表")
+    @Operation(summary = "获取启用的菜单项列表", description = "按 sort_order 升序返回所有启用中的菜单项，无数据时返回空列表")
     public Result<List<MenuItemVO>> list() {
         return Result.success(menuItemService.listEnabled());
     }

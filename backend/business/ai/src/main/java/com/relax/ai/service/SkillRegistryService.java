@@ -1,8 +1,6 @@
 package com.relax.ai.service;
 
-
 import com.relax.ai.domain.pojo.SkillMetadata;
-
 import java.util.List;
 
 /**
@@ -11,8 +9,8 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/25
  */
-
 public interface SkillRegistryService {
-    SkillMetadata get(String skillName);        // 获取某个 Skill 的完整元数据和内容
-    List<SkillMetadata> listAll();             // 列出所有 Skill 的轻量级元数据
+    SkillMetadata get(String skillName); // 获取某个 Skill 的完整元数据和内容
+
+    List<SkillMetadata> listAll(); // 列出所有 Skill 的轻量级元数据
 }

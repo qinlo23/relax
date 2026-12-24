@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
  * @author slnt23
  * @since 2025/11/8
  */
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -38,7 +37,7 @@ public class Result<T> {
      * @return 返回值为包装好的Result类对象
      * @param <T> data数据类型
      */
-    public static <T> Result<T> create(T data ,ResultStatus resultStatus) {
+    public static <T> Result<T> create(T data, ResultStatus resultStatus) {
         Result<T> result = new Result<>();
         result.setCode(resultStatus.getCode());
         result.setMessage(resultStatus.getMessage());
@@ -54,8 +53,8 @@ public class Result<T> {
      * @return 返回创建的 Result 对象
      * @param <T> Result嵌套元素
      */
-    public static <T> Result<T> create(T data,int code,String message){
-        Result<T> result =new Result<>();
+    public static <T> Result<T> create(T data, int code, String message) {
+        Result<T> result = new Result<>();
         result.setCode(code);
         result.setMessage(message);
         result.setData(data);
@@ -69,7 +68,7 @@ public class Result<T> {
      * @param <T> data数据类型
      */
     public static <T> Result<T> success(T data) {
-        return create(data,ResultStatus.SUCCESS);
+        return create(data, ResultStatus.SUCCESS);
     }
 
     /**
@@ -78,7 +77,7 @@ public class Result<T> {
      * @param <T> null
      */
     public static <T> Result<T> success() {
-        return create(null,ResultStatus.SUCCESS);
+        return create(null, ResultStatus.SUCCESS);
     }
 
     /**
@@ -86,8 +85,8 @@ public class Result<T> {
      * @return 无返回data
      * @param <T> null
      */
-    public static <T> Result<T> fail(){
-        return create(null,ResultStatus.FAIL);
+    public static <T> Result<T> fail() {
+        return create(null, ResultStatus.FAIL);
     }
 
     /**
@@ -96,8 +95,8 @@ public class Result<T> {
      * @param message 提示信息
      * @return 无数据的结果
      */
-    public static Result<?> fail(Integer code,String message){
-        return create(null,code,message);
+    public static Result<?> fail(Integer code, String message) {
+        return create(null, code, message);
     }
 
     /**
@@ -107,7 +106,7 @@ public class Result<T> {
      * @param <T> data类型
      */
     public static <T> Result<T> fail(T data) {
-        return create(data,ResultStatus.FAIL);
+        return create(data, ResultStatus.FAIL);
     }
 
     /**
@@ -117,8 +116,7 @@ public class Result<T> {
      * @return 结果
      * @param <T> 自定义类型
      */
-    public static <T> Result<T> fail(ResultStatus resultStatus){
-        return create(null,resultStatus);
+    public static <T> Result<T> fail(ResultStatus resultStatus) {
+        return create(null, resultStatus);
     }
-
 }

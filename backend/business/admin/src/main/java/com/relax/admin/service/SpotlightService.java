@@ -1,11 +1,10 @@
 package com.relax.admin.service;
 
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.relax.admin.domain.dto.SpotlightDTO;
 import com.relax.admin.domain.entity.SpotlightDO;
-import com.baomidou.mybatisplus.spring.service.IService;
 import com.relax.admin.domain.vo.SpotlightVO;
 import com.relax.common.result.ResultPage;
-
 import java.util.List;
 
 /**
@@ -18,10 +17,14 @@ import java.util.List;
  */
 public interface SpotlightService extends IService<SpotlightDO> {
     List<SpotlightVO> listByOrder();
-    ResultPage<SpotlightVO> page(long pageNum, long pageSize);
-    SpotlightVO getById(Long id);
-    int create(SpotlightDTO dto);
-    Boolean update(SpotlightDTO dto);
-    Boolean deleteById(Long id);
 
+    ResultPage<SpotlightVO> page(long pageNum, long pageSize);
+
+    SpotlightVO getById(Long id);
+
+    int create(SpotlightDTO dto);
+
+    Boolean update(SpotlightDTO dto);
+
+    Boolean deleteById(Long id);
 }

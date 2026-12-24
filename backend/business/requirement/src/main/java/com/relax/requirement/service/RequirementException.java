@@ -6,6 +6,7 @@ import lombok.Getter;
 @Getter
 public class RequirementException extends RuntimeException {
     private final int status;
+
     public RequirementException(int status, String message) {
         super(message);
         this.status = status;

@@ -1,11 +1,10 @@
 package com.relax.user.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.relax.user.domain.entity.GalleryDO;
+import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import com.relax.user.domain.entity.GalleryDO;
-
-import java.util.List;
 
 /**
  * <p>

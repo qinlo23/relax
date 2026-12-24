@@ -31,6 +31,5 @@ public final class JwtConstants {
 
     public static final String CLAIM_AUTH_VERSION = "av";
 
-    private JwtConstants() {
-    }
+    private JwtConstants() {}
 }

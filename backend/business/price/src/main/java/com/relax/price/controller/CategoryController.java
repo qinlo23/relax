@@ -1,10 +1,9 @@
 package com.relax.price.controller;
 
-import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.*;
 import com.relax.price.domain.vo.CategoryTreeVO;
-
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -21,11 +20,12 @@ public class CategoryController {
 
     // 获取分类树（最重要）
     @GetMapping("/tree")
-    public List<CategoryTreeVO> getTree(){
+    public List<CategoryTreeVO> getTree() {
         return null;
     }
 
     // 删除分类
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id){};
+    public void delete(@PathVariable Long id) {}
+    ;
 }

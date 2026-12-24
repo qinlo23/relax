@@ -32,22 +32,18 @@ public class SpringdocConfig {
                         .title("relax 个人兴趣平台后端")
                         .description("集成用户认证/个人中心、AI 对话、价格追踪、博客与后台管理模块的接口文档。")
                         .version("v0.0.1（开发版）")
-                        .contact(new Contact()
-                                .name("relax 开发团队")
-                        )
-                )
+                        .contact(new Contact().name("relax 开发团队")))
                 // 全局 JWT 安全方案，所有 API 分组共用
                 .components(new Components()
-                        .addSecuritySchemes(securitySchemeName,
+                        .addSecuritySchemes(
+                                securitySchemeName,
                                 new SecurityScheme()
                                         .type(SecurityScheme.Type.HTTP)
                                         .scheme("bearer")
                                         .bearerFormat("JWT")
                                         .in(SecurityScheme.In.HEADER)
                                         .name("Authorization")
-                                        .description("登录接口返回 token 后，在请求头 Authorization 中携带：Bearer <token>")
-                        )
-                )
+                                        .description("登录接口返回 token 后，在请求头 Authorization 中携带：Bearer <token>")))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName));
     }
 
@@ -105,5 +101,4 @@ public class SpringdocConfig {
                 .packagesToScan("com.relax.caishen.controller")
                 .build();
     }
-
 }

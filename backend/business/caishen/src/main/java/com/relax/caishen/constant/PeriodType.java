@@ -52,6 +52,5 @@ public enum PeriodType {
     /**
      * 闭区间。
      */
-    public record Range(LocalDate startDate, LocalDate endDate) {
-    }
+    public record Range(LocalDate startDate, LocalDate endDate) {}
 }

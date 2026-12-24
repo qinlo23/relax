@@ -1,9 +1,8 @@
 package com.relax.admin.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * Hero 视频视图对象，前台展示与后台列表共用。

@@ -1,6 +1,5 @@
 package com.relax.common.web.config;
 
-
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -12,7 +11,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * @author slnt23
  * @since 2025/12/10
  */
-
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
 
@@ -22,12 +20,11 @@ public class WebMvcConfig implements WebMvcConfigurer {
      */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**")                    // 所有接口
-                .allowedOriginPatterns("*")           // 允许所有域名（生产环境建议改为具体域名）
-                .allowedMethods("*")                  // 允许所有请求方法
-                .allowedHeaders("*")                  // 关键：允许所有请求头（包括 Authorization）
-                .allowCredentials(true)               // 允许携带 Cookie / Authorization
-                .maxAge(3600);                        // 预检请求缓存时间（秒）
+        registry.addMapping("/**") // 所有接口
+                .allowedOriginPatterns("*") // 允许所有域名（生产环境建议改为具体域名）
+                .allowedMethods("*") // 允许所有请求方法
+                .allowedHeaders("*") // 关键：允许所有请求头（包括 Authorization）
+                .allowCredentials(true) // 允许携带 Cookie / Authorization
+                .maxAge(3600); // 预检请求缓存时间（秒）
     }
-
 }

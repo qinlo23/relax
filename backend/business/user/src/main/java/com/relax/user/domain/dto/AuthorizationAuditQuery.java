@@ -1,7 +1,7 @@
 package com.relax.user.domain.dto;
 
-import lombok.Data;
 import java.time.LocalDate;
+import lombok.Data;
 
 /** 授权审计分页筛选。 */
 @Data

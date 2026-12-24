@@ -11,7 +11,6 @@ import lombok.Data;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "产品特性DTO")
 public class FeatureDTO {

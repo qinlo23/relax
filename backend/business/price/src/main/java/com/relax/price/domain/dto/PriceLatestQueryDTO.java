@@ -1,6 +1,5 @@
 package com.relax.price.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -11,9 +10,7 @@ import lombok.EqualsAndHashCode;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Schema(name = "最新价格查询DTO")
-public class PriceLatestQueryDTO extends BasePriceQueryDTO {
-}
+public class PriceLatestQueryDTO extends BasePriceQueryDTO {}

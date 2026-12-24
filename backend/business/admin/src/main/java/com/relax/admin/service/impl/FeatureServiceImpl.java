@@ -4,20 +4,19 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.RequiredArgsConstructor;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.admin.convert.FeatureConvert;
 import com.relax.admin.domain.dto.FeatureDTO;
 import com.relax.admin.domain.entity.FeatureDO;
 import com.relax.admin.domain.vo.FeatureVO;
 import com.relax.admin.mapper.FeatureMapper;
 import com.relax.admin.service.FeatureService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import org.springframework.stereotype.Service;
-import com.relax.common.result.ResultPage;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
-
+import com.relax.common.result.ResultPage;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /**
  * <p>
@@ -36,7 +35,7 @@ public class FeatureServiceImpl extends ServiceImpl<FeatureMapper, FeatureDO> im
 
     @Override
     public List<FeatureVO> listByOrder() {
-        List<FeatureDO> doList= featureMapper.selectLists();
+        List<FeatureDO> doList = featureMapper.selectLists();
         return featureConvert.DOtoVO(doList);
     }
 
@@ -70,7 +69,7 @@ public class FeatureServiceImpl extends ServiceImpl<FeatureMapper, FeatureDO> im
 
     @Override
     public FeatureVO getById(Long id) {
-        FeatureDO featureDO=featureMapper.selectById(id);
+        FeatureDO featureDO = featureMapper.selectById(id);
 
         return featureConvert.DOtoVO(featureDO);
     }
@@ -78,7 +77,7 @@ public class FeatureServiceImpl extends ServiceImpl<FeatureMapper, FeatureDO> im
     @Override
     @OperationLog(type = LogType.ADMIN, module = "首页配置", action = "新增产品特性")
     public Integer create(FeatureDTO dto) {
-        FeatureDO featureDO=featureConvert.DTOtoEntity(dto);
+        FeatureDO featureDO = featureConvert.DTOtoEntity(dto);
         return featureMapper.insert(featureDO);
     }
 

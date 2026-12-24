@@ -1,6 +1,5 @@
 package com.relax.admin.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,7 +11,6 @@ import lombok.Data;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "焦点展示VO")
 public class SpotlightVO {
@@ -44,5 +42,4 @@ public class SpotlightVO {
 
     @Schema(description = "链接打开方式：_self当前页、_blank新标签页、_parent父框架", example = "_self")
     private String target;
-
 }

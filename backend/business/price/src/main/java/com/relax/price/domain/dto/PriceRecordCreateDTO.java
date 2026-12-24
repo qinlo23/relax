@@ -1,11 +1,9 @@
 package com.relax.price.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 写入DTO
@@ -13,7 +11,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "价格记录创建DTO")
 public class PriceRecordCreateDTO {

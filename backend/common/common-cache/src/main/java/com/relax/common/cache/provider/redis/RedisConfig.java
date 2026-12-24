@@ -1,7 +1,7 @@
 package com.relax.common.cache.provider.redis;
 
-
 import io.lettuce.core.ReadFrom;
+import java.time.Duration;
 import org.springframework.boot.data.redis.autoconfigure.LettuceClientConfigurationBuilderCustomizer;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -18,8 +18,6 @@ import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.cfg.DateTimeFeature;
 import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 
-import java.time.Duration;
-
 /**
  * Redis 配置类。
  *
@@ -29,7 +27,6 @@ import java.time.Duration;
  * @author slnt23
  * @since 2025/12/10
  */
-
 @Configuration
 @EnableCaching
 public class RedisConfig {
@@ -69,8 +66,7 @@ public class RedisConfig {
      */
     @Bean
     public LettuceClientConfigurationBuilderCustomizer configurationBuilderCustomizer() {
-        return clientConfigurationBuilder ->
-                clientConfigurationBuilder.readFrom(ReadFrom.REPLICA_PREFERRED);
+        return clientConfigurationBuilder -> clientConfigurationBuilder.readFrom(ReadFrom.REPLICA_PREFERRED);
     }
 
     /**
@@ -82,7 +78,8 @@ public class RedisConfig {
 
         RedisCacheConfiguration defaultConfig = RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(Duration.ofMinutes(10))
-                .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
+                .serializeKeysWith(
+                        RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
                 .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(serializer))
                 .disableCachingNullValues();
 
@@ -100,8 +97,7 @@ public class RedisConfig {
      * @return GenericJacksonJsonRedisSerializer 实例
      */
     private GenericJacksonJsonRedisSerializer genericJacksonJsonRedisSerializer() {
-        return GenericJacksonJsonRedisSerializer.create(builder -> builder
-                .typePropertyName("@class")
+        return GenericJacksonJsonRedisSerializer.create(builder -> builder.typePropertyName("@class")
                 .enableDefaultTyping(BasicPolymorphicTypeValidator.builder()
                         .allowIfBaseType(Object.class)
                         .allowIfSubType((ctx, clazz) -> true)

@@ -1,10 +1,8 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.util.List;
+import lombok.Data;
 
 /**
  * 多地区比较VO
@@ -12,7 +10,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "多地区价格比较VO")
 public class PriceCompareVO {

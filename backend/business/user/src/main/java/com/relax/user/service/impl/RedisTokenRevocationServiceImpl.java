@@ -1,11 +1,10 @@
 package com.relax.user.service.impl;
 
+import com.relax.common.security.TokenRevocationService;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
-import com.relax.common.security.TokenRevocationService;
-
-import java.util.concurrent.TimeUnit;
 
 /**
  * 基于 Redis 的 JWT 撤销与版本控制实现。
@@ -56,8 +55,7 @@ public class RedisTokenRevocationServiceImpl implements TokenRevocationService {
         if (ttlSeconds <= 0) {
             return;
         }
-        stringRedisTemplate.opsForValue()
-                .set(BLACKLIST_KEY_PREFIX + jti, "1", ttlSeconds, TimeUnit.SECONDS);
+        stringRedisTemplate.opsForValue().set(BLACKLIST_KEY_PREFIX + jti, "1", ttlSeconds, TimeUnit.SECONDS);
     }
 
     /**

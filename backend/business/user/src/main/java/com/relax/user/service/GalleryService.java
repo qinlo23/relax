@@ -1,11 +1,10 @@
 package com.relax.user.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.relax.common.result.ResultPage;
 import com.relax.user.domain.dto.GalleryDTO;
 import com.relax.user.domain.entity.GalleryDO;
 import com.relax.user.domain.vo.GalleryVO;
-import com.relax.common.result.ResultPage;
-
 import java.util.List;
 
 /**

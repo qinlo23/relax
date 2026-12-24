@@ -1,18 +1,17 @@
 package com.relax.common.security.handler;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Qualifier;
+import com.relax.common.result.Result;
+import com.relax.common.result.ResultStatus;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
-import com.relax.common.result.Result;
-import com.relax.common.result.ResultStatus;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 /**
  * 权限不足时的 JSON 403 处理器。
@@ -53,9 +52,9 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
      * @throws IOException 写入响应失败时抛出
      */
     @Override
-    public void handle(HttpServletRequest request,
-                       HttpServletResponse response,
-                       AccessDeniedException accessDeniedException) throws IOException {
+    public void handle(
+            HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException)
+            throws IOException {
 
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);

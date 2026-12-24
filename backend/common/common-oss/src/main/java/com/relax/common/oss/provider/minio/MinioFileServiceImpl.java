@@ -1,20 +1,18 @@
 package com.relax.common.oss.provider.minio;
 
-
+import com.relax.common.oss.StorageProperties;
+import com.relax.common.oss.service.FileStorageService;
 import io.minio.*;
 import io.minio.Http.Method;
 import jakarta.annotation.PostConstruct;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
-import com.relax.common.oss.service.FileStorageService;
-import com.relax.common.oss.StorageProperties;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * minio 实现类
@@ -22,10 +20,13 @@ import java.util.UUID;
  * @author slnt23
  * @since 2026/4/19
  */
-
 @Slf4j
 @Service
-@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(prefix = "storage", name = "type", havingValue = "minio", matchIfMissing = true)
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+        prefix = "storage",
+        name = "type",
+        havingValue = "minio",
+        matchIfMissing = true)
 @RequiredArgsConstructor
 public class MinioFileServiceImpl implements FileStorageService {
 
@@ -54,13 +55,11 @@ public class MinioFileServiceImpl implements FileStorageService {
 
             try {
                 boolean exists = minioClient.bucketExists(
-                        BucketExistsArgs.builder().bucket(bucketName).build()
-                );
+                        BucketExistsArgs.builder().bucket(bucketName).build());
 
                 if (!exists) {
                     minioClient.makeBucket(
-                            MakeBucketArgs.builder().bucket(bucketName).build()
-                    );
+                            MakeBucketArgs.builder().bucket(bucketName).build());
                     log.info("MinIO Bucket 创建成功: {}", bucketName);
                 } else {
                     log.debug("Bucket 已存在，跳过创建: {}", bucketName);
@@ -79,14 +78,10 @@ public class MinioFileServiceImpl implements FileStorageService {
             String ext = getFileExtension(file.getOriginalFilename());
             String objectName = datePath + "/" + UUID.randomUUID() + ext;
 
-            minioClient.putObject(
-                    PutObjectArgs.builder()
-                            .bucket(bucketName)
-                            .object(objectName)
-                            .stream(input, file.getSize(), (long) -1)
-                            .contentType(file.getContentType())
-                            .build()
-            );
+            minioClient.putObject(PutObjectArgs.builder().bucket(bucketName).object(objectName).stream(
+                            input, file.getSize(), (long) -1)
+                    .contentType(file.getContentType())
+                    .build());
 
             // 返回对象存储路径，前端按需拼接访问地址
             return objectName;
@@ -98,14 +93,12 @@ public class MinioFileServiceImpl implements FileStorageService {
     @Override
     public String getUrl(String bucketName, String objectName) {
         try {
-            return minioClient.getPresignedObjectUrl(
-                    GetPresignedObjectUrlArgs.builder()
-                            .bucket(bucketName)
-                            .object(objectName)
-                            .method(Method.GET)
-                            .expiry(3600)        // 1小时有效期
-                            .build()
-            );
+            return minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
+                    .bucket(bucketName)
+                    .object(objectName)
+                    .method(Method.GET)
+                    .expiry(3600) // 1小时有效期
+                    .build());
         } catch (Exception e) {
             throw new RuntimeException("生成文件URL失败", e);
         }
@@ -114,14 +107,12 @@ public class MinioFileServiceImpl implements FileStorageService {
     @Override
     public String getUrl(String bucketName, String objectName, int expiry) {
         try {
-            return minioClient.getPresignedObjectUrl(
-                    GetPresignedObjectUrlArgs.builder()
-                            .bucket(bucketName)
-                            .object(objectName)
-                            .method(Method.GET)
-                            .expiry(expiry)
-                            .build()
-            );
+            return minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs.builder()
+                    .bucket(bucketName)
+                    .object(objectName)
+                    .method(Method.GET)
+                    .expiry(expiry)
+                    .build());
         } catch (Exception e) {
             throw new RuntimeException("生成文件URL失败", e);
         }
@@ -130,12 +121,10 @@ public class MinioFileServiceImpl implements FileStorageService {
     @Override
     public void delete(String bucketName, String objectName) {
         try {
-            minioClient.removeObject(
-                    RemoveObjectArgs.builder()
-                            .bucket(bucketName)
-                            .object(objectName)
-                            .build()
-            );
+            minioClient.removeObject(RemoveObjectArgs.builder()
+                    .bucket(bucketName)
+                    .object(objectName)
+                    .build());
         } catch (Exception e) {
             throw new RuntimeException("文件删除失败", e);
         }

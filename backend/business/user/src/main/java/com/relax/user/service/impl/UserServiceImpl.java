@@ -1,22 +1,16 @@
 package com.relax.user.service.impl;
 
-
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import com.relax.common.exception.BizException;
-import com.relax.common.oss.constant.StorageConstant;
-import com.relax.common.oss.service.FileStorageService;
+import com.relax.common.exception.LoginFailureException;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
+import com.relax.common.oss.constant.StorageConstant;
+import com.relax.common.oss.service.FileStorageService;
 import com.relax.common.result.ResultStatus;
-import com.relax.common.exception.LoginFailureException;
+import com.relax.common.security.CurrentUserContext;
 import com.relax.common.security.TokenRevocationService;
 import com.relax.common.utils.regex.RegexUtil;
 import com.relax.user.constant.UserConstant;
@@ -28,12 +22,16 @@ import com.relax.user.domain.vo.UserInfoVO;
 import com.relax.user.mapper.UserMapper;
 import com.relax.user.mapstruct.UserConvert;
 import com.relax.user.service.UserService;
-import com.relax.common.security.CurrentUserContext;
 import com.relax.user.utils.CodeCacheUtil;
 import com.relax.user.utils.PasswordPolicy;
-
 import java.util.Objects;
 import java.util.Set;
+import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 用户相关的逻辑类实现
@@ -41,7 +39,6 @@ import java.util.Set;
  * @author slnt23
  * @since 2025/11/13
  */
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -177,7 +174,7 @@ public class UserServiceImpl implements UserService {
         }
         if (userDO.getPassword() != null
                 && (passwordUpdateDTO.getOldPassword() == null
-                || !passwordEncoder.matches(passwordUpdateDTO.getOldPassword(), userDO.getPassword()))) {
+                        || !passwordEncoder.matches(passwordUpdateDTO.getOldPassword(), userDO.getPassword()))) {
             throw new BizException(ResultStatus.OLD_PASSWORD_ERROR);
         }
         if (!PasswordPolicy.isValid(passwordUpdateDTO.getNewPassword())) {
@@ -222,8 +219,7 @@ public class UserServiceImpl implements UserService {
         String avatarUrl = fileStorageService.upload(file, StorageConstant.BUCKET_AVATARS);
 
         LambdaUpdateWrapper<UserDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(UserDO::getUserCode, userCode)
-                .set(UserDO::getAvatarUrl, avatarUrl);
+        wrapper.eq(UserDO::getUserCode, userCode).set(UserDO::getAvatarUrl, avatarUrl);
 
         int success = userMapper.update(null, wrapper);
 
@@ -258,7 +254,8 @@ public class UserServiceImpl implements UserService {
         // [TO_BE_DELETED] rawPhone 字段废弃，不再回填
 
         String avatarUrl = userDO.getAvatarUrl();
-        String avatarResultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_AVATARS, avatarUrl, StorageConstant.EXPIRY_MAX_TIME);
+        String avatarResultUrl =
+                fileStorageService.getUrl(StorageConstant.BUCKET_AVATARS, avatarUrl, StorageConstant.EXPIRY_MAX_TIME);
         userInfoVO.setAvatarUrl(avatarResultUrl);
 
         return userInfoVO;
@@ -276,5 +273,4 @@ public class UserServiceImpl implements UserService {
             throw new BizException(ResultStatus.FILE_TYPE_ERROR);
         }
     }
-
 }

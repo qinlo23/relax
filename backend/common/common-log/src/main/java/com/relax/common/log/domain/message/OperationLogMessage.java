@@ -1,10 +1,8 @@
 package com.relax.common.log.domain.message;
 
+import com.relax.common.log.constant.LogType;
 import lombok.Data;
 import lombok.ToString;
-import com.relax.common.log.constant.LogType;
-
-
 
 /**
  * Operation data captured by the logging aspect.
@@ -12,8 +10,6 @@ import com.relax.common.log.constant.LogType;
 @Data
 @ToString
 public class OperationLogMessage {
-
-
 
     private LogType logType;
     private String module;

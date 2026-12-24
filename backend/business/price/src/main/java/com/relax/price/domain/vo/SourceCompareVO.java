@@ -1,10 +1,8 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
+import lombok.Data;
 
 /**
  * 多来源对比（可信度对比）

@@ -1,14 +1,14 @@
 package com.relax.admin.controller;
 
+import com.relax.admin.domain.vo.HeroVideoVO;
+import com.relax.admin.service.HeroVideoService;
+import com.relax.common.result.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.relax.admin.domain.vo.HeroVideoVO;
-import com.relax.admin.service.HeroVideoService;
-import com.relax.common.result.Result;
 
 /**
  * 首页 Hero 视频公开读接口，免登录访问。
@@ -28,8 +28,7 @@ public class PublicHeroVideoController {
     private final HeroVideoService heroVideoService;
 
     @GetMapping("/active")
-    @Operation(summary = "获取当前生效的 Hero 视频",
-            description = "返回启用中且排序最靠前的一条，没有启用记录时 data 为 null")
+    @Operation(summary = "获取当前生效的 Hero 视频", description = "返回启用中且排序最靠前的一条，没有启用记录时 data 为 null")
     public Result<HeroVideoVO> active() {
         return Result.success(heroVideoService.getActive());
     }

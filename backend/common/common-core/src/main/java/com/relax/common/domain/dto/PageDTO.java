@@ -10,7 +10,6 @@ import lombok.ToString;
  * @author slnt23
  * @since 2026/7/30
  */
-
 @Getter
 @Setter
 @ToString

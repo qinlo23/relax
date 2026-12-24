@@ -1,5 +1,9 @@
 package com.relax.common.log.aspect;
 
+import com.relax.common.log.annotation.OperationLog;
+import com.relax.common.log.domain.message.OperationLogMessage;
+import com.relax.common.log.filter.TraceIdFilter;
+import com.relax.common.log.service.OperatorProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -8,12 +12,6 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.ObjectProvider;
-import com.relax.common.log.service.OperatorProvider;
-
-import com.relax.common.log.annotation.OperationLog;
-import com.relax.common.log.domain.message.OperationLogMessage;
-import com.relax.common.log.filter.TraceIdFilter;
-
 
 @Aspect
 @Slf4j
@@ -27,8 +25,7 @@ public class OperationLogAspect {
         long startTime = System.currentTimeMillis();
         Long operatorId = currentOperatorId();
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
-        String method = signature.getDeclaringType().getSimpleName()
-                + "#" + signature.getName();
+        String method = signature.getDeclaringType().getSimpleName() + "#" + signature.getName();
 
         boolean success = false;
         String errorMsg = null;
@@ -45,8 +42,8 @@ public class OperationLogAspect {
         }
     }
 
-    private void writeLog(OperationLog operationLog, Long operatorId,
-                             String method, boolean success, long cost, String errorMsg) {
+    private void writeLog(
+            OperationLog operationLog, Long operatorId, String method, boolean success, long cost, String errorMsg) {
         OperationLogMessage message = new OperationLogMessage();
         message.setLogType(operationLog.type());
         message.setModule(operationLog.module());

@@ -1,6 +1,5 @@
 package com.relax.user.service;
 
-
 import com.relax.common.result.Result;
 // [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.EmailLoginOrRegisterDTO;
 import com.relax.user.domain.dto.EmailLoginDTO;
@@ -14,7 +13,6 @@ import com.relax.user.domain.dto.SendCodeDTO;
  * @author slnt23
  * @since 2026/4/9
  */
-
 public interface LoginService {
 
     /**

@@ -1,12 +1,10 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * 最新价格视图对象
@@ -19,7 +17,7 @@ import java.time.LocalDateTime;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Schema(name = "最新价格视图VO")
-public class PriceLatestVO extends PriceItemVO{
+public class PriceLatestVO extends PriceItemVO {
 
     @Schema(description = "地点名称")
     private String locationName;

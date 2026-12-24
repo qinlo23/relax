@@ -6,7 +6,6 @@ package com.relax.common.utils.regex;
  * @author slnt23
  * @since 2026/1/6
  */
-
 public class RegexPatterns {
     /**
      * 手机号正则,

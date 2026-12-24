@@ -5,21 +5,20 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import com.relax.common.result.ResultPage;
-import com.relax.common.oss.constant.StorageConstant;
-import com.relax.common.oss.service.FileStorageService;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
+import com.relax.common.oss.constant.StorageConstant;
+import com.relax.common.oss.service.FileStorageService;
+import com.relax.common.result.ResultPage;
 import com.relax.user.domain.dto.GalleryDTO;
 import com.relax.user.domain.entity.GalleryDO;
 import com.relax.user.domain.vo.GalleryVO;
 import com.relax.user.mapper.GalleryMapper;
 import com.relax.user.mapstruct.GalleryConvert;
 import com.relax.user.service.GalleryService;
-
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /**
  * <p>
@@ -51,8 +50,7 @@ public class GalleryServiceImpl extends ServiceImpl<GalleryMapper, GalleryDO> im
 
         Page<GalleryDO> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<GalleryDO> wrapper = Wrappers.lambdaQuery();
-        wrapper.eq(GalleryDO::getUserId, userId)
-               .orderByAsc(GalleryDO::getSortOrder);
+        wrapper.eq(GalleryDO::getUserId, userId).orderByAsc(GalleryDO::getSortOrder);
 
         return buildResultPage(galleryMapper.selectPage(page, wrapper));
     }

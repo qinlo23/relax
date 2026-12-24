@@ -1,18 +1,17 @@
 package com.relax.user.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.common.security.CurrentUserContext;
 import com.relax.user.domain.dto.GalleryDTO;
 import com.relax.user.domain.vo.GalleryVO;
 import com.relax.user.service.GalleryService;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -47,8 +46,7 @@ public class GalleryController {
     @GetMapping("/page")
     @Operation(summary = "分页获取我的画廊列表")
     public Result<ResultPage<GalleryVO>> page(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         Long userId = CurrentUserContext.getUserId();
         return Result.success(galleryService.pageByUserId(userId, pageNum, pageSize));
     }
@@ -59,8 +57,7 @@ public class GalleryController {
     @GetMapping("/all/page")
     @Operation(summary = "分页获取全部画廊列表")
     public Result<ResultPage<GalleryVO>> pageAll(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         return Result.success(galleryService.pageAll(pageNum, pageSize));
     }
 
@@ -91,9 +88,7 @@ public class GalleryController {
      */
     @PutMapping(value = "/{id}", consumes = "multipart/form-data")
     @Operation(summary = "更新画廊项")
-    public Result<Void> update(
-            @PathVariable Long id,
-            @Valid @ModelAttribute GalleryDTO dto) {
+    public Result<Void> update(@PathVariable Long id, @Valid @ModelAttribute GalleryDTO dto) {
         dto.setId(id);
         Long userId = CurrentUserContext.getUserId();
         Boolean result = galleryService.update(dto, userId);

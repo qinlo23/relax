@@ -1,8 +1,8 @@
 package com.relax.admin.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.admin.domain.entity.UserDO;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -13,6 +13,4 @@ import com.relax.admin.domain.entity.UserDO;
  * @since 2026-04-13 23:53:18
  */
 @Mapper
-public interface UserAdminMapper extends BaseMapper<UserDO> {
-
-}
+public interface UserAdminMapper extends BaseMapper<UserDO> {}

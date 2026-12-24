@@ -1,9 +1,9 @@
 package com.relax.price.service.impl;
 
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.price.domain.entity.GeoLocationDO;
 import com.relax.price.mapper.GeoLocationMapper;
 import com.relax.price.service.GeoLocationService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,6 +15,5 @@ import org.springframework.stereotype.Service;
  * @since 2026-04-12 20:43:32
  */
 @Service
-public class GeoLocationServiceImpl extends ServiceImpl<GeoLocationMapper, GeoLocationDO> implements GeoLocationService {
-
-}
+public class GeoLocationServiceImpl extends ServiceImpl<GeoLocationMapper, GeoLocationDO>
+        implements GeoLocationService {}

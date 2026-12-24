@@ -1,11 +1,9 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 时间序列VO
@@ -13,7 +11,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "价格趋势数据点VO")
 public class PriceTrendPointVO {

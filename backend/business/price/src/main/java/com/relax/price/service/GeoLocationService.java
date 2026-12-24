@@ -1,7 +1,7 @@
 package com.relax.price.service;
 
-import com.relax.price.domain.entity.GeoLocationDO;
 import com.baomidou.mybatisplus.spring.service.IService;
+import com.relax.price.domain.entity.GeoLocationDO;
 
 /**
  * <p>
@@ -11,6 +11,4 @@ import com.baomidou.mybatisplus.spring.service.IService;
  * @author slnt23
  * @since 2026-04-12 20:43:32
  */
-public interface GeoLocationService extends IService<GeoLocationDO> {
-
-}
+public interface GeoLocationService extends IService<GeoLocationDO> {}

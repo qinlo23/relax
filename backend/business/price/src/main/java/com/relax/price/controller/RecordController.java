@@ -1,12 +1,5 @@
 package com.relax.price.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.relax.common.result.Result;
 import com.relax.price.domain.dto.PriceCompareLocationDTO;
 import com.relax.price.domain.dto.PriceCompareSourceDTO;
@@ -17,8 +10,14 @@ import com.relax.price.domain.vo.PriceLatestVO;
 import com.relax.price.domain.vo.PriceTrendVO;
 import com.relax.price.domain.vo.SourceCompareVO;
 import com.relax.price.service.RecordService;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * <p>

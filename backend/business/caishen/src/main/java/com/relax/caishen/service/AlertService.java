@@ -3,7 +3,6 @@ package com.relax.caishen.service;
 import com.relax.caishen.domain.dto.FundAlertCreateDTO;
 import com.relax.caishen.domain.dto.FundAlertUpdateDTO;
 import com.relax.caishen.domain.vo.FundAlertVO;
-
 import java.time.LocalDate;
 import java.util.List;
 

@@ -1,7 +1,6 @@
 package com.relax.common.exception;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,5 +8,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ExceptionJsonConfig {
     @Bean
-    public ObjectMapper exceptionObjectMapper() { return new ObjectMapper(); }
+    public ObjectMapper exceptionObjectMapper() {
+        return new ObjectMapper();
+    }
 }

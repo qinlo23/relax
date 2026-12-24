@@ -1,9 +1,9 @@
 package com.relax.caishen.domain.dto;
 
+import com.relax.common.domain.dto.PageDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import com.relax.common.domain.dto.PageDTO;
 
 /**
  * 我的总结分页查询入参。

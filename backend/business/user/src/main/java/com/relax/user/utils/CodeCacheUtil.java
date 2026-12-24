@@ -1,15 +1,13 @@
 package com.relax.user.utils;
 
-
+import com.relax.common.exception.LoginFailureException;
+import com.relax.common.result.ResultStatus;
+import com.relax.user.constant.LoginConstant;
+import java.util.Collections;
+import java.util.concurrent.TimeUnit;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.exception.LoginFailureException;
-import com.relax.user.constant.LoginConstant;
-
-import java.util.Collections;
-import java.util.concurrent.TimeUnit;
 
 /**
  * 检验邮箱验证码是否过期
@@ -17,7 +15,6 @@ import java.util.concurrent.TimeUnit;
  * @author slnt23
  * @since 2026/4/11
  */
-
 @Component
 public class CodeCacheUtil {
 
@@ -39,7 +36,7 @@ public class CodeCacheUtil {
      * @param email 邮箱
      * @return true 表示验证码仍有效/冷却中
      */
-    public Boolean isLocked(String email){
+    public Boolean isLocked(String email) {
         String lockKey = LoginConstant.VERIFICATION_CODE_PREFIX + email;
 
         return stringRedisTemplate.hasKey(lockKey);
@@ -54,10 +51,7 @@ public class CodeCacheUtil {
      */
     public boolean verifyAndConsume(String email, String code) {
         String key = LoginConstant.VERIFICATION_CODE_PREFIX + email;
-        Long result = stringRedisTemplate.execute(
-                VERIFY_AND_CONSUME_SCRIPT,
-                Collections.singletonList(key),
-                code);
+        Long result = stringRedisTemplate.execute(VERIFY_AND_CONSUME_SCRIPT, Collections.singletonList(key), code);
         return Long.valueOf(1L).equals(result);
     }
 
@@ -122,5 +116,4 @@ public class CodeCacheUtil {
         }
         stringRedisTemplate.delete(LoginConstant.CODE_ATTEMPT_PREFIX + email);
     }
-
 }

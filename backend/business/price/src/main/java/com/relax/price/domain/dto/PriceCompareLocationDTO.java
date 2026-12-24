@@ -1,12 +1,10 @@
 package com.relax.price.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import java.time.LocalDateTime;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import java.time.LocalDateTime;
 
 /**
  * 地区对比DTO,本质是统一时间点，多地区
@@ -14,7 +12,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Schema(name = "地区价格对比DTO")

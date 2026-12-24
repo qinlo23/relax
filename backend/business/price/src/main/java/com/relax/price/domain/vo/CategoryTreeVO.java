@@ -1,8 +1,6 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-
 import java.util.List;
 
 /**
@@ -11,7 +9,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Schema(name = "分类树VO")
 public class CategoryTreeVO {
     @Schema(description = "分类节点ID")

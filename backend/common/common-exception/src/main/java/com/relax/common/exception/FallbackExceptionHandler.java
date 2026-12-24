@@ -21,7 +21,7 @@ public class FallbackExceptionHandler {
     @ExceptionHandler(value = Exception.class)
     public Result<?> exceptionHandler(Exception e) {
 
-        log.error("发生错误，未捕获具体异常，报错信息：{}",e.getMessage(),e);
+        log.error("发生错误，未捕获具体异常，报错信息：{}", e.getMessage(), e);
         return Result.fail(ResultStatus.FAIL);
     }
 }

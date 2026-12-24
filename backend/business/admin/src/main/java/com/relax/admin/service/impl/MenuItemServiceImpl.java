@@ -6,15 +6,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
-import java.util.Set;
-
 import com.relax.admin.convert.MenuItemConvert;
 import com.relax.admin.domain.dto.MenuItemDTO;
 import com.relax.admin.domain.entity.MenuItemDO;
@@ -22,12 +13,19 @@ import com.relax.admin.domain.vo.MenuItemVO;
 import com.relax.admin.mapper.MenuItemMapper;
 import com.relax.admin.service.MenuItemService;
 import com.relax.common.exception.BizException;
-import com.relax.common.result.ResultPage;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.oss.constant.StorageConstant;
-import com.relax.common.oss.service.FileStorageService;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
+import com.relax.common.oss.constant.StorageConstant;
+import com.relax.common.oss.service.FileStorageService;
+import com.relax.common.result.ResultPage;
+import com.relax.common.result.ResultStatus;
+import java.util.List;
+import java.util.Set;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 菜单项业务实现。
@@ -43,8 +41,7 @@ import com.relax.common.log.constant.LogType;
 public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO> implements MenuItemService {
 
     /** 允许的配图类型 */
-    private static final Set<String> ALLOWED_IMAGE_TYPES =
-            Set.of("image/jpeg", "image/png", "image/webp");
+    private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
     /** 配图大小上限 5MB */
     private static final long MAX_IMAGE_SIZE = 5L * 1024 * 1024;
     /** 状态：启用 */
@@ -128,7 +125,9 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
         }
 
         boolean canChangeStatus = com.relax.common.security.PermissionChecks.has("menu-item:status");
-        if (dto.getStatus() != null && !java.util.Objects.equals(dto.getStatus(), existing.getStatus()) && !canChangeStatus)
+        if (dto.getStatus() != null
+                && !java.util.Objects.equals(dto.getStatus(), existing.getStatus())
+                && !canChangeStatus)
             throw new org.springframework.security.access.AccessDeniedException("Missing menu-item:status");
         MenuItemDO menuItemDO = menuItemConvert.DTOConvertDO(dto);
         menuItemDO.setId(dto.getId());
@@ -185,8 +184,7 @@ public class MenuItemServiceImpl extends ServiceImpl<MenuItemMapper, MenuItemDO>
         }
 
         LambdaUpdateWrapper<MenuItemDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(MenuItemDO::getId, id)
-                .set(MenuItemDO::getStatus, target);
+        wrapper.eq(MenuItemDO::getId, id).set(MenuItemDO::getStatus, target);
 
         return menuItemMapper.update(null, wrapper) > 0;
     }

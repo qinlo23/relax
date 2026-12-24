@@ -1,11 +1,10 @@
 package com.relax.caishen.service.impl;
 
-import org.springframework.stereotype.Component;
 import com.relax.caishen.constant.AlertType;
 import com.relax.caishen.domain.entity.CaishenFundAlertDO;
 import com.relax.caishen.domain.entity.CaishenFundNavDO;
-
 import java.time.LocalDate;
+import org.springframework.stereotype.Component;
 
 /**
  * 提醒阈值判定纯逻辑，可单测。
@@ -50,19 +49,19 @@ public class AlertThresholdEvaluator {
         boolean met;
         if (type == AlertType.RISE_ABOVE) {
             if (alert.getThresholdValue() != null) {
-                met = nav.getUnitNav() != null
-                        && nav.getUnitNav().compareTo(alert.getThresholdValue()) >= 0;
+                met = nav.getUnitNav() != null && nav.getUnitNav().compareTo(alert.getThresholdValue()) >= 0;
             } else {
                 met = nav.getDailyReturnRate() != null
                         && nav.getDailyReturnRate().compareTo(alert.getThresholdPercent()) >= 0;
             }
         } else { // FALL_BELOW
             if (alert.getThresholdValue() != null) {
-                met = nav.getUnitNav() != null
-                        && nav.getUnitNav().compareTo(alert.getThresholdValue()) <= 0;
+                met = nav.getUnitNav() != null && nav.getUnitNav().compareTo(alert.getThresholdValue()) <= 0;
             } else {
                 met = nav.getDailyReturnRate() != null
-                        && nav.getDailyReturnRate().compareTo(alert.getThresholdPercent().negate()) <= 0;
+                        && nav.getDailyReturnRate()
+                                        .compareTo(alert.getThresholdPercent().negate())
+                                <= 0;
             }
         }
         return met ? EvalResult.TRIGGER : EvalResult.NOT_MET;

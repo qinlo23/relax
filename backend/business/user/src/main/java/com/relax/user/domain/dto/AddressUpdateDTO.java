@@ -1,11 +1,11 @@
 package com.relax.user.domain.dto;
 
+import com.relax.common.utils.regex.RegexPatterns;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import com.relax.common.utils.regex.RegexPatterns;
 
 /**
  * [UPGRADE] 更新收货地址 DTO。

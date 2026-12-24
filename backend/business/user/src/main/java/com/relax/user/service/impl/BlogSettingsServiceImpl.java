@@ -4,9 +4,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.user.domain.dto.BlogAboutDTO;
 import com.relax.user.domain.dto.BlogEducationDTO;
@@ -25,12 +22,14 @@ import com.relax.user.mapper.BlogSettingsMapper;
 import com.relax.user.mapper.BlogSkillCategoryMapper;
 import com.relax.user.mapper.BlogSkillItemMapper;
 import com.relax.user.service.BlogSettingsService;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -53,30 +52,30 @@ public class BlogSettingsServiceImpl implements BlogSettingsService {
             vo.setAbout(buildAboutVO(settings));
         }
 
-        List<BlogEducationDO> educations = blogEducationMapper.selectList(
-                Wrappers.<BlogEducationDO>lambdaQuery()
-                        .eq(BlogEducationDO::getUserId, userId)
-                        .orderByAsc(BlogEducationDO::getSortOrder));
-        vo.setEducations(educations.stream().map(e -> {
-            BlogEducationVO evo = new BlogEducationVO();
-            evo.setSchool(e.getSchool());
-            evo.setDegree(e.getDegree());
-            evo.setPeriod(e.getPeriod());
-            return evo;
-        }).toList());
+        List<BlogEducationDO> educations = blogEducationMapper.selectList(Wrappers.<BlogEducationDO>lambdaQuery()
+                .eq(BlogEducationDO::getUserId, userId)
+                .orderByAsc(BlogEducationDO::getSortOrder));
+        vo.setEducations(educations.stream()
+                .map(e -> {
+                    BlogEducationVO evo = new BlogEducationVO();
+                    evo.setSchool(e.getSchool());
+                    evo.setDegree(e.getDegree());
+                    evo.setPeriod(e.getPeriod());
+                    return evo;
+                })
+                .toList());
 
-        List<BlogSkillCategoryDO> categories = blogSkillCategoryMapper.selectList(
-                Wrappers.<BlogSkillCategoryDO>lambdaQuery()
+        List<BlogSkillCategoryDO> categories =
+                blogSkillCategoryMapper.selectList(Wrappers.<BlogSkillCategoryDO>lambdaQuery()
                         .eq(BlogSkillCategoryDO::getUserId, userId)
                         .orderByAsc(BlogSkillCategoryDO::getSortOrder));
         List<BlogSkillCategoryVO> skillVOs = new ArrayList<>();
         for (BlogSkillCategoryDO category : categories) {
             BlogSkillCategoryVO scvo = new BlogSkillCategoryVO();
             scvo.setCategory(category.getCategory());
-            List<BlogSkillItemDO> items = blogSkillItemMapper.selectList(
-                    Wrappers.<BlogSkillItemDO>lambdaQuery()
-                            .eq(BlogSkillItemDO::getCategoryId, category.getId())
-                            .orderByAsc(BlogSkillItemDO::getSortOrder));
+            List<BlogSkillItemDO> items = blogSkillItemMapper.selectList(Wrappers.<BlogSkillItemDO>lambdaQuery()
+                    .eq(BlogSkillItemDO::getCategoryId, category.getId())
+                    .orderByAsc(BlogSkillItemDO::getSortOrder));
             scvo.setItems(items.stream().map(BlogSkillItemDO::getItemName).toList());
             skillVOs.add(scvo);
         }
@@ -134,8 +133,7 @@ public class BlogSettingsServiceImpl implements BlogSettingsService {
     }
 
     private void updateEducations(List<BlogEducationDTO> dtos, Long userId, LocalDateTime now) {
-        blogEducationMapper.delete(
-                Wrappers.<BlogEducationDO>lambdaQuery().eq(BlogEducationDO::getUserId, userId));
+        blogEducationMapper.delete(Wrappers.<BlogEducationDO>lambdaQuery().eq(BlogEducationDO::getUserId, userId));
 
         int sortOrder = 0;
         for (BlogEducationDTO dto : dtos) {
@@ -152,10 +150,9 @@ public class BlogSettingsServiceImpl implements BlogSettingsService {
 
     private void updateSkills(List<BlogSkillCategoryDTO> dtos, Long userId, LocalDateTime now) {
         List<BlogSkillCategoryDO> existingCategories = blogSkillCategoryMapper.selectList(
-                Wrappers.<BlogSkillCategoryDO>lambdaQuery()
-                        .eq(BlogSkillCategoryDO::getUserId, userId));
-        List<Long> existingIds = existingCategories.stream()
-                .map(BlogSkillCategoryDO::getId).collect(Collectors.toList());
+                Wrappers.<BlogSkillCategoryDO>lambdaQuery().eq(BlogSkillCategoryDO::getUserId, userId));
+        List<Long> existingIds =
+                existingCategories.stream().map(BlogSkillCategoryDO::getId).collect(Collectors.toList());
         if (!existingIds.isEmpty()) {
             blogSkillItemMapper.delete(
                     Wrappers.<BlogSkillItemDO>lambdaQuery().in(BlogSkillItemDO::getCategoryId, existingIds));

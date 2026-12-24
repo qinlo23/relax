@@ -4,10 +4,10 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -38,8 +38,7 @@ public class GeoLocationDO implements Serializable {
     @TableField("location_name")
     private String locationName;
 
-    @Schema(description = "类型：COUNTRY-国家，CITY-城市，DISTRICT-区县，STORE-门店",
-            example = "CITY")
+    @Schema(description = "类型：COUNTRY-国家，CITY-城市，DISTRICT-区县，STORE-门店", example = "CITY")
     @TableField("location_type")
     private String locationType;
 

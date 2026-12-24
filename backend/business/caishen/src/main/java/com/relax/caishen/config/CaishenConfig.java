@@ -1,14 +1,13 @@
 package com.relax.caishen.config;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * caishen 模块配置属性，前缀 {@code caishen}。
@@ -72,11 +71,20 @@ public class CaishenConfig {
 
         /** 演示基金基线（fundCode 不在列表时 mock 用默认净值 1.0） */
         private List<MockFund> funds = new ArrayList<>(List.of(
-                new MockFund("000001", "华夏成长混合", "混合型",
-                        new BigDecimal("1.5234"), new BigDecimal("3.8912"), new BigDecimal("1.2345")),
-                new MockFund("005827", "易方达蓝筹精选混合", "混合型",
-                        new BigDecimal("2.1567"), new BigDecimal("2.1567"), new BigDecimal("-0.5621"))
-        ));
+                new MockFund(
+                        "000001",
+                        "华夏成长混合",
+                        "混合型",
+                        new BigDecimal("1.5234"),
+                        new BigDecimal("3.8912"),
+                        new BigDecimal("1.2345")),
+                new MockFund(
+                        "005827",
+                        "易方达蓝筹精选混合",
+                        "混合型",
+                        new BigDecimal("2.1567"),
+                        new BigDecimal("2.1567"),
+                        new BigDecimal("-0.5621"))));
 
         /** 每次同步单位净值浮动步长 */
         private BigDecimal unitNavStep = new BigDecimal("0.008");

@@ -1,12 +1,10 @@
 package com.relax.price.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import java.time.LocalDateTime;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-
-import java.time.LocalDateTime;
 
 /**
  * 分页查询DTO
@@ -14,7 +12,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class PricePageQueryDTO extends BasePriceQueryDTO {
@@ -32,6 +29,4 @@ public class PricePageQueryDTO extends BasePriceQueryDTO {
 
     @Schema(description = "每页大小", example = "20")
     private Integer pageSize = 20;
-
 }
-

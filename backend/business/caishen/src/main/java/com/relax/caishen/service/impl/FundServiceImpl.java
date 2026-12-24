@@ -4,8 +4,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 import com.relax.caishen.domain.dto.FundNavPageQueryDTO;
 import com.relax.caishen.domain.entity.CaishenFundDO;
 import com.relax.caishen.domain.entity.CaishenFundNavDO;
@@ -18,8 +16,9 @@ import com.relax.caishen.service.FundService;
 import com.relax.common.exception.BizException;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
-
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /**
  * 基金档案与净值查询实现。
@@ -39,12 +38,11 @@ public class FundServiceImpl implements FundService {
 
     @Override
     public List<FundVO> search(String keyword) {
-        LambdaQueryWrapper<CaishenFundDO> wrapper = Wrappers.<CaishenFundDO>lambdaQuery()
-                .eq(CaishenFundDO::getStatus, 1);
+        LambdaQueryWrapper<CaishenFundDO> wrapper =
+                Wrappers.<CaishenFundDO>lambdaQuery().eq(CaishenFundDO::getStatus, 1);
         if (keyword != null && !keyword.isBlank()) {
             String kw = keyword.trim();
-            wrapper.and(w -> w.like(CaishenFundDO::getFundCode, kw)
-                    .or().like(CaishenFundDO::getFundName, kw));
+            wrapper.and(w -> w.like(CaishenFundDO::getFundCode, kw).or().like(CaishenFundDO::getFundName, kw));
         }
         wrapper.orderByAsc(CaishenFundDO::getFundCode);
         return caishenFundConvert.toVOList(caishenFundMapper.selectList(wrapper));
@@ -66,10 +64,11 @@ public class FundServiceImpl implements FundService {
 
         int pageNum = query.getPageNum() == null || query.getPageNum() <= 0 ? 1 : query.getPageNum();
         int pageSize = query.getPageSize() == null || query.getPageSize() <= 0
-                ? 10 : Math.min(query.getPageSize(), MAX_PAGE_SIZE);
+                ? 10
+                : Math.min(query.getPageSize(), MAX_PAGE_SIZE);
 
-        LambdaQueryWrapper<CaishenFundNavDO> wrapper = Wrappers.<CaishenFundNavDO>lambdaQuery()
-                .eq(CaishenFundNavDO::getFundCode, fundCode);
+        LambdaQueryWrapper<CaishenFundNavDO> wrapper =
+                Wrappers.<CaishenFundNavDO>lambdaQuery().eq(CaishenFundNavDO::getFundCode, fundCode);
         if (query.getStartDate() != null) {
             wrapper.ge(CaishenFundNavDO::getNavDate, query.getStartDate());
         }

@@ -1,6 +1,5 @@
 package com.relax.price.constant;
 
-
 /**
  * 时间粒度
  *
@@ -8,7 +7,6 @@ package com.relax.price.constant;
  * @since 2026/4/24
  */
 public enum TimeGranularity {
-
     HOUR,
     DAY,
     WEEK,

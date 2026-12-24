@@ -1,8 +1,8 @@
 package com.relax.price.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.price.domain.entity.PriceItemMediaDO;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -13,6 +13,4 @@ import com.relax.price.domain.entity.PriceItemMediaDO;
  * @since 2026-04-24 17:35:00
  */
 @Mapper
-public interface PriceItemMediaMapper extends BaseMapper<PriceItemMediaDO> {
-
-}
+public interface PriceItemMediaMapper extends BaseMapper<PriceItemMediaDO> {}

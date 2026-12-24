@@ -1,9 +1,9 @@
 package com.relax.user.mapstruct;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.user.domain.entity.BlogSettingsDO;
 import com.relax.user.domain.vo.BlogAboutVO;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface BlogSettingsConvert {

@@ -1,9 +1,9 @@
 package com.relax.price.service.impl;
 
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.price.domain.entity.SourceDO;
 import com.relax.price.mapper.SourceMapper;
 import com.relax.price.service.SourceService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,6 +15,4 @@ import org.springframework.stereotype.Service;
  * @since 2026-04-12 20:43:32
  */
 @Service
-public class SourceServiceImpl extends ServiceImpl<SourceMapper, SourceDO> implements SourceService {
-
-}
+public class SourceServiceImpl extends ServiceImpl<SourceMapper, SourceDO> implements SourceService {}

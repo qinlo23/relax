@@ -1,12 +1,11 @@
 package com.relax.admin.convert;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.admin.domain.dto.MenuItemDTO;
 import com.relax.admin.domain.entity.MenuItemDO;
 import com.relax.admin.domain.vo.MenuItemVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * 菜单项 DO / DTO / VO 转换器。

@@ -1,10 +1,10 @@
 package com.relax.user.domain.dto;
 
+import com.relax.common.utils.regex.RegexPatterns;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import com.relax.common.utils.regex.RegexPatterns;
 
 /**
  * [UPGRADE] 用户资料更新 DTO，邮箱变更走独立接口。

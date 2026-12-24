@@ -1,10 +1,8 @@
 package com.relax.common.oss.provider.minio;
 
-
 import io.minio.MinioClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.relax.common.oss.provider.minio.MinioProperties;
 
 /**
  * minio对象存储服务，后续可以切换阿里云OSS
@@ -12,12 +10,14 @@ import com.relax.common.oss.provider.minio.MinioProperties;
  * @author slnt23
  * @since 2026/4/19
  */
-
 @Configuration
-@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(prefix = "storage", name = "type", havingValue = "minio", matchIfMissing = true)
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+        prefix = "storage",
+        name = "type",
+        havingValue = "minio",
+        matchIfMissing = true)
 @org.springframework.boot.context.properties.EnableConfigurationProperties(MinioProperties.class)
 public class MinioConfig {
-
 
     private final MinioProperties properties;
 
@@ -34,10 +34,7 @@ public class MinioConfig {
                         .writeTimeout(properties.getWriteTimeout(), java.util.concurrent.TimeUnit.MILLISECONDS)
                         .readTimeout(properties.getReadTimeout(), java.util.concurrent.TimeUnit.MILLISECONDS)
                         .build())
-                .credentials(
-                        properties.getAccessKey(),
-                        properties.getSecretKey()
-                )
+                .credentials(properties.getAccessKey(), properties.getSecretKey())
                 .build();
     }
 }

@@ -1,10 +1,9 @@
 package com.relax.user.mapper;
 
-
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 // [TO_BE_DELETED] import com.baomidou.mybatisplus.core.metadata.IPage;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.user.domain.entity.UserDO;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 用户数据Mapper
@@ -12,10 +11,8 @@ import com.relax.user.domain.entity.UserDO;
  * @author slnt23
  * @since 2025/11/12
  */
-
 @Mapper
 public interface UserMapper extends BaseMapper<UserDO> {
-
 
     // [TO_BE_DELETED] 空实现，用户搜索后续交给 admin 模块。
     // @Deprecated

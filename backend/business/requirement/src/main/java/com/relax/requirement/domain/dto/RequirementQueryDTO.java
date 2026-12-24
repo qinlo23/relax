@@ -1,7 +1,7 @@
 package com.relax.requirement.domain.dto;
 
-import lombok.Data;
 import java.time.LocalDate;
+import lombok.Data;
 
 /** 列表组合筛选。 */
 @Data

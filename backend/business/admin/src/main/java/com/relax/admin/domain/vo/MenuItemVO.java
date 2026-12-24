@@ -1,9 +1,8 @@
 package com.relax.admin.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 菜单项视图对象，前台菜单面板与后台列表共用。

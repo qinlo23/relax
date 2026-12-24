@@ -1,11 +1,10 @@
 package com.relax.caishen.mapstruct;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.caishen.domain.entity.CaishenFundWatchDO;
 import com.relax.caishen.domain.vo.FundWatchVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * 关注记录与 VO 转换。

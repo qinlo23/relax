@@ -1,12 +1,12 @@
 package com.relax.price.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import org.apache.ibatis.annotations.Param;
 import com.relax.price.domain.entity.ItemDO;
 import com.relax.price.domain.vo.PriceItemVO;
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * <p>
@@ -20,5 +20,4 @@ import org.apache.ibatis.annotations.Mapper;
 public interface ItemMapper extends BaseMapper<ItemDO> {
 
     IPage<PriceItemVO> selectPageItems(Page<?> page, @Param("itemName") String itemName);
-
 }

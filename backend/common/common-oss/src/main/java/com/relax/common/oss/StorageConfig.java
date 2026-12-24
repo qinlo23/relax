@@ -1,6 +1,8 @@
 package com.relax.common.oss;
-import org.springframework.context.annotation.Configuration;
+
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
+
 /** 校验存储实现；新增供应商时同步扩展。 */
 @Configuration
 @EnableConfigurationProperties(StorageProperties.class)

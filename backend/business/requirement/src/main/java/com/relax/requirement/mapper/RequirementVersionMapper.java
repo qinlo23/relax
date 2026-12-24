@@ -5,5 +5,4 @@ import com.relax.requirement.domain.entity.RequirementVersionDO;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface RequirementVersionMapper extends BaseMapper<RequirementVersionDO> {
-}
+public interface RequirementVersionMapper extends BaseMapper<RequirementVersionDO> {}

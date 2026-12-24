@@ -1,10 +1,5 @@
 package com.relax.admin.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.admin.domain.dto.UserCreateDTO;
 import com.relax.admin.domain.dto.UserPasswordResetDTO;
 import com.relax.admin.domain.dto.UserUpdateDTO;
@@ -13,6 +8,11 @@ import com.relax.admin.service.UserAdminService;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 后台用户管理：分页/搜索、新增、修改、删除、封禁、角色变更、重置密码。
@@ -69,8 +69,7 @@ public class UserAdminController {
     @PutMapping("/{id}")
     @Operation(summary = "更新用户")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:update')")
-    public Result<ResultStatus> update(@PathVariable Long id,
-                                       @Valid @RequestBody UserUpdateDTO updateDTO) {
+    public Result<ResultStatus> update(@PathVariable Long id, @Valid @RequestBody UserUpdateDTO updateDTO) {
         if (userAdminService.update(id, updateDTO)) {
             return Result.success();
         }
@@ -96,8 +95,7 @@ public class UserAdminController {
     @PutMapping("/{id}/status")
     @Operation(summary = "封禁/解封用户")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:status')")
-    public Result<ResultStatus> updateStatus(@PathVariable Long id,
-                                             @RequestParam Byte status) {
+    public Result<ResultStatus> updateStatus(@PathVariable Long id, @RequestParam Byte status) {
         if (userAdminService.updateStatus(id, status)) {
             return Result.success();
         }
@@ -112,8 +110,10 @@ public class UserAdminController {
         return Result.success();
     }
 
-    public record RoleAssignment(@jakarta.validation.constraints.NotEmpty
-            java.util.List<@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.Positive Long> roleIds) {}
+    public record RoleAssignment(
+            @jakarta.validation.constraints.NotEmpty
+            java.util.List<@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.Positive Long>
+                    roleIds) {}
 
     /**
      * 重置用户密码，成功后旧 token 全部失效。
@@ -121,12 +121,11 @@ public class UserAdminController {
     @PutMapping("/{id}/password/reset")
     @Operation(summary = "重置用户密码")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('user:reset-password')")
-    public Result<ResultStatus> resetPassword(@PathVariable Long id,
-                                              @Valid @RequestBody UserPasswordResetDTO resetDTO) {
+    public Result<ResultStatus> resetPassword(
+            @PathVariable Long id, @Valid @RequestBody UserPasswordResetDTO resetDTO) {
         if (userAdminService.resetPassword(id, resetDTO)) {
             return Result.success();
         }
         return Result.fail();
     }
-
 }

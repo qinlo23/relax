@@ -1,13 +1,11 @@
 package com.relax.admin.convert;
 
-
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.admin.domain.dto.SpotlightDTO;
 import com.relax.admin.domain.entity.SpotlightDO;
 import com.relax.admin.domain.vo.SpotlightVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * Mapstruct
@@ -15,10 +13,10 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/25
  */
-
 @Mapper(componentModel = "spring")
 public interface SpotlightConvert {
     SpotlightVO DOConvertVO(SpotlightDO spotlightDO);
+
     List<SpotlightVO> DOConvertVO(List<SpotlightDO> spotlightDOS);
 
     /**

@@ -1,18 +1,17 @@
 package com.relax.admin.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
 import com.relax.admin.domain.dto.FeatureDTO;
 import com.relax.admin.domain.vo.FeatureVO;
 import com.relax.admin.service.FeatureService;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultPage;
 import com.relax.common.result.ResultStatus;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -34,7 +33,7 @@ public class FeatureController {
      * 获取前台产品特性，按 sort_order 升序排列，这个是为前端展示使用的，只要4个，
      */
     @GetMapping
-    @Operation(summary = "获取前台特性列表",description = "这里只获取四个")
+    @Operation(summary = "获取前台特性列表", description = "这里只获取四个")
     @org.springframework.security.access.prepost.PreAuthorize("permitAll()")
     public Result<List<FeatureVO>> list() {
         List<FeatureVO> list = featureService.listByOrder();
@@ -48,8 +47,7 @@ public class FeatureController {
     @Operation(summary = "分页获取全部特性")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('feature:read')")
     public Result<ResultPage<FeatureVO>> page(
-            @RequestParam(defaultValue = "1") long pageNum,
-            @RequestParam(defaultValue = "10") long pageSize) {
+            @RequestParam(defaultValue = "1") long pageNum, @RequestParam(defaultValue = "10") long pageSize) {
         return Result.success(featureService.page(pageNum, pageSize));
     }
 
@@ -81,13 +79,12 @@ public class FeatureController {
     @PutMapping("/{id}")
     @Operation(summary = "修改产品特性")
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('feature:update')")
-    public Result<ResultStatus> update(@PathVariable Long id,
-                                       @Valid @RequestBody FeatureDTO dto) {
+    public Result<ResultStatus> update(@PathVariable Long id, @Valid @RequestBody FeatureDTO dto) {
         dto.setId(id);
         Boolean result = featureService.update(dto);
-        if(result){
+        if (result) {
             return Result.success();
-        }else {
+        } else {
             return Result.fail();
         }
     }
@@ -100,9 +97,9 @@ public class FeatureController {
     @org.springframework.security.access.prepost.PreAuthorize("hasAuthority('feature:delete')")
     public Result<ResultStatus> delete(@PathVariable Long id) {
         Boolean result = featureService.deleteById(id);
-        if(result){
+        if (result) {
             return Result.success();
-        }else {
+        } else {
             return Result.fail();
         }
     }

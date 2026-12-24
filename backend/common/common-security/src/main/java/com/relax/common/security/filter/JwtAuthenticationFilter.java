@@ -1,5 +1,12 @@
 package com.relax.common.security.filter;
 
+import com.relax.common.result.ResultStatus;
+import com.relax.common.security.AuthorizationProvider;
+import com.relax.common.security.CurrentUserContext;
+import com.relax.common.security.JwtConstants;
+import com.relax.common.security.JwtTokenProvider;
+import com.relax.common.security.LoginUser;
+import com.relax.common.security.TokenRevocationService;
 import com.relax.common.security.handler.RestAuthenticationEntryPoint;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -8,27 +15,18 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.web.filter.OncePerRequestFilter;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.security.CurrentUserContext;
-import com.relax.common.security.JwtConstants;
-import com.relax.common.security.JwtTokenProvider;
-import com.relax.common.security.LoginUser;
-import com.relax.common.security.TokenRevocationService;
-
-import lombok.extern.slf4j.Slf4j;
-
-import java.io.IOException;
-import java.util.List;
-import java.util.ArrayList;
-import com.relax.common.security.AuthorizationProvider;
 
 /**
  * JWT 认证过滤器。
@@ -85,16 +83,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      * @param jwtTokenProvider              JWT 生成与解析组件
      * @param revocationServiceProvider     提供 TokenRevocationService 的 ObjectProvider，可为空
      */
-    public JwtAuthenticationFilter(JwtTokenProvider jwtTokenProvider,
-                                   ObjectProvider<TokenRevocationService> revocationServiceProvider) {
+    public JwtAuthenticationFilter(
+            JwtTokenProvider jwtTokenProvider, ObjectProvider<TokenRevocationService> revocationServiceProvider) {
         this.jwtTokenProvider = jwtTokenProvider;
-        this.tokenRevocationService = revocationServiceProvider == null
-                ? null
-                : revocationServiceProvider.getIfAvailable();
+        this.tokenRevocationService =
+                revocationServiceProvider == null ? null : revocationServiceProvider.getIfAvailable();
     }
 
-    public JwtAuthenticationFilter(JwtTokenProvider jwtTokenProvider,
-            ObjectProvider<TokenRevocationService> revocationProvider, AuthorizationProvider authorizationProvider) {
+    public JwtAuthenticationFilter(
+            JwtTokenProvider jwtTokenProvider,
+            ObjectProvider<TokenRevocationService> revocationProvider,
+            AuthorizationProvider authorizationProvider) {
         this(jwtTokenProvider, revocationProvider);
         this.authorizationProvider = authorizationProvider;
     }
@@ -112,18 +111,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      * @throws IOException      过滤链执行失败时抛出
      */
     @Override
-    protected void doFilterInternal(@NonNull HttpServletRequest request,
-                                    @NonNull HttpServletResponse response,
-                                    @NonNull FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(
+            @NonNull HttpServletRequest request,
+            @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain)
+            throws ServletException, IOException {
 
         // ==================== 1. 获取请求信息 ====================
         String header = request.getHeader("Authorization");
         String uri = request.getRequestURI();
 
         // -------------------- 日志：请求进入过滤器 --------------------
-        log.debug("JWT 过滤器: {} {}, Authorization={}",
-                request.getMethod(), uri,
-                header == null ? "无" : "已提供");
+        log.debug("JWT 过滤器: {} {}, Authorization={}", request.getMethod(), uri, header == null ? "无" : "已提供");
 
         // ==================== 2. 解析并校验 Token ====================
         if (header != null && header.startsWith("Bearer ")) {
@@ -139,19 +138,23 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 if (!isTokenUsable(claims, loginUser)) {
                     // -------------------- 日志：token 被撤销或版本不匹配 --------------------
-                    log.warn("JWT token 不可用(撤销/版本不匹配): userId={}, uri={}",
-                            loginUser.getUserId(), uri);
+                    log.warn("JWT token 不可用(撤销/版本不匹配): userId={}, uri={}", loginUser.getUserId(), uri);
 
                     request.setAttribute(JWT_ERROR_STATUS_ATTRIBUTE, ResultStatus.TOKEN_INVALID);
                 } else {
                     // -------------------- 日志：认证成功 --------------------
-                    log.debug("JWT 认证成功: userId={}, role={}, uri={}",
-                            loginUser.getUserId(), loginUser.getRoleName(), uri);
+                    log.debug(
+                            "JWT 认证成功: userId={}, role={}, uri={}",
+                            loginUser.getUserId(),
+                            loginUser.getRoleName(),
+                            uri);
 
                     Long version = claims.get(JwtConstants.CLAIM_AUTH_VERSION, Long.class);
-                    AuthorizationProvider.Authorization authorization = authorizationProvider == null
-                            ? null : authorizationProvider.load(loginUser.getUserId());
-                    if (version == null || authorization == null || !authorization.enabled()
+                    AuthorizationProvider.Authorization authorization =
+                            authorizationProvider == null ? null : authorizationProvider.load(loginUser.getUserId());
+                    if (version == null
+                            || authorization == null
+                            || !authorization.enabled()
                             || authorization.version() != version) {
                         request.setAttribute(JWT_ERROR_STATUS_ATTRIBUTE, ResultStatus.TOKEN_INVALID);
                     } else {
@@ -160,14 +163,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             } catch (ExpiredJwtException e) {
                 // -------------------- 日志：token 已过期 --------------------
-                log.warn("JWT token 已过期: uri={}, 过期时间={}",
-                        uri, e.getClaims().getExpiration());
+                log.warn("JWT token 已过期: uri={}, 过期时间={}", uri, e.getClaims().getExpiration());
 
                 request.setAttribute(JWT_ERROR_STATUS_ATTRIBUTE, ResultStatus.TOKEN_EXPIRED);
             } catch (JwtException | IllegalArgumentException e) {
                 // -------------------- 日志：token 无效(签名错误/格式错误) --------------------
-                log.warn("JWT token 无效: uri={}, 原因={}",
-                        uri, e.getMessage());
+                log.warn("JWT token 无效: uri={}, 原因={}", uri, e.getMessage());
 
                 request.setAttribute(JWT_ERROR_STATUS_ATTRIBUTE, ResultStatus.TOKEN_INVALID);
             }
@@ -193,11 +194,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && tokenRevocationService.getTokenVersion(loginUser.getUserId()) == tokenVersion;
     }
 
-    private void buildAuthentication(HttpServletRequest request, LoginUser loginUser,
-            AuthorizationProvider.Authorization authorization) {
+    private void buildAuthentication(
+            HttpServletRequest request, LoginUser loginUser, AuthorizationProvider.Authorization authorization) {
         loginUser.setRoles(authorization.roles());
         loginUser.setPermissions(authorization.permissions());
-        loginUser.setRoleName(authorization.roles().isEmpty() ? null : authorization.roles().getFirst());
+        loginUser.setRoleName(
+                authorization.roles().isEmpty() ? null : authorization.roles().getFirst());
         List<GrantedAuthority> authorities = new ArrayList<>();
         authorization.roles().forEach(role -> authorities.add(new SimpleGrantedAuthority("ROLE_" + role)));
         authorization.permissions().forEach(permission -> authorities.add(new SimpleGrantedAuthority(permission)));
@@ -208,5 +210,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         CurrentUserContext.setLoginUser(loginUser);
     }
-
 }

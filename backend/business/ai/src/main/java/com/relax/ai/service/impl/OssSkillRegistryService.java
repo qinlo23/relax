@@ -1,13 +1,11 @@
 package com.relax.ai.service.impl;
 
-
-import org.springframework.stereotype.Component;
 import com.relax.ai.domain.pojo.SkillMetadata;
 import com.relax.ai.service.SkillRegistryService;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.stereotype.Component;
 
 /**
  * 动态运用skill
@@ -15,7 +13,6 @@ import java.util.Map;
  * @author slnt23
  * @since 2026/4/25
  */
-
 @Component
 public class OssSkillRegistryService implements SkillRegistryService {
 
@@ -27,7 +24,6 @@ public class OssSkillRegistryService implements SkillRegistryService {
         if (cache.containsKey(skillName)) {
             return cache.get(skillName);
         }
-
 
         SkillMetadata metadata = downloadFromOss(skillName);
 
@@ -58,4 +54,3 @@ public class OssSkillRegistryService implements SkillRegistryService {
         return null;
     }
 }
-

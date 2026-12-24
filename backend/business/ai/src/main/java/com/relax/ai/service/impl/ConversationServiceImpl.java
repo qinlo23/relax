@@ -1,24 +1,22 @@
 package com.relax.ai.service.impl;
 
-
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 import com.relax.ai.domain.dto.CreateConversationDTO;
 import com.relax.ai.domain.entity.ConversationDO;
+import com.relax.ai.domain.vo.ConversationVO;
+import com.relax.ai.domain.vo.MessageVO;
 import com.relax.ai.mapper.ConversationMapper;
 import com.relax.ai.mapper.MessageMapper;
 import com.relax.ai.mapstruct.ConversationConvert;
 import com.relax.ai.service.ConversationService;
-import com.relax.ai.domain.vo.ConversationVO;
-import com.relax.ai.domain.vo.MessageVO;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.security.CurrentUserContext;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 /**
  * 会话管理
@@ -26,7 +24,6 @@ import java.util.UUID;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -35,7 +32,6 @@ public class ConversationServiceImpl implements ConversationService {
     private final ConversationMapper conversationMapper;
     private final MessageMapper messageMapper;
     private final ConversationConvert conversationConvert;
-
 
     @Override
     public String createConversation(CreateConversationDTO dto) {
@@ -49,7 +45,7 @@ public class ConversationServiceImpl implements ConversationService {
         conversation.setTitle(dto != null ? dto.getTitle() : "新对话");
         conversation.setCreateTime(LocalDateTime.now());
         conversation.setUpdateTime(LocalDateTime.now());
-//        获取用户账号，
+        //        获取用户账号，
         conversation.setUserCode(CurrentUserContext.getUserCode());
 
         log.info("conversationId:{}", conversation);
@@ -59,7 +55,6 @@ public class ConversationServiceImpl implements ConversationService {
         return conversationId;
     }
 
-
     @Override
     public List<ConversationVO> listCurrentUserConversations() {
 
@@ -68,12 +63,11 @@ public class ConversationServiceImpl implements ConversationService {
         LambdaQueryWrapper<ConversationDO> wrapper = new LambdaQueryWrapper<ConversationDO>();
         wrapper.eq(ConversationDO::getUserCode, userCodeId);
 
-//        查询当前用户的会话列表
+        //        查询当前用户的会话列表
         List<ConversationDO> conversationDOS = conversationMapper.selectList(wrapper);
 
         return conversationConvert.conversationDOListToConversationVOList(conversationDOS);
     }
-
 
     @Override
     public List<MessageVO> getMessages(String conversationId) {
@@ -84,14 +78,12 @@ public class ConversationServiceImpl implements ConversationService {
     @OperationLog(module = "ai-conversation", action = "删除本ai会话")
     public void deleteConversation(String conversationId) {
         String userCode = CurrentUserContext.getUserCode();
-        ConversationDO conversation = conversationMapper.selectOne(
-                new LambdaQueryWrapper<ConversationDO>()
-                        .eq(ConversationDO::getId, conversationId)
-                        .eq(ConversationDO::getUserCode, userCode));
+        ConversationDO conversation = conversationMapper.selectOne(new LambdaQueryWrapper<ConversationDO>()
+                .eq(ConversationDO::getId, conversationId)
+                .eq(ConversationDO::getUserCode, userCode));
         if (conversation == null) {
             return;
         }
         conversationMapper.deleteById(conversationId);
     }
 }
-

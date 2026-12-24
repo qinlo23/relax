@@ -1,10 +1,5 @@
 package com.relax.caishen.scheduler;
 
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
 import com.relax.caishen.client.FundNavData;
 import com.relax.caishen.client.MarketDataClient;
 import com.relax.caishen.config.CaishenConfig;
@@ -13,9 +8,13 @@ import com.relax.caishen.domain.entity.CaishenFundWatchDO;
 import com.relax.caishen.mapper.CaishenFundNavMapper;
 import com.relax.caishen.mapper.CaishenFundWatchMapper;
 import com.relax.caishen.service.AlertService;
-
 import java.time.LocalDate;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 
 /**
  * 定时拉取净值 + 检查阈值 + 发提醒邮件。
@@ -41,10 +40,8 @@ public class CaishenMonitorScheduler {
         log.info("[caishen] 开始净值同步与阈值检查");
 
         List<CaishenFundWatchDO> watches = caishenFundWatchMapper.selectList(null);
-        List<String> fundCodes = watches.stream()
-                .map(CaishenFundWatchDO::getFundCode)
-                .distinct()
-                .toList();
+        List<String> fundCodes =
+                watches.stream().map(CaishenFundWatchDO::getFundCode).distinct().toList();
         if (fundCodes.isEmpty()) {
             log.info("[caishen] 无关注基金，跳过净值同步");
         } else {

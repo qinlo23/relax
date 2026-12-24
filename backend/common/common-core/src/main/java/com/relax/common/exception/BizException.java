@@ -1,7 +1,7 @@
 package com.relax.common.exception;
 
-import lombok.Getter;
 import com.relax.common.result.ResultStatus;
+import lombok.Getter;
 
 /**
  * 自定义的 业务异常 Buiness Exception
@@ -9,7 +9,6 @@ import com.relax.common.result.ResultStatus;
  * @author slnt23
  * @since 2026/1/20
  */
-
 @Getter
 public class BizException extends RuntimeException {
 

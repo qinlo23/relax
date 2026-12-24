@@ -1,12 +1,11 @@
 package com.relax.caishen.domain.dto;
 
+import com.relax.common.domain.dto.PageDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDate;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
-import com.relax.common.domain.dto.PageDTO;
-
-import java.time.LocalDate;
 
 /**
  * 净值历史分页查询入参。

@@ -1,10 +1,10 @@
 package com.relax.caishen.client.springai;
 
+import com.relax.caishen.client.AssetAnalysisClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
-import com.relax.caishen.client.AssetAnalysisClient;
 
 /**
  * Spring AI 总结实现。复用 ai 模块 {@code AiConfig} 提供的 {@link ChatClient} Bean，
@@ -23,7 +23,8 @@ public class SpringAiAssetAnalysisClient implements AssetAnalysisClient {
 
     @Override
     public String generateSummary(String metricSnapshot, String periodType) {
-        return chatClient.prompt()
+        return chatClient
+                .prompt()
                 .system("你是一名基金投资分析助手。请根据指标快照生成简洁、客观的周期总结，"
                         + "对比各基金表现差异，给出下一周期关注要点，不给出具体投资建议。"
                         + "末尾添加免责声明：以上分析仅供参考，不构成投资建议。")

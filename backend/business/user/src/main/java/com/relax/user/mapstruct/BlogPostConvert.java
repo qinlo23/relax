@@ -1,11 +1,10 @@
 package com.relax.user.mapstruct;
 
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.user.domain.entity.BlogPostDO;
 import com.relax.user.domain.vo.BlogPostVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface BlogPostConvert {

@@ -4,7 +4,6 @@ import com.relax.caishen.domain.dto.FundNavPageQueryDTO;
 import com.relax.caishen.domain.vo.FundNavVO;
 import com.relax.caishen.domain.vo.FundVO;
 import com.relax.common.result.ResultPage;
-
 import java.util.List;
 
 /**

@@ -4,12 +4,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.relax.common.exception.LoginFailureException;
 import com.relax.common.result.ResultStatus;
 import com.relax.common.security.CurrentUserContext;
-import com.relax.common.exception.LoginFailureException;
 import com.relax.user.domain.dto.AddressCreateDTO;
 import com.relax.user.domain.dto.AddressUpdateDTO;
 import com.relax.user.domain.entity.UserAddressDO;
@@ -17,9 +14,11 @@ import com.relax.user.domain.vo.AddressVO;
 import com.relax.user.mapper.UserAddressMapper;
 import com.relax.user.mapstruct.AddressConvert;
 import com.relax.user.service.UserAddressService;
-
 import java.util.List;
 import java.util.Objects;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * [UPGRADE] 用户收货地址服务实现。
@@ -49,8 +48,7 @@ public class UserAddressServiceImpl extends ServiceImpl<UserAddressMapper, UserA
     @Override
     public AddressVO getOwned(Long userId, Long addressId) {
         LambdaQueryWrapper<UserAddressDO> wrapper = Wrappers.lambdaQuery();
-        wrapper.eq(UserAddressDO::getId, addressId)
-                .eq(UserAddressDO::getUserId, userId);
+        wrapper.eq(UserAddressDO::getId, addressId).eq(UserAddressDO::getUserId, userId);
         UserAddressDO addressDO = getOne(wrapper);
         if (addressDO == null) {
             throw new LoginFailureException(ResultStatus.NOT_FOUND);
@@ -141,8 +139,7 @@ public class UserAddressServiceImpl extends ServiceImpl<UserAddressMapper, UserA
 
     private UserAddressDO getOwnedEntity(Long userId, Long addressId) {
         LambdaQueryWrapper<UserAddressDO> wrapper = Wrappers.lambdaQuery();
-        wrapper.eq(UserAddressDO::getId, addressId)
-                .eq(UserAddressDO::getUserId, userId);
+        wrapper.eq(UserAddressDO::getId, addressId).eq(UserAddressDO::getUserId, userId);
         UserAddressDO addressDO = getOne(wrapper);
         if (addressDO == null) {
             throw new LoginFailureException(ResultStatus.NOT_FOUND);
@@ -152,8 +149,7 @@ public class UserAddressServiceImpl extends ServiceImpl<UserAddressMapper, UserA
 
     private void clearDefaults(Long userId) {
         LambdaUpdateWrapper<UserAddressDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(UserAddressDO::getUserId, userId)
-                .set(UserAddressDO::getIsDefault, 0);
+        wrapper.eq(UserAddressDO::getUserId, userId).set(UserAddressDO::getIsDefault, 0);
         update(null, wrapper);
     }
 }

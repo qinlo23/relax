@@ -1,9 +1,35 @@
 package com.relax.user.service.impl;
 
-
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.relax.common.exception.LoginFailureException;
+import com.relax.common.mail.MailMessage;
+import com.relax.common.mail.MailService;
+import com.relax.common.result.Result;
+// [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.EmailLoginOrRegisterDTO;
+import com.relax.common.result.ResultStatus;
+import com.relax.common.security.JwtTokenProvider;
+import com.relax.common.security.TokenRevocationService;
+import com.relax.common.utils.regex.RegexUtil;
+import com.relax.user.constant.LoginConstant;
+import com.relax.user.constant.UserConstant;
+import com.relax.user.domain.dto.EmailLoginDTO;
+import com.relax.user.domain.dto.PasswordLoginDTO;
+import com.relax.user.domain.dto.ResetPasswordDTO;
+import com.relax.user.domain.dto.SendCodeDTO;
+import com.relax.user.domain.entity.RoleDO;
+import com.relax.user.domain.entity.UserDO;
+import com.relax.user.mapper.RoleMapper;
+import com.relax.user.mapper.UserMapper;
+import com.relax.user.service.LoginService;
+import com.relax.user.utils.CodeCacheUtil;
+import com.relax.user.utils.PasswordPolicy;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,35 +37,6 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.exception.LoginFailureException;
-import com.relax.common.security.TokenRevocationService;
-import com.relax.common.mail.MailMessage;
-import com.relax.common.mail.MailService;
-import com.relax.common.utils.regex.RegexUtil;
-import com.relax.user.domain.entity.RoleDO;
-import com.relax.user.mapper.RoleMapper;
-import com.relax.common.result.Result;
-// [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.EmailLoginOrRegisterDTO;
-import com.relax.user.domain.dto.EmailLoginDTO;
-import com.relax.user.domain.dto.PasswordLoginDTO;
-import com.relax.user.domain.dto.ResetPasswordDTO;
-import com.relax.user.domain.dto.SendCodeDTO;
-import com.relax.user.domain.entity.UserDO;
-import com.relax.user.mapper.UserMapper;
-import com.relax.user.service.LoginService;
-
-import com.relax.user.constant.UserConstant;
-import com.relax.user.constant.LoginConstant;
-import com.relax.common.security.JwtTokenProvider;
-import com.relax.user.utils.CodeCacheUtil;
-import com.relax.user.utils.PasswordPolicy;
-
-import java.time.LocalDateTime;
-import java.security.SecureRandom;
-import java.util.Objects;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 /**
  * login，register
@@ -47,7 +44,6 @@ import java.util.concurrent.TimeUnit;
  * @author slnt23
  * @since 2026/4/9
  */
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -236,11 +232,9 @@ public class LoginServiceImpl implements LoginService {
         if (jti == null || claims.getExpiration() == null) {
             return;
         }
-        long ttlSeconds = Math.max(1,
-                (claims.getExpiration().getTime() - System.currentTimeMillis()) / 1000);
+        long ttlSeconds = Math.max(1, (claims.getExpiration().getTime() - System.currentTimeMillis()) / 1000);
         tokenRevocationService.revoke(jti, ttlSeconds);
     }
-
 
     /**
      * 使用 jti 和当前 tokenVersion 生成 JWT。
@@ -256,8 +250,11 @@ public class LoginServiceImpl implements LoginService {
                 userDO.getEmail(),
                 authorizationMapper.roles(userDO.getId()).stream()
                         .filter(role -> Boolean.TRUE.equals(role.getEnabled()))
-                        .map(RoleDO::getRoleCode).findFirst().orElse(null),
-                tokenVersion, userDO.getAuthVersion() == null ? 0 : userDO.getAuthVersion());
+                        .map(RoleDO::getRoleCode)
+                        .findFirst()
+                        .orElse(null),
+                tokenVersion,
+                userDO.getAuthVersion() == null ? 0 : userDO.getAuthVersion());
     }
 
     /**
@@ -278,8 +275,7 @@ public class LoginServiceImpl implements LoginService {
      * @return 默认角色
      */
     private RoleDO loadDefaultRole() {
-        RoleDO roleDO = roleMapper.selectOne(
-                Wrappers.<RoleDO>lambdaQuery().eq(RoleDO::getRoleCode, "USER"));
+        RoleDO roleDO = roleMapper.selectOne(Wrappers.<RoleDO>lambdaQuery().eq(RoleDO::getRoleCode, "USER"));
         if (roleDO == null || !Boolean.TRUE.equals(roleDO.getEnabled())) {
             throw new LoginFailureException(ResultStatus.ROLE_FAILED);
         }
@@ -305,7 +301,8 @@ public class LoginServiceImpl implements LoginService {
 
         userMapper.insert(userDO);
         authorizationMapper.assign(userDO.getId(), defaultRole.getId());
-        audits.record("USER_ROLES", "USER", userDO.getId(), java.util.List.of(), java.util.List.of(defaultRole.getId()));
+        audits.record(
+                "USER_ROLES", "USER", userDO.getId(), java.util.List.of(), java.util.List.of(defaultRole.getId()));
         return userDO;
     }
 
@@ -358,6 +355,5 @@ public class LoginServiceImpl implements LoginService {
     //     stringRedisTemplate.delete(key);
     //     return true;
     // }
-
 
 }

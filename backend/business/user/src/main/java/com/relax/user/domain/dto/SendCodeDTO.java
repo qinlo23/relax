@@ -1,6 +1,5 @@
 package com.relax.user.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
@@ -15,14 +14,13 @@ import lombok.Data;
  * @author slnt23
  * @since 2025/11/13
  */
-
 @Data
-@Schema(name = "邮箱DTO",description = "注册用户所需要的信息")
+@Schema(name = "邮箱DTO", description = "注册用户所需要的信息")
 public class SendCodeDTO {
 
     @NotNull
     @Email
     @Size(max = 50, message = "邮箱长度不能超过50")
-    @Schema(description = "邮件地址",example = "1693676136@qq.com")
+    @Schema(description = "邮件地址", example = "1693676136@qq.com")
     public String email;
 }

@@ -1,13 +1,11 @@
 package com.relax.admin.convert;
 
-
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import com.relax.admin.domain.dto.FeatureDTO;
 import com.relax.admin.domain.entity.FeatureDO;
 import com.relax.admin.domain.vo.FeatureVO;
-
 import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 /**
  * Mapstruct
@@ -15,7 +13,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/25
  */
-
 @Mapper(componentModel = "spring")
 public interface FeatureConvert {
 
@@ -28,6 +25,6 @@ public interface FeatureConvert {
     FeatureDO DTOtoEntity(FeatureDTO dto);
 
     FeatureVO DOtoVO(FeatureDO entity);
-    List<FeatureVO> DOtoVO(List<FeatureDO> entity);
 
+    List<FeatureVO> DOtoVO(List<FeatureDO> entity);
 }

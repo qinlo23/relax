@@ -1,6 +1,5 @@
 package com.relax.ai.service;
 
-
 import com.relax.ai.domain.dto.ChatRequestDTO;
 import reactor.core.publisher.Flux;
 
@@ -10,7 +9,6 @@ import reactor.core.publisher.Flux;
  * @author slnt23
  * @since 2026/4/12
  */
-
 public interface AiChatService {
     /**
      * chat
@@ -28,4 +26,3 @@ public interface AiChatService {
      */
     Flux<String> chatStream(ChatRequestDTO dto);
 }
-

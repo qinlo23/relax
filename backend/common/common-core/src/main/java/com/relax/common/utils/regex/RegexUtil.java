@@ -8,7 +8,6 @@ import java.util.regex.Pattern;
  * @author slnt23
  * @since 2026/1/6
  */
-
 public class RegexUtil {
 
     /**
@@ -21,7 +20,7 @@ public class RegexUtil {
         if (regex == null || str == null) {
             return false;
         }
-        return Pattern.matches(regex,str);
+        return Pattern.matches(regex, str);
     }
 
     /**
@@ -29,8 +28,8 @@ public class RegexUtil {
      * @param phone
      * @return
      */
-    public static boolean isPhone(String phone){
-        return isMatch(RegexPatterns.PHONE_REGEX,phone);
+    public static boolean isPhone(String phone) {
+        return isMatch(RegexPatterns.PHONE_REGEX, phone);
     }
 
     /**
@@ -38,8 +37,8 @@ public class RegexUtil {
      * @param email
      * @return
      */
-    public static boolean isEmail(String email){
-        return isMatch(RegexPatterns.EMAIL_REGEX,email);
+    public static boolean isEmail(String email) {
+        return isMatch(RegexPatterns.EMAIL_REGEX, email);
     }
 
     /**
@@ -47,8 +46,8 @@ public class RegexUtil {
      * @param password
      * @return
      */
-    public static boolean isPassword(String password){
-        return isMatch(RegexPatterns.PASSWORD_REGEX,password);
+    public static boolean isPassword(String password) {
+        return isMatch(RegexPatterns.PASSWORD_REGEX, password);
     }
 
     /**
@@ -56,7 +55,7 @@ public class RegexUtil {
      * @param verifyCode
      * @return
      */
-    public static boolean isVerifyCode(String verifyCode){
-        return isMatch(RegexPatterns.VERIFY_CODE_REGEX,verifyCode);
+    public static boolean isVerifyCode(String verifyCode) {
+        return isMatch(RegexPatterns.VERIFY_CODE_REGEX, verifyCode);
     }
 }

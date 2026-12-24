@@ -1,11 +1,9 @@
 package com.relax.ai.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Data;
-
-import java.time.LocalDateTime;
 
 /**
  * 返回会话列表
@@ -13,7 +11,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @Data
 @Builder
 @Schema(name = "返回会话列表VO")

@@ -4,22 +4,21 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import lombok.RequiredArgsConstructor;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.admin.convert.SpotlightConvert;
 import com.relax.admin.domain.dto.SpotlightDTO;
 import com.relax.admin.domain.entity.SpotlightDO;
 import com.relax.admin.domain.vo.SpotlightVO;
 import com.relax.admin.mapper.SpotlightMapper;
 import com.relax.admin.service.SpotlightService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import org.springframework.stereotype.Service;
-import com.relax.common.result.ResultPage;
-import com.relax.common.oss.constant.StorageConstant;
-import com.relax.common.oss.service.FileStorageService;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
-
+import com.relax.common.oss.constant.StorageConstant;
+import com.relax.common.oss.service.FileStorageService;
+import com.relax.common.result.ResultPage;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /**
  * <p>
@@ -41,10 +40,10 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
     public List<SpotlightVO> listByOrder() {
         List<SpotlightDO> list = spotlightMapper.selectLists();
 
-        for(SpotlightDO spotlightDO : list) {
+        for (SpotlightDO spotlightDO : list) {
             String imageUrl = spotlightDO.getImageUrl();
 
-            String resultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES,imageUrl);
+            String resultUrl = fileStorageService.getUrl(StorageConstant.BUCKET_IMAGES, imageUrl);
             spotlightDO.setImageUrl(resultUrl);
         }
 
@@ -94,8 +93,8 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
     @Override
     @OperationLog(type = LogType.ADMIN, module = "首页配置", action = "新增焦点项目")
     public int create(SpotlightDTO dto) {
-        SpotlightDO spotlightDO= spotlightConvert.DTOConvertDO(dto);
-//        这里要把照片上传到OSS
+        SpotlightDO spotlightDO = spotlightConvert.DTOConvertDO(dto);
+        //        这里要把照片上传到OSS
         String imageUrl = fileStorageService.upload(dto.getImage(), StorageConstant.BUCKET_IMAGES);
         spotlightDO.setImageUrl(imageUrl);
 
@@ -107,12 +106,12 @@ public class SpotlightServiceImpl extends ServiceImpl<SpotlightMapper, Spotlight
     public Boolean update(SpotlightDTO dto) {
         SpotlightDO spotlightDO = spotlightConvert.DTOConvertDO(dto);
         spotlightDO.setId(dto.getId());
-//        这里如果照片更新，应该线删除，再上传，
-//        先查询DO,获取DO中url，删除，商创，
-//        或者直接将原来的都删掉，新建一个，
+        //        这里如果照片更新，应该线删除，再上传，
+        //        先查询DO,获取DO中url，删除，商创，
+        //        或者直接将原来的都删掉，新建一个，
 
         int result = spotlightMapper.updateById(spotlightDO);
-        return result==1;
+        return result == 1;
     }
 
     @Override

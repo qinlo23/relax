@@ -1,12 +1,7 @@
 package com.relax.common.oss.provider.minio;
 
-
-import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 /**
  * minio 配置属性绑定类
@@ -14,7 +9,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/19
  */
-
 @Data
 @ConfigurationProperties(prefix = "storage.minio")
 public class MinioProperties {
@@ -48,5 +42,4 @@ public class MinioProperties {
      * 读取超时时间（毫秒）
      */
     private Integer readTimeout = 60000;
-
 }

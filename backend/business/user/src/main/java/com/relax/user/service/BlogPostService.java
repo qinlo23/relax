@@ -4,7 +4,6 @@ import com.relax.common.result.ResultPage;
 import com.relax.user.domain.dto.BlogPostCreateDTO;
 import com.relax.user.domain.dto.BlogPostUpdateDTO;
 import com.relax.user.domain.vo.BlogPostVO;
-
 import java.util.List;
 
 public interface BlogPostService {

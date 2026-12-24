@@ -1,8 +1,8 @@
 package com.relax.caishen.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.caishen.domain.entity.CaishenFundAlertDO;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 基金提醒规则 Mapper。
@@ -11,5 +11,4 @@ import com.relax.caishen.domain.entity.CaishenFundAlertDO;
  * @since 2026/8/23
  */
 @Mapper
-public interface CaishenFundAlertMapper extends BaseMapper<CaishenFundAlertDO> {
-}
+public interface CaishenFundAlertMapper extends BaseMapper<CaishenFundAlertDO> {}

@@ -1,12 +1,11 @@
 package com.relax.caishen.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 import com.relax.caishen.domain.entity.CaishenFundWatchDO;
 import com.relax.caishen.domain.vo.FundWatchVO;
-
 import java.util.List;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 用户关注基金 Mapper。

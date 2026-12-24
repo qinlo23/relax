@@ -1,6 +1,5 @@
 package com.relax.price.bloom.service;
 
-
 /**
  * Bloom过滤器通用接口 — 防缓存穿透
  * 各业务模块注入此接口，向各自的命名空间写入 key
@@ -8,7 +7,6 @@ package com.relax.price.bloom.service;
  * @author slnt23
  * @since 2026/5/30
  */
-
 public interface BloomFilterService {
 
     /**

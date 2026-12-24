@@ -1,7 +1,7 @@
 package com.relax.common.exception;
 
-import lombok.Getter;
 import com.relax.common.result.ResultStatus;
+import lombok.Getter;
 
 /**
  * Raised when login or registration cannot be completed.

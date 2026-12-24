@@ -1,20 +1,19 @@
 package com.relax.common.exception;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Qualifier;
+import com.relax.common.result.Result;
+import com.relax.common.result.ResultStatus;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-import com.relax.common.result.Result;
-import com.relax.common.result.ResultStatus;
-
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 
 /**
  * 兜底错误控制器。
@@ -44,8 +43,7 @@ public class RestErrorController implements ErrorController {
      * @throws IOException 写响应失败
      */
     @RequestMapping("/error")
-    public void handleError(HttpServletRequest request,
-                            HttpServletResponse response) throws IOException {
+    public void handleError(HttpServletRequest request, HttpServletResponse response) throws IOException {
         Object statusCodeAttribute = request.getAttribute(ERROR_STATUS_CODE_ATTRIBUTE);
         int statusCode = statusCodeAttribute instanceof Integer code ? code : HttpStatus.INTERNAL_SERVER_ERROR.value();
         HttpStatus status = HttpStatus.resolve(statusCode);

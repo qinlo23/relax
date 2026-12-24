@@ -5,4 +5,4 @@ import com.relax.user.domain.entity.AuthorizationAuditDO;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface AuthorizationAuditMapper extends BaseMapper<AuthorizationAuditDO> { }
+public interface AuthorizationAuditMapper extends BaseMapper<AuthorizationAuditDO> {}

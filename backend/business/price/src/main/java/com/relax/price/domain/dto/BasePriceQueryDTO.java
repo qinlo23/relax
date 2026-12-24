@@ -1,12 +1,10 @@
 package com.relax.price.domain.dto;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
-import lombok.Data;
-
 import java.math.BigDecimal;
 import java.util.List;
+import lombok.Data;
 
 /**
  * 基础超类
@@ -14,7 +12,6 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "价格查询基础DTO")
 public abstract class BasePriceQueryDTO {
@@ -50,8 +47,7 @@ public abstract class BasePriceQueryDTO {
     private Integer minReliability;
     // ==================== 通用过滤 ====================
     @Schema(description = "币种", example = "CNY")
-    @Pattern(regexp = "^(CNY|USD|EUR|JPY|GBP|HKD)$",
-            message = "币种仅支持CNY、USD、EUR、JPY、GBP、HKD")
+    @Pattern(regexp = "^(CNY|USD|EUR|JPY|GBP|HKD)$", message = "币种仅支持CNY、USD、EUR、JPY、GBP、HKD")
     @Size(max = 8, message = "币种长度不能超过8个字符")
     private String currency;
 
@@ -59,7 +55,6 @@ public abstract class BasePriceQueryDTO {
     @DecimalMin(value = "0.00", inclusive = true, message = "可信度不能小于0")
     @DecimalMax(value = "100.00", inclusive = true, message = "可信度不能大于100")
     private BigDecimal minConfidence;
-
 
     /**
      * 生成缓存 key 字符串（供 SpEL #dto.cacheKey() 调用）

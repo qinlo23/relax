@@ -1,10 +1,8 @@
 package com.relax.admin.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.time.LocalDateTime;
+import lombok.Data;
 
 /**
  * 后台用户管理 VO

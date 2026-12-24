@@ -7,5 +7,4 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = true)
 @Schema(name = "博客文章详情 VO")
-public class BlogPostDetailVO extends BlogPostVO {
-}
+public class BlogPostDetailVO extends BlogPostVO {}

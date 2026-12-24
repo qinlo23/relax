@@ -1,10 +1,9 @@
 package com.relax.admin.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.admin.domain.entity.FeatureDO;
-
 import java.util.List;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * <p>
@@ -17,5 +16,4 @@ import java.util.List;
 @Mapper
 public interface FeatureMapper extends BaseMapper<FeatureDO> {
     List<FeatureDO> selectLists();
-
 }

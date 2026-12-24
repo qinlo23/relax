@@ -6,15 +6,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
-import java.util.Set;
-
 import com.relax.admin.convert.HeroVideoConvert;
 import com.relax.admin.domain.dto.HeroVideoDTO;
 import com.relax.admin.domain.entity.HeroVideoDO;
@@ -22,12 +13,19 @@ import com.relax.admin.domain.vo.HeroVideoVO;
 import com.relax.admin.mapper.HeroVideoMapper;
 import com.relax.admin.service.HeroVideoService;
 import com.relax.common.exception.BizException;
-import com.relax.common.result.ResultPage;
-import com.relax.common.result.ResultStatus;
-import com.relax.common.oss.constant.StorageConstant;
-import com.relax.common.oss.service.FileStorageService;
 import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.log.constant.LogType;
+import com.relax.common.oss.constant.StorageConstant;
+import com.relax.common.oss.service.FileStorageService;
+import com.relax.common.result.ResultPage;
+import com.relax.common.result.ResultStatus;
+import java.util.List;
+import java.util.Set;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Hero 视频业务实现。
@@ -44,11 +42,9 @@ import com.relax.common.log.constant.LogType;
 public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideoDO> implements HeroVideoService {
 
     /** 允许的视频类型 */
-    private static final Set<String> ALLOWED_VIDEO_TYPES =
-            Set.of("video/mp4", "video/webm", "video/quicktime");
+    private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of("video/mp4", "video/webm", "video/quicktime");
     /** 允许的封面图类型 */
-    private static final Set<String> ALLOWED_IMAGE_TYPES =
-            Set.of("image/jpeg", "image/png", "image/webp");
+    private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
     /** 视频大小上限 50MB */
     private static final long MAX_VIDEO_SIZE = 50L * 1024 * 1024;
     /** 封面图大小上限 5MB */
@@ -138,7 +134,9 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         }
 
         boolean canChangeStatus = com.relax.common.security.PermissionChecks.has("hero-video:status");
-        if (dto.getStatus() != null && !java.util.Objects.equals(dto.getStatus(), existing.getStatus()) && !canChangeStatus)
+        if (dto.getStatus() != null
+                && !java.util.Objects.equals(dto.getStatus(), existing.getStatus())
+                && !canChangeStatus)
             throw new org.springframework.security.access.AccessDeniedException("Missing hero-video:status");
         HeroVideoDO heroVideoDO = heroVideoConvert.DTOConvertDO(dto);
         heroVideoDO.setId(dto.getId());
@@ -205,8 +203,7 @@ public class HeroVideoServiceImpl extends ServiceImpl<HeroVideoMapper, HeroVideo
         }
 
         LambdaUpdateWrapper<HeroVideoDO> wrapper = new LambdaUpdateWrapper<>();
-        wrapper.eq(HeroVideoDO::getId, id)
-                .set(HeroVideoDO::getStatus, target);
+        wrapper.eq(HeroVideoDO::getId, id).set(HeroVideoDO::getStatus, target);
 
         return heroVideoMapper.update(null, wrapper) > 0;
     }

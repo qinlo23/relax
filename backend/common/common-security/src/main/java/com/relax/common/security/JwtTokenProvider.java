@@ -1,22 +1,21 @@
 package com.relax.common.security;
 
+import static com.relax.common.security.JwtConstants.CLAIM_ROLE;
+import static com.relax.common.security.JwtConstants.CLAIM_TOKEN_VERSION;
+import static com.relax.common.security.JwtConstants.CLAIM_USER_CODE;
+import static com.relax.common.security.JwtConstants.CLAIM_USER_EMAIL;
+import static com.relax.common.security.JwtConstants.CLAIM_USER_ID;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
-
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
 import java.util.UUID;
-
-import static com.relax.common.security.JwtConstants.CLAIM_ROLE;
-import static com.relax.common.security.JwtConstants.CLAIM_USER_CODE;
-import static com.relax.common.security.JwtConstants.CLAIM_USER_EMAIL;
-import static com.relax.common.security.JwtConstants.CLAIM_USER_ID;
-import static com.relax.common.security.JwtConstants.CLAIM_TOKEN_VERSION;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 /**
  * JWT 生成与解析组件。
@@ -81,8 +80,8 @@ public class JwtTokenProvider {
      * @param authVersion 数据库中的授权版本
      * @return 签名后的 JWT 字符串
      */
-    public String generateToken(Long userId, String userCode, String userEmail,
-                                String roleName, long tokenVersion, long authVersion) {
+    public String generateToken(
+            Long userId, String userCode, String userEmail, String roleName, long tokenVersion, long authVersion) {
         long now = System.currentTimeMillis();
         return Jwts.builder()
                 .setId(UUID.randomUUID().toString())
@@ -107,10 +106,6 @@ public class JwtTokenProvider {
      * @throws io.jsonwebtoken.JwtException token 非法、过期或签名错误时抛出
      */
     public Claims parseToken(String token) {
-        return Jwts.parser()
-                .setSigningKey(key)
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
+        return Jwts.parser().setSigningKey(key).build().parseClaimsJws(token).getBody();
     }
 }

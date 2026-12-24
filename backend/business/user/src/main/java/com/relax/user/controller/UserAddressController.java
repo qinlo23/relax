@@ -1,18 +1,17 @@
 package com.relax.user.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
 import com.relax.common.result.Result;
 import com.relax.common.result.ResultStatus;
 import com.relax.user.domain.dto.AddressCreateDTO;
 import com.relax.user.domain.dto.AddressUpdateDTO;
 import com.relax.user.domain.vo.AddressVO;
 import com.relax.user.service.UserAddressService;
-
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * [UPGRADE] 用户收货地址前端控制器。
@@ -46,8 +45,8 @@ public class UserAddressController {
 
     @PutMapping("/{id}")
     @Operation(summary = "更新地址")
-    public Result<ResultStatus> update(@PathVariable Long id,
-                                       @RequestBody @Validated AddressUpdateDTO addressUpdateDTO) {
+    public Result<ResultStatus> update(
+            @PathVariable Long id, @RequestBody @Validated AddressUpdateDTO addressUpdateDTO) {
         if (userAddressService.updateAddress(id, addressUpdateDTO)) {
             return Result.success();
         }

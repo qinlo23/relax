@@ -1,13 +1,11 @@
 package com.relax.ai.mapper;
 
-
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 import com.relax.ai.domain.entity.ConversationDO;
 import com.relax.ai.domain.vo.ConversationVO;
-
 import java.util.List;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 会话管理
@@ -15,13 +13,10 @@ import java.util.List;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @Mapper
 public interface ConversationMapper extends BaseMapper<ConversationDO> {
 
     List<ConversationVO> selectByUserId(String userId);
 
-    int updateTotalTokens(@Param("conversationId") String conversationId,
-                          @Param("addTokens") Integer addTokens);
+    int updateTotalTokens(@Param("conversationId") String conversationId, @Param("addTokens") Integer addTokens);
 }
-

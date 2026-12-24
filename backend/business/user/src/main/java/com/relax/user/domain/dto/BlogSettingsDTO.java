@@ -1,9 +1,8 @@
 package com.relax.user.domain.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.Data;
-
 import java.util.List;
+import lombok.Data;
 
 @Data
 @Schema(name = "博客设置更新入参")

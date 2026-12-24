@@ -8,7 +8,6 @@ public final class MybatisPageConverter {
     private MybatisPageConverter() {}
 
     public static <T> ResultPage<T> toResultPage(IPage<T> page) {
-        return new ResultPage<>(page.getCurrent(), page.getSize(), page.getTotal(),
-                page.getPages(), page.getRecords());
+        return new ResultPage<>(page.getCurrent(), page.getSize(), page.getTotal(), page.getPages(), page.getRecords());
     }
 }

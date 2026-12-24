@@ -1,5 +1,10 @@
 package com.relax.user.controller;
 
+import com.relax.common.result.Result;
+import com.relax.common.security.CurrentUserContext;
+import com.relax.user.domain.dto.BlogSettingsDTO;
+import com.relax.user.domain.vo.BlogSettingsVO;
+import com.relax.user.service.BlogSettingsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -8,11 +13,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.relax.common.result.Result;
-import com.relax.common.security.CurrentUserContext;
-import com.relax.user.domain.dto.BlogSettingsDTO;
-import com.relax.user.domain.vo.BlogSettingsVO;
-import com.relax.user.service.BlogSettingsService;
 
 @RestController
 @RequestMapping("/api/blog/settings")

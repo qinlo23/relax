@@ -8,15 +8,12 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.relax.common.exception.BizException;
-import com.relax.common.result.ResultPage;
-import com.relax.common.result.ResultStatus;
+import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.oss.constant.StorageConstant;
 import com.relax.common.oss.service.FileStorageService;
-import com.relax.common.log.annotation.OperationLog;
+import com.relax.common.result.ResultPage;
+import com.relax.common.result.ResultStatus;
 import com.relax.user.domain.dto.BlogPostCreateDTO;
 import com.relax.user.domain.dto.BlogPostUpdateDTO;
 import com.relax.user.domain.entity.BlogPostDO;
@@ -24,10 +21,12 @@ import com.relax.user.domain.vo.BlogPostVO;
 import com.relax.user.mapper.BlogPostMapper;
 import com.relax.user.mapstruct.BlogPostConvert;
 import com.relax.user.service.BlogPostService;
-
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -43,11 +42,10 @@ public class BlogPostServiceImpl implements BlogPostService {
 
     @Override
     public List<BlogPostVO> listByUserId(Long userId) {
-        List<BlogPostDO> list = blogPostMapper.selectList(
-                Wrappers.<BlogPostDO>lambdaQuery()
-                        .eq(BlogPostDO::getUserId, userId)
-                        .orderByDesc(BlogPostDO::getSortOrder)
-                        .orderByDesc(BlogPostDO::getCreateTime));
+        List<BlogPostDO> list = blogPostMapper.selectList(Wrappers.<BlogPostDO>lambdaQuery()
+                .eq(BlogPostDO::getUserId, userId)
+                .orderByDesc(BlogPostDO::getSortOrder)
+                .orderByDesc(BlogPostDO::getCreateTime));
         return toVOList(list);
     }
 

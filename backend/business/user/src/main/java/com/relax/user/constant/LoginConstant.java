@@ -1,13 +1,11 @@
 package com.relax.user.constant;
 
-
 /**
  * Login,有关验证码的，
  *
  * @author slnt23
  * @since 2026/4/10
  */
-
 public class LoginConstant {
 
     // Redis中验证码的key前缀,必须是这个 前缀 + 邮箱号，

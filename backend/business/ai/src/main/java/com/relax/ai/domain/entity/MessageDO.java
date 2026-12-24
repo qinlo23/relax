@@ -3,11 +3,10 @@ package com.relax.ai.domain.entity;
 import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDateTime;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-
-import java.time.LocalDateTime;
 
 /**
  * Message 实体类
@@ -15,7 +14,6 @@ import java.time.LocalDateTime;
  * @author slnt23
  * @since 2026/4/12
  */
-
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

@@ -2,10 +2,6 @@ package com.relax.caishen.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.relax.caishen.domain.dto.FundWatchCreateDTO;
 import com.relax.caishen.domain.dto.FundWatchUpdateDTO;
 import com.relax.caishen.domain.entity.CaishenFundAlertDO;
@@ -17,12 +13,15 @@ import com.relax.caishen.mapper.CaishenFundMapper;
 import com.relax.caishen.mapper.CaishenFundWatchMapper;
 import com.relax.caishen.service.WatchService;
 import com.relax.common.exception.BizException;
+import com.relax.common.log.annotation.OperationLog;
 import com.relax.common.result.ResultStatus;
 import com.relax.common.security.CurrentUserContext;
-import com.relax.common.log.annotation.OperationLog;
-
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 用户关注基金管理实现，按 user_id 隔离。
@@ -51,8 +50,8 @@ public class WatchServiceImpl implements WatchService {
     public Long create(FundWatchCreateDTO dto) {
         Long userId = requireUserId();
 
-        CaishenFundDO fund = caishenFundMapper.selectOne(Wrappers.<CaishenFundDO>lambdaQuery()
-                .eq(CaishenFundDO::getFundCode, dto.getFundCode()));
+        CaishenFundDO fund = caishenFundMapper.selectOne(
+                Wrappers.<CaishenFundDO>lambdaQuery().eq(CaishenFundDO::getFundCode, dto.getFundCode()));
         if (fund == null) {
             throw new BizException(ResultStatus.DATA_NOT_EXIST);
         }
@@ -76,8 +75,8 @@ public class WatchServiceImpl implements WatchService {
         Long userId = requireUserId();
         requireOwnedWatch(id, userId);
         // 显式删除关联提醒规则（FK 级联兜底），与删除关注同事务
-        caishenFundAlertMapper.delete(Wrappers.<CaishenFundAlertDO>lambdaQuery()
-                .eq(CaishenFundAlertDO::getWatchId, id));
+        caishenFundAlertMapper.delete(
+                Wrappers.<CaishenFundAlertDO>lambdaQuery().eq(CaishenFundAlertDO::getWatchId, id));
         caishenFundWatchMapper.deleteById(id);
     }
 
@@ -105,10 +104,9 @@ public class WatchServiceImpl implements WatchService {
     }
 
     private CaishenFundWatchDO requireOwnedWatch(Long id, Long userId) {
-        CaishenFundWatchDO watch = caishenFundWatchMapper.selectOne(
-                Wrappers.<CaishenFundWatchDO>lambdaQuery()
-                        .eq(CaishenFundWatchDO::getId, id)
-                        .eq(CaishenFundWatchDO::getUserId, userId));
+        CaishenFundWatchDO watch = caishenFundWatchMapper.selectOne(Wrappers.<CaishenFundWatchDO>lambdaQuery()
+                .eq(CaishenFundWatchDO::getId, id)
+                .eq(CaishenFundWatchDO::getUserId, userId));
         if (watch == null) {
             throw new BizException(ResultStatus.NOT_FOUND);
         }

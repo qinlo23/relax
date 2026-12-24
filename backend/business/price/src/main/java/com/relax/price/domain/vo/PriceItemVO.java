@@ -1,6 +1,5 @@
 package com.relax.price.domain.vo;
 
-
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -10,7 +9,6 @@ import lombok.Data;
  * @author slnt23
  * @since 2026/4/24
  */
-
 @Data
 @Schema(name = "物品基础信息VO")
 public class PriceItemVO {

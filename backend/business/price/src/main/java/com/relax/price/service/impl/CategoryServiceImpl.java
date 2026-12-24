@@ -1,9 +1,9 @@
 package com.relax.price.service.impl;
 
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.relax.price.domain.entity.CategoryDO;
 import com.relax.price.mapper.CategoryMapper;
 import com.relax.price.service.CategoryService;
-import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,6 +15,4 @@ import org.springframework.stereotype.Service;
  * @since 2026-04-12 20:43:32
  */
 @Service("priceCategoryServiceImpl")
-public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, CategoryDO> implements CategoryService {
-
-}
+public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, CategoryDO> implements CategoryService {}

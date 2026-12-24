@@ -4,12 +4,11 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.web.filter.OncePerRequestFilter;
-
-import java.io.IOException;
-import java.util.UUID;
 
 @Slf4j
 public class TraceIdFilter extends OncePerRequestFilter {
@@ -17,9 +16,7 @@ public class TraceIdFilter extends OncePerRequestFilter {
     public static final String TRACE_ID = "traceId";
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 
         String traceId = request.getHeader(TRACE_ID);
@@ -36,8 +33,13 @@ public class TraceIdFilter extends OncePerRequestFilter {
         } finally {
             long cost = System.currentTimeMillis() - startTime;
             try {
-                log.info("[human] request method={} uri={} status={} cost={}ms traceId={}",
-                        request.getMethod(), request.getRequestURI(), response.getStatus(), cost, traceId);
+                log.info(
+                        "[human] request method={} uri={} status={} cost={}ms traceId={}",
+                        request.getMethod(),
+                        request.getRequestURI(),
+                        response.getStatus(),
+                        cost,
+                        traceId);
             } catch (RuntimeException ignored) {
                 // Request outcome must not depend on the logging backend.
             } finally {

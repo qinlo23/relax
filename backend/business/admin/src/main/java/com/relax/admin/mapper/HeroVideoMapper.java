@@ -1,8 +1,8 @@
 package com.relax.admin.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
 import com.relax.admin.domain.entity.HeroVideoDO;
+import org.apache.ibatis.annotations.Mapper;
 
 /**
  * Hero 视频 Mapper。

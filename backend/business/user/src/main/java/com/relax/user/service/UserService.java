@@ -1,12 +1,11 @@
 package com.relax.user.service;
 
-
-import org.springframework.web.multipart.MultipartFile;
 import com.relax.user.domain.dto.EmailBindDTO;
 import com.relax.user.domain.dto.PasswordUpdateDTO;
 // [TO_BE_DELETED] import xyz.nanian.relax.user.domain.dto.UserInfoDTO;
 import com.relax.user.domain.dto.UserInfoUpdateDTO;
 import com.relax.user.domain.vo.UserInfoVO;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 用户相关的逻辑方法接口
@@ -14,9 +13,7 @@ import com.relax.user.domain.vo.UserInfoVO;
  * @author slnt23
  * @since 2025/11/13
  */
-
 public interface UserService {
-
 
     // [TO_BE_DELETED] 旧资料更新接口，请使用 updateUserInfo(UserInfoUpdateDTO)。
     // @Deprecated

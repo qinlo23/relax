@@ -8,8 +8,7 @@ public final class PasswordPolicy {
     private static final int MIN_LENGTH = 8;
     private static final int MAX_LENGTH = 64;
 
-    private PasswordPolicy() {
-    }
+    private PasswordPolicy() {}
 
     public static boolean isValid(String password) {
         if (password == null) {
